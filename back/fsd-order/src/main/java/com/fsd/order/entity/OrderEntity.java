@@ -21,6 +21,8 @@ public class OrderEntity {
 
     private String bizType;
 
+    private Long parkId;
+
     private Long pickupPointId;
 
     private Long dropoffPointId;
