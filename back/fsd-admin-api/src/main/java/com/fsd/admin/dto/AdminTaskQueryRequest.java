@@ -20,6 +20,9 @@ public class AdminTaskQueryRequest {
 
     private Long parkId;
 
+    /** 工作台任务池：PENDING | MANUAL_PENDING | ALL_POOL */
+    private String poolStatus;
+
     private Integer pageNo = 1;
 
     private Integer pageSize = 20;
