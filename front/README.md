@@ -21,7 +21,7 @@ npm install
 npm run dev
 ```
 
-The dev server runs on port **3000** and proxies `/api` to `http://localhost:8080`.
+The dev server runs on port **5173** and proxies `/api` to `http://localhost:8080`.
 
 ## Build
 

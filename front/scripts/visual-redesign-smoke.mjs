@@ -1,7 +1,7 @@
 import { chromium } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
 
-const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:3000'
+const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:5173'
 const outputDir = 'test-results/visual-redesign'
 const ok = (data) => ({ success: true, code: 'OK', message: 'ok', data })
 const trend = [

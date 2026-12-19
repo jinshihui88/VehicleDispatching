@@ -99,7 +99,9 @@ export default defineConfig(({ mode }) => {
     },
   },
   server: {
-    port: 3000,
+    // 3000 常被本机 Grafana 等服务占用（Windows 下表现为 EACCES），改用 Vite 默认端口 5173
+    port: 5173,
+    strictPort: true,
     proxy: {
       '/api': {
         target: env.VITE_API_PROXY || 'http://localhost:8080',

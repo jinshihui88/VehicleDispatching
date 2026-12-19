@@ -14,7 +14,7 @@ export default defineConfig({
     : resolve(dirname(fileURLToPath(import.meta.url)), 'scripts/perf/auth.setup.ts'),
   reporter: [['list']],
   use: {
-    baseURL: process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:3000',
+    baseURL: process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:5173',
     // 不给 storageState：perf 的登录态是 sessionStorage，由 scripts/perf/session.ts 注入
     trace: 'off',
     serviceWorkers: 'block',

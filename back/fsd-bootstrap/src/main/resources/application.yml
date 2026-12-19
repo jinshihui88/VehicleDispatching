@@ -5,18 +5,18 @@ spring:
     # SEC-12 fix: useSSL=true so MySQL connections use TLS. verifyServerCertificate is
     # false by default to avoid requiring CA setup in dev; production deployments should
     # set DB_SSL_MODE=VERIFY_IDENTITY and provide a truststore.
-    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3307}/${DB_NAME:fsd_core}?useUnicode=true&characterEncoding=UTF-8&characterSetResults=utf8mb4&connectionCollation=utf8mb4_general_ci&serverTimezone=${DB_TIMEZONE:Asia/Shanghai}&useSSL=${DB_USE_SSL:true}&requireSSL=${DB_REQUIRE_SSL:false}&verifyServerCertificate=${DB_VERIFY_SERVER_CERT:false}
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:fsd_core}?useUnicode=true&characterEncoding=UTF-8&characterSetResults=utf8mb4&connectionCollation=utf8mb4_general_ci&serverTimezone=${DB_TIMEZONE:Asia/Shanghai}&useSSL=${DB_USE_SSL:true}&requireSSL=${DB_REQUIRE_SSL:false}&verifyServerCertificate=${DB_VERIFY_SERVER_CERT:false}
     username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:changeme}
+    password: ${DB_PASSWORD:123456}
     driver-class-name: com.mysql.cj.jdbc.Driver
   data:
     redis:
       host: ${REDIS_HOST:127.0.0.1}
-      port: ${REDIS_PORT:6380}
+      port: ${REDIS_PORT:6379}
       database: ${REDIS_DATABASE:0}
       # SEC-10 fix: Redis password is now required by default. Set REDIS_PASSWORD to
       # an empty string only for trusted local dev environments.
-      password: ${REDIS_PASSWORD:}
+      password: ${REDIS_PASSWORD:AXB37nVDNQrvWK@jPpfJERxG8}
       timeout: ${REDIS_TIMEOUT:3s}
   rabbitmq:
     host: ${RABBITMQ_HOST:127.0.0.1}

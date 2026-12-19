@@ -4,7 +4,7 @@ import puppeteer from 'puppeteer-core'
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-const BASE_URL = process.env.LH_BASE_URL || 'http://localhost:3000'
+const BASE_URL = process.env.LH_BASE_URL || 'http://localhost:5173'
 const API_BASE = process.env.PERF_API_BASE || 'http://localhost:8080/api'
 const TOKEN_KEY = 'fsd_admin_token'
 const USER_KEY = 'fsd_admin_user'
