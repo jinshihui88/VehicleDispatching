@@ -87,10 +87,10 @@ management:
 springdoc:
   api-docs:
     path: /api-docs
-    enabled: ${SPRINGDOC_API_DOCS_ENABLED:false}
+    enabled: ${SPRINGDOC_API_DOCS_ENABLED:true}
   swagger-ui:
     path: /swagger-ui.html
-    enabled: ${SPRINGDOC_SWAGGER_UI_ENABLED:false}
+    enabled: ${SPRINGDOC_SWAGGER_UI_ENABLED:true}
 
 fsd:
   mobile-order:
