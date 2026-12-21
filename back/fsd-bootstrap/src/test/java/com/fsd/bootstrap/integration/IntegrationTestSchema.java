@@ -3,7 +3,7 @@ package com.fsd.bootstrap.integration;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 /**
- * H2 schema for bootstrap integration tests (aligned with current entity columns).
+ * bootstrap 集成测试使用的 H2 表结构（与当前实体字段对齐）。
  */
 final class IntegrationTestSchema {
 

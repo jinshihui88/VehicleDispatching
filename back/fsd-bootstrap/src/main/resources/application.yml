@@ -2,9 +2,9 @@ spring:
   application:
     name: fsd-core-server
   datasource:
-    # SEC-12 fix: useSSL=true so MySQL connections use TLS. verifyServerCertificate is
-    # false by default to avoid requiring CA setup in dev; production deployments should
-    # set DB_SSL_MODE=VERIFY_IDENTITY and provide a truststore.
+    # SEC-12 修复：useSSL=true，使 MySQL 连接使用 TLS。verifyServerCertificate 默认
+    # 为 false，以避免开发环境需要配置 CA；生产部署应设置
+    # DB_SSL_MODE=VERIFY_IDENTITY 并提供 truststore。
     url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:fsd_core}?useUnicode=true&characterEncoding=UTF-8&characterSetResults=utf8mb4&connectionCollation=utf8mb4_general_ci&serverTimezone=${DB_TIMEZONE:Asia/Shanghai}&useSSL=${DB_USE_SSL:true}&requireSSL=${DB_REQUIRE_SSL:false}&verifyServerCertificate=${DB_VERIFY_SERVER_CERT:false}
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:123456}
@@ -14,14 +14,12 @@ spring:
       host: ${REDIS_HOST:127.0.0.1}
       port: ${REDIS_PORT:6379}
       database: ${REDIS_DATABASE:0}
-      # SEC-10 fix: Redis password is now required by default. Set REDIS_PASSWORD to
-      # an empty string only for trusted local dev environments.
       password: ${REDIS_PASSWORD:AXB37nVDNQrvWK@jPpfJERxG8}
       timeout: ${REDIS_TIMEOUT:3s}
   rabbitmq:
     host: ${RABBITMQ_HOST:127.0.0.1}
     port: ${RABBITMQ_PORT:5672}
-    # SEC-11 fix: default credentials are placeholders. Production MUST override via env.
+    # 默认凭据仅为占位符。生产环境必须通过环境变量覆盖。
     username: ${RABBITMQ_USERNAME:guest}
     password: ${RABBITMQ_PASSWORD:guest}
   flyway:
@@ -46,12 +44,14 @@ spring:
 
 server:
   port: ${SERVER_PORT:8080}
+  # 停机模式，默认 immediate。应用收到停机信号后立即关闭，正在处理的请求会被中断。
   shutdown: ${SERVER_SHUTDOWN:immediate}
   servlet:
     encoding:
       charset: UTF-8
       enabled: true
       force: true
+  # 处理反向代理转发头framework 表示由 Spring 的 ForwardedHeaderFilter 解析这些头，让应用感知到真实的协议（http/https）、域名、端口和客户端 IP。项目生产部署在 Nginx 后面（front/nginx.conf 反代 /api），重定向地址、Swagger 文档地址、审计日志里的客户端 IP 都依赖它；没有它，后端只能看到代理的 IP 和内部地址。
   forward-headers-strategy: framework
 
 management:
@@ -312,8 +312,8 @@ fsd:
         to: R18
       - from: R18
         to: R24
-    # Stations are stored in t_park / t_station (see sql/migrations/V04__park_and_station.sql).
-    # YAML list below is only used by ParkDataInitializer when DB has no parks.
+    # 站点数据存储在 t_park / t_station 表中（见 sql/migrations/V04__park_and_station.sql）。
+    # 下方 YAML 列表仅在 ParkDataInitializer 发现数据库里没有任何园区时使用。
     stations:
       - id: 101
         code: A1
@@ -455,14 +455,14 @@ fsd:
   security:
     admin:
       enabled: ${FSD_ADMIN_AUTH_ENABLED:true}
-      # SEC-03 fix: HMAC key for signing admin session tokens. When set, tokens take
-      # the form "<sessionSecret>.<hmac>" and cannot be forged even if the DB leaks.
-      # When unset, the service falls back to deriving a key from the field-encryption
-      # key, or a random per-instance key in pure dev mode.
+      # SEC-03 修复：用于给管理端会话令牌签名的 HMAC 密钥。设置后，令牌格式为
+      # "<sessionSecret>.<hmac>"，即使数据库泄露也无法伪造。
+      # 未设置时，服务会回退到从字段加密密钥派生密钥，
+      # 或在纯开发模式下使用每个实例随机生成的密钥。
       token-hmac-key: ${FSD_ADMIN_TOKEN_HMAC_KEY:}
-      # SEC-01 fix: static YAML token mapping is DEPRECATED and no longer consulted
-      # by AdminAuthInterceptor. All admin authentication MUST use DB-backed sessions.
-      # Kept only to avoid binding failures for legacy configs.
+      # SEC-01 修复：静态 YAML 令牌映射已废弃，AdminAuthInterceptor 不再读取它。
+      # 所有管理端认证必须使用基于数据库的会话。
+      # 保留该项仅为避免旧配置绑定失败。
       tokens: {}
     field-encryption:
       enabled: ${FSD_FIELD_ENCRYPTION_ENABLED:true}
@@ -478,10 +478,10 @@ fsd:
       client-id: ${FSD_VDA5050_MQTT_CLIENT_ID:dispatchflow-fms}
       interface-name: ${FSD_VDA5050_MQTT_INTERFACE:uagv/v2}
       qos: ${FSD_VDA5050_MQTT_QOS:1}
-      # SEC-09 fix: MQTT broker credentials. REQUIRED when enabled=true.
+      # SEC-09 修复：MQTT Broker 凭据。enabled=true 时必填。
       username: ${FSD_VDA5050_MQTT_USERNAME:}
       password: ${FSD_VDA5050_MQTT_PASSWORD:}
-      # SEC-09 fix: optional TLS material (PEM CA cert, PKCS12 client keystore).
+      # SEC-09 修复：可选的 TLS 材料（PEM 格式 CA 证书、PKCS12 客户端密钥库）。
       ca-cert-path: ${FSD_VDA5050_MQTT_CA_CERT_PATH:}
       client-cert-path: ${FSD_VDA5050_MQTT_CLIENT_CERT_PATH:}
       client-key-path: ${FSD_VDA5050_MQTT_CLIENT_KEY_PATH:}
