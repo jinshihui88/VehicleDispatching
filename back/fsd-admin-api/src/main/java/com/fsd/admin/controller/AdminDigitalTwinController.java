@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/digital-twin")
-@Tag(name = "Digital Twin", description = "Park snapshot and what-if simulation")
+@Tag(name = "数字孪生", description = "园区快照与 what-if 推演")
 @SecurityRequirement(name = "adminToken")
 public class AdminDigitalTwinController {
 
@@ -32,10 +32,10 @@ public class AdminDigitalTwinController {
     }
 
     @GetMapping("/snapshot")
-    @Operation(summary = "Get park twin snapshot", description = "Current estimated state of all vehicles, stations, and tasks in the park")
+    @Operation(summary = "获取园区数字孪生快照", description = "园区内全部车辆、站点与任务的当前估算状态")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Snapshot returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回快照"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminDigitalTwinSnapshotResponse> snapshot(@RequestParam(required = false) Long parkId,
                                                                   HttpServletRequest request) {
@@ -44,11 +44,11 @@ public class AdminDigitalTwinController {
     }
 
     @PostMapping("/simulate")
-    @Operation(summary = "Run what-if simulation", description = "Evaluate a scenario change against the current park state")
+    @Operation(summary = "运行 what-if 推演", description = "基于当前园区状态评估场景变更")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Simulation result returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Invalid simulation parameters"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回推演结果"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "推演参数无效"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminDigitalTwinSimulateResponse> simulate(@Valid @RequestBody AdminDigitalTwinSimulateRequest request,
                                                                   HttpServletRequest httpRequest) {

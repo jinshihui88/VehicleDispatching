@@ -20,7 +20,7 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 @RestController
 @RequestMapping("/api/admin")
-@Tag(name = "Admin Streams", description = "Admin SSE ticket and stream endpoints")
+@Tag(name = "管理端流推送", description = "管理端 SSE ticket 与流推送接口")
 @SecurityRequirement(name = "adminToken")
 public class AdminStreamController {
 
@@ -37,7 +37,7 @@ public class AdminStreamController {
     }
 
     @PostMapping("/sse-ticket")
-    @Operation(summary = "Issue a short-lived SSE ticket")
+    @Operation(summary = "签发短时效 SSE ticket")
     public ApiResponse<AdminSseTicketResponse> issueTicket(HttpServletRequest request) {
         AdminAuthContext context = AdminAuthSupport.requireAuth(request);
         return ApiResponse.success(AdminSseTicketResponse.builder()
@@ -48,7 +48,7 @@ public class AdminStreamController {
 
     @GetMapping({"/dispatch/stream", "/fleet/telemetry/stream"})
     @SecurityRequirement(name = "")
-    @Operation(summary = "Open admin SSE stream with a short-lived ticket")
+    @Operation(summary = "使用短时效 ticket 打开管理端 SSE 流")
     public SseEmitter stream(@RequestParam(required = false) String ticket,
                              @RequestParam(required = false) Long parkId) {
         // 拦截器对 SSE 路径放行（EventSource 无法设置 Header），此处强制校验 ticket。

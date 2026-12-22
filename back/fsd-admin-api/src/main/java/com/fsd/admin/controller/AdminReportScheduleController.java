@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/report-schedules")
-@Tag(name = "Report Schedules", description = "Scheduled analytics email delivery")
+@Tag(name = "定时报表", description = "定时分析报表邮件投递")
 @SecurityRequirement(name = "adminToken")
 public class AdminReportScheduleController {
 
@@ -34,11 +34,11 @@ public class AdminReportScheduleController {
     }
 
     @GetMapping
-    @Operation(summary = "List report schedules")
+    @Operation(summary = "查询定时报表列表")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Schedule list returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回定时报表列表"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<List<AdminReportScheduleResponse>> list(
             @RequestParam(required = false) Long parkId, HttpServletRequest request) {
@@ -53,12 +53,12 @@ public class AdminReportScheduleController {
     }
 
     @PostMapping
-    @Operation(summary = "Create or update report schedule")
+    @Operation(summary = "创建或更新定时报表")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Schedule saved"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "定时报表已保存"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<AdminReportScheduleResponse> upsert(@Valid @RequestBody AdminReportScheduleUpsertRequest body,
                                                            @RequestParam(required = false) Long parkId,
@@ -75,11 +75,11 @@ public class AdminReportScheduleController {
     }
 
     @DeleteMapping("/{id}")
-    @Operation(summary = "Delete report schedule")
+    @Operation(summary = "删除定时报表")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Schedule deleted"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "定时报表已删除"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<Void> delete(@PathVariable Long id,
                                     @RequestParam(required = false) Long parkId,

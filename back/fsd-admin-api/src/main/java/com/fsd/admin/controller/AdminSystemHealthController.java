@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/system")
-@Tag(name = "System Health", description = "Dependency and subsystem health snapshot")
+@Tag(name = "系统健康", description = "依赖组件与子系统健康快照")
 @SecurityRequirement(name = "adminToken")
 public class AdminSystemHealthController {
 
@@ -29,10 +29,10 @@ public class AdminSystemHealthController {
     }
 
     @GetMapping("/health")
-    @Operation(summary = "System health check", description = "Returns health status of MySQL, Redis, RabbitMQ, and other dependencies")
+    @Operation(summary = "系统健康检查", description = "返回 MySQL、Redis、RabbitMQ 等依赖组件的健康状态")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Health status returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回健康状态"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminSystemHealthResponse> health(HttpServletRequest request) {
         AdminAuthSupport.requireAuth(request);
@@ -40,14 +40,14 @@ public class AdminSystemHealthController {
     }
 
     @GetMapping("/health/metrics")
-    @Operation(summary = "System detailed metrics")
+    @Operation(summary = "系统详细指标")
     public ApiResponse<AdminDetailedMetricsResponse> metrics(HttpServletRequest request) {
         AdminAuthSupport.requireAuth(request);
         return ApiResponse.success(systemHealthAdminService.getDetailedMetrics());
     }
 
     @GetMapping("/health/timeline")
-    @Operation(summary = "System health timeline")
+    @Operation(summary = "系统健康时间线")
     public ApiResponse<AdminHealthTimelineResponse> timeline(HttpServletRequest request) {
         AdminAuthSupport.requireAuth(request);
         return ApiResponse.success(AdminHealthTimelineResponse.builder()

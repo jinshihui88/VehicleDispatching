@@ -34,7 +34,7 @@ import java.time.LocalDateTime;
 
 @RestController
 @RequestMapping("/api/admin/vehicles/manage")
-@Tag(name = "Vehicle Management", description = "Vehicle CRUD, credentials, maintenance, health, and trajectory")
+@Tag(name = "车辆管理", description = "车辆 CRUD、凭证、维保、健康与轨迹")
 @SecurityRequirement(name = "adminToken")
 public class AdminVehicleManageController {
 
@@ -51,12 +51,12 @@ public class AdminVehicleManageController {
     }
 
     @PostMapping
-    @Operation(summary = "Create vehicle")
+    @Operation(summary = "创建车辆")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Vehicle created"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "车辆已创建"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<VehicleAdminDetailResponse> createVehicle(@Valid @RequestBody AdminVehicleUpsertRequest body,
                                                                  HttpServletRequest request) {
@@ -65,12 +65,12 @@ public class AdminVehicleManageController {
     }
 
     @PutMapping("/{vehicleId}")
-    @Operation(summary = "Update vehicle")
+    @Operation(summary = "更新车辆")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Vehicle updated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "车辆已更新"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<VehicleAdminDetailResponse> updateVehicle(@PathVariable Long vehicleId,
                                                                  @Valid @RequestBody AdminVehicleUpsertRequest body,
@@ -80,11 +80,11 @@ public class AdminVehicleManageController {
     }
 
     @PostMapping("/{vehicleId}/disable")
-    @Operation(summary = "Disable vehicle")
+    @Operation(summary = "禁用车辆")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Vehicle disabled"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "车辆已禁用"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<Void> disableVehicle(@PathVariable Long vehicleId, HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -93,11 +93,11 @@ public class AdminVehicleManageController {
     }
 
     @GetMapping("/{vehicleId}/credentials")
-    @Operation(summary = "List vehicle credentials")
+    @Operation(summary = "查询车辆凭证列表")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Credential list returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回凭证列表"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<List<AdminVehicleCredentialResponse>> listCredentials(@PathVariable Long vehicleId,
                                                                              HttpServletRequest request) {
@@ -106,11 +106,11 @@ public class AdminVehicleManageController {
     }
 
     @PostMapping("/{vehicleId}/credentials")
-    @Operation(summary = "Create vehicle credential")
+    @Operation(summary = "创建车辆凭证")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Credential created"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "凭证已创建"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<AdminVehicleCredentialResponse> createCredential(@PathVariable Long vehicleId,
                                                                           HttpServletRequest request) {
@@ -119,11 +119,11 @@ public class AdminVehicleManageController {
     }
 
     @PostMapping("/credentials/{credentialId}/disable")
-    @Operation(summary = "Disable vehicle credential")
+    @Operation(summary = "禁用车辆凭证")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Credential disabled"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "凭证已禁用"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<Void> disableCredential(@PathVariable Long credentialId, HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -132,11 +132,11 @@ public class AdminVehicleManageController {
     }
 
     @GetMapping("/{vehicleId}/maintenance")
-    @Operation(summary = "List vehicle maintenance records")
+    @Operation(summary = "查询车辆维保记录")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Maintenance records returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回维保记录"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<List<AdminVehicleMaintenanceResponse>> listMaintenance(@PathVariable Long vehicleId,
                                                                               HttpServletRequest request) {
@@ -145,12 +145,12 @@ public class AdminVehicleManageController {
     }
 
     @PostMapping("/maintenance")
-    @Operation(summary = "Create maintenance record")
+    @Operation(summary = "创建维保记录")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Record created"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "记录已创建"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<AdminVehicleMaintenanceResponse> createMaintenance(
             @Valid @RequestBody AdminVehicleMaintenanceUpsertRequest body,
@@ -162,11 +162,11 @@ public class AdminVehicleManageController {
     }
 
     @GetMapping("/{vehicleId}/health")
-    @Operation(summary = "Vehicle health status")
+    @Operation(summary = "车辆健康状态")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Health status returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回健康状态"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<AdminVehicleHealthResponse> health(@PathVariable Long vehicleId, HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -174,10 +174,10 @@ public class AdminVehicleManageController {
     }
 
     @GetMapping("/{vehicleId}/trajectory")
-    @Operation(summary = "Vehicle trajectory", description = "Historical position trace with optional time range and source filter")
+    @Operation(summary = "车辆轨迹", description = "历史位置轨迹，可按时间范围与来源过滤")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Trajectory data returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回轨迹数据"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<List<AdminTrajectoryPointResponse>> trajectory(@PathVariable Long vehicleId,
                                                                       @RequestParam(required = false) String source,
@@ -193,10 +193,10 @@ public class AdminVehicleManageController {
     }
 
     @GetMapping("/{vehicleId}/trajectory/dwell")
-    @Operation(summary = "Vehicle dwell points", description = "Locations where the vehicle paused for extended periods")
+    @Operation(summary = "车辆停留点", description = "车辆长时间停留的位置")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Dwell points returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回停留点"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<List<AdminTrajectoryDwellResponse>> dwellPoints(@PathVariable Long vehicleId,
                                                                        @RequestParam(required = false)

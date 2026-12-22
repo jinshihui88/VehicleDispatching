@@ -22,19 +22,19 @@ public class OpenApiConfig {
                 .info(new Info()
                         .title("DispatchFlow API")
                         .description("""
-                                Autonomous vehicle dispatch platform — admin console, core dispatch, fleet gateway, and open integration APIs.
-                                Admin endpoints (except `/api/admin/auth/login`) require header `X-Admin-Token` from login response.
-                                SSE streams require a short-lived ticket issued with `X-Admin-Token`; do not put long-lived admin tokens in URLs.
+                                无人车调度平台 —— 提供管理后台、核心调度、车队网关与开放集成 API。
+                                管理端接口（`/api/admin/auth/login` 除外）需要携带登录响应返回的 `X-Admin-Token` 请求头。
+                                SSE 流需要先用 `X-Admin-Token` 换取短时效的一次性 ticket；请勿把长期有效的管理端令牌放在 URL 中。
                                 """)
-                        .version("0.3.0")
-                        .contact(new Contact().name("DispatchFlow").url("https://github.com/1634594707/DispatchFlow"))
+                        .version("1.0")
+                        .contact(new Contact().name("DispatchFlow").url("https://github.com/jinshihui88/DispatchFlow"))
                         .license(new License().name("Proprietary")))
                 .components(new Components()
                         .addSecuritySchemes(ADMIN_TOKEN_SCHEME, new SecurityScheme()
                                 .type(SecurityScheme.Type.APIKEY)
                                 .in(SecurityScheme.In.HEADER)
                                 .name("X-Admin-Token")
-                                .description("Admin session token returned by POST /api/admin/auth/login")))
-                .addServersItem(new Server().url("http://localhost:" + serverPort).description("Local"));
+                                .description("POST /api/admin/auth/login 返回的管理端会话令牌")))
+                .addServersItem(new Server().url("http://localhost:" + serverPort).description("本地环境"));
     }
 }

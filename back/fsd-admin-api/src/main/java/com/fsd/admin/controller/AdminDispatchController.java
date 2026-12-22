@@ -87,7 +87,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin")
-@Tag(name = "Dispatch Admin", description = "Dashboard, workbench, task pool, park pilot, and order queries")
+@Tag(name = "调度管理", description = "看板、工作台、任务池、园区试点与订单查询")
 @SecurityRequirement(name = "adminToken")
 public class AdminDispatchController {
 
@@ -163,7 +163,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/orders")
-    @Operation(summary = "List all orders")
+    @Operation(summary = "查询全部订单")
     public ApiResponse<List<OrderAdminListItemResponse>> listOrders(
         @RequestParam(required = false) Long parkId, HttpServletRequest request) {
         AdminAuthSupport.requireAuth(request);
@@ -178,7 +178,7 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/orders/query")
-    @Operation(summary = "Query orders with pagination and filters")
+    @Operation(summary = "分页筛选查询订单")
     public ApiResponse<PageResponse<OrderAdminListItemResponse>> queryOrders(
             @Valid @RequestBody AdminOrderQueryRequest body,
             HttpServletRequest request) {
@@ -187,7 +187,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/orders/{orderId}")
-    @Operation(summary = "Get order detail")
+    @Operation(summary = "获取订单详情")
     public ApiResponse<OrderDetailResponse> getOrderDetail(@PathVariable Long orderId,
                                                            @RequestParam(required = false) Long parkId,
                                                            HttpServletRequest request) {
@@ -201,10 +201,10 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/orders/{orderId}/cancel")
-    @Operation(summary = "Cancel order")
+    @Operation(summary = "取消订单")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Order cancelled"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "订单已取消"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<Void> cancelOrder(@PathVariable Long orderId,
                                          @RequestBody(required = false) AdminTaskCancelRequest body,
@@ -215,7 +215,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/tasks")
-    @Operation(summary = "List all dispatch tasks")
+    @Operation(summary = "查询全部调度任务")
     public ApiResponse<List<DispatchTaskListItemResponse>> listTasks(
         @RequestParam(required = false) Long parkId, HttpServletRequest request) {
         AdminAuthSupport.requireAuth(request);
@@ -229,7 +229,7 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/tasks/query")
-    @Operation(summary = "Query tasks with pagination and filters")
+    @Operation(summary = "分页筛选查询任务")
     public ApiResponse<PageResponse<DispatchTaskListItemResponse>> queryTasks(
             @Valid @RequestBody AdminTaskQueryRequest body,
             HttpServletRequest request) {
@@ -238,7 +238,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/tasks/{taskId}")
-    @Operation(summary = "Get task detail")
+    @Operation(summary = "获取任务详情")
     public ApiResponse<DispatchTaskDetailResponse> getTaskDetail(@PathVariable Long taskId,
                                                                  @RequestParam(required = false) Long parkId,
                                                                  HttpServletRequest request) {
@@ -253,7 +253,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/tasks/{taskId}/timeline")
-    @Operation(summary = "Get unified task timeline", description = "订单创建、派车、车辆回报、执行、异常、重试、改派、取消和完成事件的统一时间线（路线图 3.2）")
+    @Operation(summary = "获取统一任务时间线", description = "订单创建、派车、车辆回报、执行、异常、重试、改派、取消和完成事件的统一时间线（路线图 3.2）")
     public ApiResponse<TaskTimelineResponse> getTaskTimeline(@PathVariable Long taskId,
                                                              @RequestParam(required = false) Long parkId,
                                                              HttpServletRequest request) {
@@ -264,11 +264,11 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/tasks/{taskId}/auto-assign")
-    @Operation(summary = "Auto-assign vehicle to task")
+    @Operation(summary = "为任务自动派车")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Assignment result returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "No vehicle available"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回派车结果"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "没有可用车辆"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<DispatchTaskAssignResponse> autoAssignTask(@PathVariable Long taskId,
                                                                   @RequestParam(required = false) Long parkId,
@@ -283,11 +283,11 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/tasks/{taskId}/manual-assign")
-    @Operation(summary = "Manually assign vehicle to task")
+    @Operation(summary = "为任务手动派车")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Assignment result returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回派车结果"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<DispatchTaskAssignResponse> manualAssignTask(@PathVariable Long taskId,
                                                                     @Valid @RequestBody AdminTaskManualAssignRequest request,
@@ -311,10 +311,10 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/tasks/{taskId}/cancel")
-    @Operation(summary = "Cancel task")
+    @Operation(summary = "取消任务")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Task cancelled"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "任务已取消"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<DispatchTaskAssignResponse> cancelTask(@PathVariable Long taskId,
                                                                 @RequestBody(required = false) AdminTaskCancelRequest body,
@@ -334,11 +334,11 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/tasks/{taskId}/reassign")
-    @Operation(summary = "Reassign task to a different vehicle")
+    @Operation(summary = "将任务改派给其他车辆")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Reassignment result returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回改派结果"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<DispatchTaskAssignResponse> reassignTask(@PathVariable Long taskId,
                                                                 @Valid @RequestBody AdminTaskManualAssignRequest request,
@@ -362,10 +362,10 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/tasks/{taskId}/bump-priority")
-    @Operation(summary = "Bump task priority")
+    @Operation(summary = "提升任务优先级")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Priority bumped"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "优先级已提升"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<Void> bumpTaskPriority(@PathVariable Long taskId,
                                               @RequestParam(required = false) Long parkId,
@@ -381,11 +381,11 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/tasks/batch/auto-assign")
-    @Operation(summary = "Batch auto-assign tasks")
+    @Operation(summary = "批量自动派车")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Batch result returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回批量处理结果"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminBatchTaskResultResponse> batchAutoAssign(@Valid @RequestBody AdminBatchTaskRequest request,
                                                                      HttpServletRequest httpRequest) {
@@ -396,11 +396,11 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/tasks/batch/cancel")
-    @Operation(summary = "Batch cancel tasks")
+    @Operation(summary = "批量取消任务")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Batch result returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回批量处理结果"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminBatchTaskResultResponse> batchCancel(@Valid @RequestBody AdminBatchTaskRequest request,
                                                                  HttpServletRequest httpRequest) {
@@ -411,11 +411,11 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/tasks/batch/reassign")
-    @Operation(summary = "Batch reassign tasks")
+    @Operation(summary = "批量改派任务")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Batch result returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回批量处理结果"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminBatchTaskResultResponse> batchReassign(@Valid @RequestBody AdminBatchTaskRequest request,
                                                                    HttpServletRequest httpRequest) {
@@ -426,11 +426,11 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/tasks/batch/unassign")
-    @Operation(summary = "Batch unassign tasks")
+    @Operation(summary = "批量取消任务派车")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Batch result returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回批量处理结果"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminBatchTaskResultResponse> batchUnassign(@Valid @RequestBody AdminBatchTaskRequest request,
                                                                    HttpServletRequest httpRequest) {
@@ -441,7 +441,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/exceptions")
-    @Operation(summary = "List dispatch exceptions")
+    @Operation(summary = "查询调度异常列表")
     public ApiResponse<List<DispatchExceptionListItemResponse>> listExceptions(
         @RequestParam(required = false) Long parkId, HttpServletRequest request) {
         AdminAuthSupport.requireAuth(request);
@@ -455,7 +455,7 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/exceptions/query")
-    @Operation(summary = "Query exceptions with pagination")
+    @Operation(summary = "分页查询异常")
     public ApiResponse<PageResponse<DispatchExceptionListItemResponse>> queryExceptions(
             @Valid @RequestBody AdminExceptionQueryRequest body,
             HttpServletRequest request) {
@@ -464,7 +464,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/dispatch/intervention-queue")
-    @Operation(summary = "Get intervention queue", description = "Tasks and exceptions awaiting manual intervention")
+    @Operation(summary = "获取人工介入队列", description = "等待人工介入的任务与异常")
     public ApiResponse<DispatchInterventionQueueResponse> getInterventionQueue(
             @RequestParam(required = false) Long parkId,
             HttpServletRequest request) {
@@ -473,7 +473,7 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/dispatch/task-pool/query")
-    @Operation(summary = "Query task pool with server-side pagination")
+    @Operation(summary = "服务端分页查询任务池")
     public ApiResponse<PageResponse<DispatchTaskListItemResponse>> queryTaskPool(
             @Valid @RequestBody AdminTaskQueryRequest body,
             HttpServletRequest request) {
@@ -482,7 +482,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/dispatch/workbench")
-    @Operation(summary = "Dispatch workbench overview", description = "Real-time task pool, vehicle status, and station summary for the workbench UI")
+    @Operation(summary = "调度工作台概览", description = "为工作台界面实时提供任务池、车辆状态与站点汇总")
     public ApiResponse<DispatchWorkbenchResponse> getDispatchWorkbench(
             @RequestParam(required = false) Long parkId,
             HttpServletRequest request) {
@@ -491,11 +491,11 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/exceptions/{exceptionId}/resolve")
-    @Operation(summary = "Resolve dispatch exception")
+    @Operation(summary = "处理调度异常")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Exception resolved"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "异常已处理"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<Void> resolveException(@PathVariable Long exceptionId,
                                               @Valid @RequestBody AdminDispatchExceptionResolveRequest request,
@@ -524,11 +524,11 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/exceptions/batch-resolve")
-    @Operation(summary = "Batch resolve dispatch exceptions")
+    @Operation(summary = "批量处理调度异常")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Exceptions resolved"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "异常已批量处理"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<Void> batchResolveExceptions(@Valid @RequestBody AdminDispatchExceptionBatchResolveRequest request,
                                                     HttpServletRequest httpRequest) {
@@ -538,7 +538,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/vehicles")
-    @Operation(summary = "List all vehicles")
+    @Operation(summary = "查询全部车辆")
     public ApiResponse<List<VehicleAdminListItemResponse>> listVehicles(
         @RequestParam(required = false) Long parkId, HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.VEHICLE, AdminAction.READ);
@@ -552,7 +552,7 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/vehicles/query")
-    @Operation(summary = "Query vehicles with pagination and filters")
+    @Operation(summary = "分页筛选查询车辆")
     public ApiResponse<PageResponse<VehicleAdminListItemResponse>> queryVehicles(
             @Valid @RequestBody AdminVehicleQueryRequest body,
             HttpServletRequest request) {
@@ -561,7 +561,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/vehicles/{vehicleId}")
-    @Operation(summary = "Get vehicle detail")
+    @Operation(summary = "获取车辆详情")
     public ApiResponse<VehicleAdminDetailResponse> getVehicleDetail(@PathVariable Long vehicleId,
                                                                     @RequestParam(required = false) Long parkId,
                                                                     HttpServletRequest request) {
@@ -582,7 +582,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/dashboard/summary")
-    @Operation(summary = "Dashboard summary", description = "Aggregated counts for tasks, vehicles, orders, and exceptions")
+    @Operation(summary = "看板汇总", description = "任务、车辆、订单与异常的汇总计数")
     public ApiResponse<AdminDashboardSummaryResponse> getDashboardSummary(
             @RequestParam(required = false) Long parkId,
             HttpServletRequest request) {
@@ -591,7 +591,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/parks")
-    @Operation(summary = "List parks", description = "Admin token or X-Mobile-Api-Key for mobile order page")
+    @Operation(summary = "查询园区列表", description = "管理端 token 或移动下单页使用的 X-Mobile-Api-Key")
     @SecurityRequirement(name = "")
     public ApiResponse<List<ParkResponse>> listParks(HttpServletRequest request) {
         requireAdminOrMobileOrderKey(request);
@@ -599,7 +599,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/park/layout")
-    @Operation(summary = "Get park layout", description = "Map layout with stations, roads, and vehicle positions")
+    @Operation(summary = "获取园区布局", description = "包含站点、道路与车辆位置的地图布局")
     @SecurityRequirement(name = "")
     public ApiResponse<ParkLayoutResponse> getParkLayout(@RequestParam(required = false) Long parkId,
                                                          HttpServletRequest request) {
@@ -611,7 +611,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/park/geo/calibration-points")
-    @Operation(summary = "List geo calibration points")
+    @Operation(summary = "查询地理校准点")
     public ApiResponse<List<GeoCalibrationPointResponse>> listGeoCalibrationPoints(
             @RequestParam(required = false) Long parkId,
             HttpServletRequest request) {
@@ -620,10 +620,10 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/park/geo/transform")
-    @Operation(summary = "Transform geo coordinates", description = "Convert between park-local coordinates and GCJ-02")
+    @Operation(summary = "地理坐标转换", description = "园区局部坐标与 GCJ-02 坐标互转")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Transform result returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Must provide parkX/parkY or longitude/latitude")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回坐标转换结果"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "必须提供 parkX/parkY 或 longitude/latitude")
     })
     public ApiResponse<GeoTransformResponse> transformGeoCoordinates(
             @RequestParam(required = false) BigDecimal parkX,
@@ -646,7 +646,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/park/metadata")
-    @Operation(summary = "Get park geo metadata", description = "阶段七 7.3：返回园区锚点/尺寸/场景标识等元数据，供前端替代硬编码 ZJF_PILOT_GEO")
+    @Operation(summary = "获取园区地理元数据", description = "阶段七 7.3：返回园区锚点/尺寸/场景标识等元数据，供前端替代硬编码 ZJF_PILOT_GEO")
     @SecurityRequirement(name = "")
     public ApiResponse<java.util.Map<String, Object>> getParkMetadata(@RequestParam(required = false) Long parkId,
                                                                        HttpServletRequest request) {
@@ -683,7 +683,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/park/stations")
-    @Operation(summary = "List park stations", description = "Admin token or X-Mobile-Api-Key for mobile order page")
+    @Operation(summary = "查询园区站点列表", description = "管理端 token 或移动下单页使用的 X-Mobile-Api-Key")
     @SecurityRequirement(name = "")
     public ApiResponse<List<ParkStationResponse>> listParkStations(@RequestParam(required = false) Long parkId,
                                                                    HttpServletRequest request) {
@@ -695,7 +695,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/park/vehicles")
-    @Operation(summary = "List park vehicle snapshots", description = "Admin token or X-Mobile-Api-Key for order tracking")
+    @Operation(summary = "查询园区车辆快照", description = "管理端 token 或 X-Mobile-Api-Key，用于订单追踪")
     @SecurityRequirement(name = "")
     public ApiResponse<List<ParkVehicleSnapshotResponse>> listParkVehicles(
             @RequestParam(required = false) Long parkId,
@@ -713,7 +713,7 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/park/geofences")
-    @Operation(summary = "List park geofences", description = "Admin token or X-Mobile-Api-Key for mobile order page")
+    @Operation(summary = "查询园区围栏列表", description = "管理端 token 或移动下单页使用的 X-Mobile-Api-Key")
     @SecurityRequirement(name = "")
     public ApiResponse<List<ParkGeofenceResponse>> listParkGeofences(@RequestParam(required = false) Long parkId,
                                                                      HttpServletRequest request) {
@@ -722,16 +722,16 @@ public class AdminDispatchController {
     }
 
     @GetMapping("/park/overview")
-    @Operation(summary = "List park overviews", description = "Summary stats for all parks")
+    @Operation(summary = "查询园区总览列表", description = "所有园区的汇总统计")
     public ApiResponse<List<ParkOverviewResponse>> listParkOverview(HttpServletRequest request) {
         AdminAuthSupport.requireAuth(request);
         return ApiResponse.success(parkPilotService.listParkOverview());
     }
 
     @GetMapping("/park/orders")
-    @Operation(summary = "List park order snapshots",
-            description = "At most 20 rows from a bounded window (non-terminal OR updated within 24h); "
-                    + "truncated=true means the window was exhausted, so this is not the park's full backlog")
+    @Operation(summary = "查询园区订单快照",
+            description = "在限定窗口内最多返回 20 行（非终态或 24 小时内更新）；"
+                    + "truncated=true 表示窗口已耗尽，因此这不是该园区的完整积压")
     @SecurityRequirement(name = "")
     public ApiResponse<ParkOrderSnapshotListResponse> listParkOrders(
         @RequestParam(required = false) Long parkId, HttpServletRequest request) {
@@ -754,8 +754,8 @@ public class AdminDispatchController {
      * 整园那两个接口原样留给大屏/工作台。
      */
     @GetMapping("/park/track")
-    @Operation(summary = "Tracking aggregate for the mobile order page",
-            description = "Admin token or X-Mobile-Api-Key; one order + its vehicle + compact recent rows")
+    @Operation(summary = "移动下单页追踪聚合",
+            description = "管理端 token 或 X-Mobile-Api-Key；返回一个订单及其车辆和精简的近期记录")
     @SecurityRequirement(name = "")
     public ApiResponse<ParkTrackResponse> getParkTrack(@RequestParam(required = false) Long parkId,
                                                        @RequestParam(required = false) Long orderId,
@@ -766,11 +766,11 @@ public class AdminDispatchController {
     }
 
     @PostMapping("/park/orders")
-    @Operation(summary = "Create park order via mobile API key", description = "Authenticated by X-Mobile-Api-Key header (SEC-06: query param no longer accepted)", security = {})
+    @Operation(summary = "通过移动端 API Key 创建园区订单", description = "通过 X-Mobile-Api-Key 请求头认证（SEC-06：不再接受查询参数传递）", security = {})
     @SecurityRequirement(name = "")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Order created"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Invalid mobile API key or validation error")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "订单已创建"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "移动端 API Key 无效或参数校验失败")
     })
     public ApiResponse<ParkOrderCreateResponse> createParkOrder(@Valid @RequestBody ParkOrderCreateRequest request,
                                                                   jakarta.servlet.http.HttpServletRequest httpRequest) {

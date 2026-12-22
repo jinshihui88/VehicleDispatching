@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/health")
-@Tag(name = "Health", description = "Public liveness probe")
+@Tag(name = "健康检查", description = "公开存活探针")
 public class HealthController {
 
     private final SystemHealthAdminService systemHealthAdminService;

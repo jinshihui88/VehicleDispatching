@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/search")
-@Tag(name = "Global Search", description = "Cross-entity keyword search for admin console")
+@Tag(name = "全局搜索", description = "面向管理控制台的跨实体关键字搜索")
 @SecurityRequirement(name = "adminToken")
 public class AdminGlobalSearchController {
 
@@ -27,10 +27,10 @@ public class AdminGlobalSearchController {
     }
 
     @GetMapping
-    @Operation(summary = "Global keyword search", description = "Search across orders, tasks, vehicles, and exceptions")
+    @Operation(summary = "全局关键字搜索", description = "跨订单、任务、车辆与异常搜索")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Search results returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回搜索结果"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminGlobalSearchResponse> search(@RequestParam String keyword,
                                                         @RequestParam(defaultValue = "20") int limit,

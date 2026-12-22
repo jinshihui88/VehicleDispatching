@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/operate-logs")
-@Tag(name = "Operate Logs", description = "Audit trail query and export")
+@Tag(name = "操作日志", description = "审计轨迹查询与导出")
 @SecurityRequirement(name = "adminToken")
 public class AdminOperateLogController {
 
@@ -32,7 +32,7 @@ public class AdminOperateLogController {
     }
 
     @PostMapping("/query")
-    @Operation(summary = "Query operation logs with pagination")
+    @Operation(summary = "分页查询操作日志")
     public ApiResponse<PageResponse<AdminOperateLogResponse>> queryLogs(
             @RequestBody AdminOperateLogQueryRequest request,
             HttpServletRequest httpRequest) {
@@ -41,7 +41,7 @@ public class AdminOperateLogController {
     }
 
     @GetMapping("/tasks/{taskId}")
-    @Operation(summary = "List operation logs by task")
+    @Operation(summary = "按任务查询操作日志")
     public ApiResponse<List<AdminOperateLogResponse>> listByTask(@PathVariable Long taskId,
                                                                  @RequestParam(required = false) Long parkId,
                                                                  HttpServletRequest httpRequest) {
@@ -52,7 +52,7 @@ public class AdminOperateLogController {
     }
 
     @GetMapping("/vehicles/{vehicleId}")
-    @Operation(summary = "List operation logs by vehicle")
+    @Operation(summary = "按车辆查询操作日志")
     public ApiResponse<List<AdminOperateLogResponse>> listByVehicle(@PathVariable Long vehicleId,
                                                                     @RequestParam(required = false) Long parkId,
                                                                     HttpServletRequest httpRequest) {
@@ -63,7 +63,7 @@ public class AdminOperateLogController {
     }
 
     @PostMapping("/export")
-    @Operation(summary = "Export operation logs as CSV")
+    @Operation(summary = "导出操作日志为 CSV")
     public ApiResponse<String> exportCsv(@RequestBody AdminOperateLogQueryRequest request,
                                          HttpServletRequest httpRequest) {
         AdminAuthSupport.requireAdmin(httpRequest);

@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/integration")
-@Tag(name = "Integration", description = "Webhooks, API keys, and delivery logs")
+@Tag(name = "集成管理", description = "Webhook、API Key 与投递日志")
 @SecurityRequirement(name = "adminToken")
 public class AdminIntegrationController {
 
@@ -37,11 +37,11 @@ public class AdminIntegrationController {
     }
 
     @GetMapping("/webhooks")
-    @Operation(summary = "List webhooks")
+    @Operation(summary = "查询 Webhook 列表")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Webhook list returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回 Webhook 列表"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<List<AdminWebhookResponse>> listWebhooks(HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -49,12 +49,12 @@ public class AdminIntegrationController {
     }
 
     @PostMapping("/webhooks")
-    @Operation(summary = "Create or update webhook")
+    @Operation(summary = "创建或更新 Webhook")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Webhook saved"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Webhook 已保存"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<AdminWebhookResponse> saveWebhook(@Valid @RequestBody AdminWebhookUpsertRequest body,
                                                          HttpServletRequest request) {
@@ -63,11 +63,11 @@ public class AdminIntegrationController {
     }
 
     @GetMapping("/webhooks/{id}/deliveries")
-    @Operation(summary = "List webhook delivery logs")
+    @Operation(summary = "查询 Webhook 投递日志")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Delivery logs returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回投递日志"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<List<AdminWebhookDeliveryLogResponse>> listDeliveries(@PathVariable Long id,
                                                                              @RequestParam(defaultValue = "50") int limit,
@@ -77,11 +77,11 @@ public class AdminIntegrationController {
     }
 
     @DeleteMapping("/webhooks/{id}")
-    @Operation(summary = "Delete webhook")
+    @Operation(summary = "删除 Webhook")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Webhook deleted"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Webhook 已删除"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<Void> deleteWebhook(@PathVariable Long id, HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -90,11 +90,11 @@ public class AdminIntegrationController {
     }
 
     @GetMapping("/api-keys")
-    @Operation(summary = "List external API keys")
+    @Operation(summary = "查询外部 API Key 列表")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "API key list returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回 API Key 列表"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<List<AdminExternalApiKeyResponse>> listApiKeys(HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -102,11 +102,11 @@ public class AdminIntegrationController {
     }
 
     @PostMapping("/api-keys")
-    @Operation(summary = "Create external API key")
+    @Operation(summary = "创建外部 API Key")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "API key created"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "API Key 已创建"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<AdminExternalApiKeyResponse> createApiKey(@RequestBody AdminApiKeyCreateRequest body,
                                                                  HttpServletRequest request) {
@@ -115,11 +115,11 @@ public class AdminIntegrationController {
     }
 
     @PostMapping("/api-keys/{id}/disable")
-    @Operation(summary = "Disable an API key")
+    @Operation(summary = "禁用 API Key")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "API key disabled"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "API Key 已禁用"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<Void> disableApiKey(@PathVariable Long id, HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);

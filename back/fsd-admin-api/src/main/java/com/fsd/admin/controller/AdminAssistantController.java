@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/admin/assistant")
-@Tag(name = "Assistant", description = "Read-only dispatch assistant (briefing / decision explanation / digest)")
+@Tag(name = "调度助手", description = "只读调度助手（运营简报 / 决策解释 / 运营摘要）")
 @SecurityRequirement(name = "Authorization")
 public class AdminAssistantController {
 
@@ -37,10 +37,10 @@ public class AdminAssistantController {
     }
 
     @GetMapping("/briefing")
-    @Operation(summary = "Operations briefing", description = "Fleet metrics, forecast availability, snapshot stats and exception overview")
+    @Operation(summary = "运营简报", description = "车队指标、预测可用性、快照统计与异常概览")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Briefing returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回运营简报"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminAssistantBriefingResponse> briefing(
             @RequestParam(defaultValue = "week") String period,
@@ -51,10 +51,10 @@ public class AdminAssistantController {
     }
 
     @GetMapping("/decisions/{orderId}")
-    @Operation(summary = "Decision explanation", description = "Deterministic explanation of why an order was dispatched the way it was")
+    @Operation(summary = "决策解释", description = "确定性解释订单为何按当时方式派单")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Explanation returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回决策解释"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminAssistantDecisionExplanationResponse> explain(
             @PathVariable Long orderId,
@@ -64,10 +64,10 @@ public class AdminAssistantController {
     }
 
     @GetMapping("/digest")
-    @Operation(summary = "Daily digest", description = "Exception summary and daily operations digest")
+    @Operation(summary = "每日运营摘要", description = "异常摘要与每日运营摘要")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Digest returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回运营摘要"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminAssistantDigestResponse> digest(
             @RequestParam(required = false) LocalDate date,

@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/open/v1")
-@Tag(name = "Open API", description = "External read-only order and task lookup (API key auth)")
+@Tag(name = "开放 API", description = "外部只读订单与任务查询（API Key 认证）")
 public class OpenIntegrationController {
 
     private final OrderQueryService orderQueryService;
@@ -27,13 +27,13 @@ public class OpenIntegrationController {
     }
 
     @GetMapping("/orders/{orderId}")
-    @Operation(summary = "Get order by ID (external)")
+    @Operation(summary = "按 ID 查询订单（外部）")
     public ApiResponse<OrderDetailResponse> getOrder(@PathVariable Long orderId) {
         return ApiResponse.success(orderQueryService.getOrderDetail(orderId));
     }
 
     @GetMapping("/tasks/{taskId}")
-    @Operation(summary = "Get task by ID (external)")
+    @Operation(summary = "按 ID 查询任务（外部）")
     public ApiResponse<DispatchTaskDetailResponse> getTask(@PathVariable Long taskId) {
         return ApiResponse.success(dispatchAdminQueryService.getTaskDetail(taskId));
     }

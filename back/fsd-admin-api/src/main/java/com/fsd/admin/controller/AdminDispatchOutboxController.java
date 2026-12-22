@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/dispatch/outbox")
-@Tag(name = "Dispatch Outbox", description = "Dispatch event delivery failure inspection")
+@Tag(name = "调度事件 Outbox", description = "调度事件投递失败排查")
 @SecurityRequirement(name = "adminToken")
 public class AdminDispatchOutboxController {
 
@@ -28,7 +28,7 @@ public class AdminDispatchOutboxController {
     }
 
     @GetMapping("/dead-letters")
-    @Operation(summary = "List dispatch event dead letters")
+    @Operation(summary = "查询调度事件死信")
     public ApiResponse<List<AdminDispatchDeadLetterResponse>> listDeadLetters(
             @RequestParam(defaultValue = "50") int limit,
             HttpServletRequest request) {

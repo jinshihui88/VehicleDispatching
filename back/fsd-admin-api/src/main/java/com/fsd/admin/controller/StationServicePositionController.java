@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/api/admin/infrastructure")
-@Tag(name = "Service Position & Map Version", description = "站点服务位 CRUD、预约查询、地图数据版本管理")
+@Tag(name = "服务位与地图版本", description = "站点服务位 CRUD、预约查询、地图数据版本管理")
 @SecurityRequirement(name = "adminToken")
 public class StationServicePositionController {
 
@@ -77,7 +77,7 @@ public class StationServicePositionController {
     }
 
     @PostMapping("/service-positions/{positionId}/toggle-status")
-    @Operation(summary = "切换服务位状态", description = "ACTIVE ↔ OUT_OF_SERVICE/MAINTENANCE/RESERVED/OCCUPIED")
+    @Operation(summary = "切换服务位状态", description = "状态流转：ACTIVE ↔ OUT_OF_SERVICE/MAINTENANCE/RESERVED/OCCUPIED")
     public ApiResponse<AdminStationServicePositionResponse> toggleStatus(
             @PathVariable Long positionId,
             HttpServletRequest request) {

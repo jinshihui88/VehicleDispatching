@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/dispatch/strategy")
-@Tag(name = "Dispatch Strategy", description = "Strategy profiles, activation, and change logs")
+@Tag(name = "调度策略", description = "策略配置、激活与变更日志")
 @SecurityRequirement(name = "adminToken")
 public class AdminDispatchStrategyController {
 
@@ -34,40 +34,35 @@ public class AdminDispatchStrategyController {
     }
 
     @GetMapping("/profiles")
-    @Operation(summary = "List strategy profiles", description = "支持按园区过滤：命中园区专属或全局模板（路线图 2.1）")
-    public ApiResponse<List<AdminDispatchStrategyResponse>> listProfiles(
-            @RequestParam(required = false) Long parkId,
-            HttpServletRequest request) {
+    @Operation(summary = "查询策略配置列表", description = "支持按园区过滤：命中园区专属或全局模板（路线图 2.1）")
+    public ApiResponse<List<AdminDispatchStrategyResponse>> listProfiles(@RequestParam(required = false) Long parkId, HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
         return ApiResponse.success(strategyAdminService.listProfiles(parkId));
     }
 
     @GetMapping("/change-logs")
-    @Operation(summary = "List strategy change logs")
+    @Operation(summary = "查询策略变更日志")
     public ApiResponse<List<AdminStrategyChangeLogResponse>> changeLogs(HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
         return ApiResponse.success(strategyAdminService.listChangeLogs());
     }
 
     @PostMapping("/profiles")
-    @Operation(summary = "Create strategy profile")
-    public ApiResponse<AdminDispatchStrategyResponse> create(@Valid @RequestBody AdminDispatchStrategyUpsertRequest body,
-                                                               HttpServletRequest request) {
+    @Operation(summary = "创建策略配置")
+    public ApiResponse<AdminDispatchStrategyResponse> create(@Valid @RequestBody AdminDispatchStrategyUpsertRequest body, HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
         return ApiResponse.success(strategyAdminService.create(body, operatorName(request)));
     }
 
     @PutMapping("/profiles/{id}")
-    @Operation(summary = "Update strategy profile")
-    public ApiResponse<AdminDispatchStrategyResponse> update(@PathVariable Long id,
-                                                             @Valid @RequestBody AdminDispatchStrategyUpsertRequest body,
-                                                             HttpServletRequest request) {
+    @Operation(summary = "更新策略配置")
+    public ApiResponse<AdminDispatchStrategyResponse> update(@PathVariable Long id, @Valid @RequestBody AdminDispatchStrategyUpsertRequest body, HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
         return ApiResponse.success(strategyAdminService.update(id, body, operatorName(request)));
     }
 
     @PostMapping("/profiles/{id}/activate")
-    @Operation(summary = "Activate strategy profile")
+    @Operation(summary = "激活策略配置")
     public ApiResponse<Void> activate(@PathVariable Long id, HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
         strategyAdminService.activate(id, operatorName(request));

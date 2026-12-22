@@ -32,7 +32,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/vertical")
-@Tag(name = "Vertical", description = "Home-textile routes, peak mode, hub, automation rules, and ops snapshot")
+@Tag(name = "垂直场景", description = "家纺园区线路、高峰模式、总仓、自动化规则与运营快照")
 @SecurityRequirement(name = "adminToken")
 public class AdminVerticalController {
 
@@ -46,7 +46,7 @@ public class AdminVerticalController {
     }
 
     @GetMapping("/routes")
-    @Operation(summary = "List dispatch routes")
+    @Operation(summary = "查询调度线路列表")
     public ApiResponse<List<AdminDispatchRouteResponse>> listRoutes(@RequestParam(required = false) Long parkId,
                                                                     HttpServletRequest request) {
         AdminAuthSupport.requireAuth(request);
@@ -54,7 +54,7 @@ public class AdminVerticalController {
     }
 
     @PostMapping("/routes")
-    @Operation(summary = "Create dispatch route")
+    @Operation(summary = "创建调度线路")
     public ApiResponse<AdminDispatchRouteResponse> createRoute(@Valid @RequestBody AdminDispatchRouteUpsertRequest body,
                                                                HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -62,7 +62,7 @@ public class AdminVerticalController {
     }
 
     @PutMapping("/routes/{routeId}")
-    @Operation(summary = "Update dispatch route")
+    @Operation(summary = "更新调度线路")
     public ApiResponse<AdminDispatchRouteResponse> updateRoute(@PathVariable Long routeId,
                                                                @Valid @RequestBody AdminDispatchRouteUpsertRequest body,
                                                                HttpServletRequest request) {
@@ -71,7 +71,7 @@ public class AdminVerticalController {
     }
 
     @PostMapping("/routes/{routeId}/toggle-status")
-    @Operation(summary = "Toggle route active status")
+    @Operation(summary = "切换线路启用状态")
     public ApiResponse<AdminDispatchRouteResponse> toggleRoute(@PathVariable Long routeId,
                                                                HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -79,7 +79,7 @@ public class AdminVerticalController {
     }
 
     @GetMapping("/peak-mode")
-    @Operation(summary = "Get peak mode config")
+    @Operation(summary = "获取高峰模式配置")
     public ApiResponse<AdminPeakModeResponse> getPeakMode(@RequestParam Long parkId,
                                                           HttpServletRequest request) {
         AdminAuthSupport.requireAuth(request);
@@ -87,7 +87,7 @@ public class AdminVerticalController {
     }
 
     @PutMapping("/peak-mode")
-    @Operation(summary = "Update peak mode config")
+    @Operation(summary = "更新高峰模式配置")
     public ApiResponse<AdminPeakModeResponse> updatePeakMode(@Valid @RequestBody AdminPeakModeUpsertRequest body,
                                                              HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -95,7 +95,7 @@ public class AdminVerticalController {
     }
 
     @GetMapping("/hub-overview")
-    @Operation(summary = "Get hub overview")
+    @Operation(summary = "获取总仓概览")
     public ApiResponse<AdminHubOverviewResponse> getHubOverview(@RequestParam(required = false) Long parkId,
                                                                   HttpServletRequest request) {
         AdminAuthSupport.requireAuth(request);
@@ -103,7 +103,7 @@ public class AdminVerticalController {
     }
 
     @GetMapping("/ops-snapshot")
-    @Operation(summary = "Get ops snapshot")
+    @Operation(summary = "获取运营快照")
     public ApiResponse<AdminOpsSnapshotResponse> getOpsSnapshot(@RequestParam(required = false) Long parkId,
                                                                 HttpServletRequest request) {
         AdminAuthSupport.requireAuth(request);
@@ -111,7 +111,7 @@ public class AdminVerticalController {
     }
 
     @GetMapping("/automation-rules")
-    @Operation(summary = "List automation rules")
+    @Operation(summary = "查询自动化规则列表")
     public ApiResponse<List<AdminAutomationRuleResponse>> listRules(@RequestParam(required = false) Long parkId,
                                                                     HttpServletRequest request) {
         AdminAuthSupport.requireAuth(request);
@@ -119,7 +119,7 @@ public class AdminVerticalController {
     }
 
     @PostMapping("/automation-rules")
-    @Operation(summary = "Create automation rule")
+    @Operation(summary = "创建自动化规则")
     public ApiResponse<AdminAutomationRuleResponse> createRule(@Valid @RequestBody AdminAutomationRuleUpsertRequest body,
                                                                HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -128,7 +128,7 @@ public class AdminVerticalController {
     }
 
     @PutMapping("/automation-rules/{ruleId}")
-    @Operation(summary = "Update automation rule")
+    @Operation(summary = "更新自动化规则")
     public ApiResponse<AdminAutomationRuleResponse> updateRule(@PathVariable Long ruleId,
                                                                @Valid @RequestBody AdminAutomationRuleUpsertRequest body,
                                                                HttpServletRequest request) {
@@ -138,7 +138,7 @@ public class AdminVerticalController {
     }
 
     @DeleteMapping("/automation-rules/{ruleId}")
-    @Operation(summary = "Delete automation rule")
+    @Operation(summary = "删除自动化规则")
     public ApiResponse<Void> deleteRule(@PathVariable Long ruleId, HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
         AdminAuthContext ctx = AdminAuthSupport.fromRequest(request);
@@ -147,7 +147,7 @@ public class AdminVerticalController {
     }
 
     @PostMapping("/automation-rules/{ruleId}/toggle")
-    @Operation(summary = "Toggle automation rule enabled/disabled")
+    @Operation(summary = "启用/禁用自动化规则")
     public ApiResponse<AdminAutomationRuleResponse> toggleRule(@PathVariable Long ruleId,
                                                                HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -156,7 +156,7 @@ public class AdminVerticalController {
     }
 
     @GetMapping("/automation-rules/{ruleId}/audit")
-    @Operation(summary = "List automation rule audit log")
+    @Operation(summary = "查询自动化规则审计日志")
     public ApiResponse<List<AdminAutomationRuleAuditResponse>> listRuleAudit(@PathVariable Long ruleId,
                                                                              HttpServletRequest request) {
         AdminAuthSupport.requireAuth(request);

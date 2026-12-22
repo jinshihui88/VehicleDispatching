@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/alert-settings")
-@Tag(name = "Alert Settings", description = "Browser notification and exception alert preferences")
+@Tag(name = "告警设置", description = "浏览器通知与异常告警偏好设置")
 @SecurityRequirement(name = "adminToken")
 public class AdminAlertSettingsController {
 
@@ -30,14 +30,14 @@ public class AdminAlertSettingsController {
     }
 
     @GetMapping
-    @Operation(summary = "Get alert settings for current user")
+    @Operation(summary = "获取当前用户的告警设置")
     public ApiResponse<AdminAlertSettingsResponse> get(HttpServletRequest request) {
         AdminAuthContext ctx = AdminAuthSupport.requireAuth(request);
         return ApiResponse.success(alertSettingsAdminService.getSettings(ctx.getUserId()));
     }
 
     @PutMapping
-    @Operation(summary = "Save alert settings for current user")
+    @Operation(summary = "保存当前用户的告警设置")
     public ApiResponse<AdminAlertSettingsResponse> save(@Valid @RequestBody AdminAlertSettingsUpsertRequest body,
                                                         HttpServletRequest request) {
         AdminAuthContext ctx = AdminAuthSupport.requireAuth(request);

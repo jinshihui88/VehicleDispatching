@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/park/road-route")
-@Tag(name = "Road Route Health", description = "道路路径健康检查")
+@Tag(name = "道路路径健康", description = "道路路径健康检查")
 @SecurityRequirement(name = "adminToken")
 public class RoadRouteHealthController {
 

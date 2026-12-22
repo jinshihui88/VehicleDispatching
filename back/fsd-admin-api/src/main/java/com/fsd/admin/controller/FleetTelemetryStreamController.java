@@ -14,7 +14,7 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 @RestController
 @RequestMapping("/api/admin/fleet")
-@Tag(name = "Fleet Telemetry Stream", description = "SSE stream for live vehicle positions on the tracking map")
+@Tag(name = "车队遥测流", description = "车辆追踪地图实时位置的 SSE 流")
 public class FleetTelemetryStreamController {
 
     private final FleetTelemetryStreamService streamService;
@@ -28,7 +28,7 @@ public class FleetTelemetryStreamController {
 
     @GetMapping(value = "/telemetry/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     @SecurityRequirement(name = "")
-    @Operation(summary = "Fleet telemetry SSE stream", description = "Live vehicle positions and sensor data. Auth via `ticket` query param.")
+    @Operation(summary = "车队遥测 SSE 流", description = "车辆实时位置与传感器数据，通过查询参数 `ticket` 认证。")
     public SseEmitter streamTelemetry(@RequestParam String ticket,
                                       @RequestParam(required = false) Long parkId) {
         ticketService.consume(ticket);

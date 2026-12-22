@@ -40,7 +40,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/infrastructure")
-@Tag(name = "Infrastructure", description = "Parks, stations, road network, parking, charging, and swap cabinets")
+@Tag(name = "园区基础设施", description = "园区、站点、路网、车位、充电桩与换电柜")
 @SecurityRequirement(name = "adminToken")
 public class AdminInfrastructureController {
 
@@ -54,14 +54,14 @@ public class AdminInfrastructureController {
     }
 
     @GetMapping("/parks")
-    @Operation(summary = "List parks")
+    @Operation(summary = "查询园区列表")
     public ApiResponse<List<AdminParkResponse>> listParks(HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
         return ApiResponse.success(infrastructureAdminService.listParks());
     }
 
     @PostMapping("/parks")
-    @Operation(summary = "Create park")
+    @Operation(summary = "创建园区")
     public ApiResponse<AdminParkResponse> createPark(@Valid @RequestBody AdminParkUpsertRequest body,
                                                      HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
@@ -69,7 +69,7 @@ public class AdminInfrastructureController {
     }
 
     @PutMapping("/parks/{parkId}")
-    @Operation(summary = "Update park")
+    @Operation(summary = "更新园区")
     public ApiResponse<AdminParkResponse> updatePark(@PathVariable Long parkId,
                                                      @Valid @RequestBody AdminParkUpsertRequest body,
                                                      HttpServletRequest request) {
@@ -78,7 +78,7 @@ public class AdminInfrastructureController {
     }
 
     @PostMapping("/parks/{parkId}/toggle-status")
-    @Operation(summary = "Toggle park active status")
+    @Operation(summary = "切换园区启用状态")
     public ApiResponse<AdminParkResponse> toggleParkStatus(@PathVariable Long parkId,
                                                            HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
@@ -86,7 +86,7 @@ public class AdminInfrastructureController {
     }
 
     @GetMapping("/stations")
-    @Operation(summary = "List stations")
+    @Operation(summary = "查询站点列表")
     public ApiResponse<List<AdminStationResponse>> listStations(@RequestParam(required = false) Long parkId,
                                                                 HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
@@ -94,7 +94,7 @@ public class AdminInfrastructureController {
     }
 
     @PostMapping("/stations")
-    @Operation(summary = "Create station")
+    @Operation(summary = "创建站点")
     public ApiResponse<AdminStationResponse> createStation(@Valid @RequestBody AdminStationUpsertRequest body,
                                                            HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
@@ -102,7 +102,7 @@ public class AdminInfrastructureController {
     }
 
     @PutMapping("/stations/{stationId}")
-    @Operation(summary = "Update station")
+    @Operation(summary = "更新站点")
     public ApiResponse<AdminStationResponse> updateStation(@PathVariable Long stationId,
                                                            @Valid @RequestBody AdminStationUpsertRequest body,
                                                            HttpServletRequest request) {
@@ -111,7 +111,7 @@ public class AdminInfrastructureController {
     }
 
     @GetMapping("/parking-slots")
-    @Operation(summary = "List parking slots")
+    @Operation(summary = "查询车位列表")
     public ApiResponse<List<AdminParkingSlotResponse>> listParkingSlots(@RequestParam(required = false) Long parkId,
                                                                         HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
@@ -119,7 +119,7 @@ public class AdminInfrastructureController {
     }
 
     @PostMapping("/parking-slots")
-    @Operation(summary = "Create parking slot")
+    @Operation(summary = "创建车位")
     public ApiResponse<AdminParkingSlotResponse> createParkingSlot(@Valid @RequestBody AdminParkingSlotUpsertRequest body,
                                                                    HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
@@ -127,7 +127,7 @@ public class AdminInfrastructureController {
     }
 
     @PutMapping("/parking-slots/{slotId}")
-    @Operation(summary = "Update parking slot")
+    @Operation(summary = "更新车位")
     public ApiResponse<AdminParkingSlotResponse> updateParkingSlot(@PathVariable Long slotId,
                                                                    @Valid @RequestBody AdminParkingSlotUpsertRequest body,
                                                                    HttpServletRequest request) {
@@ -136,7 +136,7 @@ public class AdminInfrastructureController {
     }
 
     @GetMapping("/charging-piles")
-    @Operation(summary = "List charging piles")
+    @Operation(summary = "查询充电桩列表")
     public ApiResponse<List<AdminChargingPileResponse>> listChargingPiles(@RequestParam(required = false) Long parkId,
                                                                           HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
@@ -144,7 +144,7 @@ public class AdminInfrastructureController {
     }
 
     @PostMapping("/charging-piles")
-    @Operation(summary = "Create charging pile")
+    @Operation(summary = "创建充电桩")
     public ApiResponse<AdminChargingPileResponse> createChargingPile(@Valid @RequestBody AdminChargingPileUpsertRequest body,
                                                                        HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
@@ -152,7 +152,7 @@ public class AdminInfrastructureController {
     }
 
     @PutMapping("/charging-piles/{pileId}")
-    @Operation(summary = "Update charging pile")
+    @Operation(summary = "更新充电桩")
     public ApiResponse<AdminChargingPileResponse> updateChargingPile(@PathVariable Long pileId,
                                                                      @Valid @RequestBody AdminChargingPileUpsertRequest body,
                                                                      HttpServletRequest request) {
@@ -161,7 +161,7 @@ public class AdminInfrastructureController {
     }
 
     @GetMapping("/swap-cabinets")
-    @Operation(summary = "List battery swap cabinets")
+    @Operation(summary = "查询换电柜列表")
     public ApiResponse<List<AdminBatterySwapCabinetResponse>> listSwapCabinets(
             @RequestParam(required = false) Long parkId,
             HttpServletRequest request) {
@@ -170,7 +170,7 @@ public class AdminInfrastructureController {
     }
 
     @PostMapping("/swap-cabinets")
-    @Operation(summary = "Create battery swap cabinet")
+    @Operation(summary = "创建换电柜")
     public ApiResponse<AdminBatterySwapCabinetResponse> createSwapCabinet(
             @Valid @RequestBody AdminBatterySwapCabinetUpsertRequest body,
             HttpServletRequest request) {
@@ -179,7 +179,7 @@ public class AdminInfrastructureController {
     }
 
     @PutMapping("/swap-cabinets/{cabinetId}")
-    @Operation(summary = "Update battery swap cabinet")
+    @Operation(summary = "更新换电柜")
     public ApiResponse<AdminBatterySwapCabinetResponse> updateSwapCabinet(
             @PathVariable Long cabinetId,
             @Valid @RequestBody AdminBatterySwapCabinetUpsertRequest body,
@@ -189,7 +189,7 @@ public class AdminInfrastructureController {
     }
 
     @PostMapping("/swap-cabinets/{cabinetId}/delete")
-    @Operation(summary = "Delete battery swap cabinet")
+    @Operation(summary = "删除换电柜")
     public ApiResponse<Void> deleteSwapCabinet(@PathVariable Long cabinetId, HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
         infrastructureAdminService.deleteBatterySwapCabinet(cabinetId);
@@ -197,7 +197,7 @@ public class AdminInfrastructureController {
     }
 
     @GetMapping("/road-nodes")
-    @Operation(summary = "List road nodes")
+    @Operation(summary = "查询路网节点列表")
     public ApiResponse<List<AdminRoadNodeResponse>> listRoadNodes(@RequestParam(required = false) Long parkId,
                                                                   HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
@@ -205,7 +205,7 @@ public class AdminInfrastructureController {
     }
 
     @PostMapping("/road-nodes")
-    @Operation(summary = "Create road node")
+    @Operation(summary = "创建路网节点")
     public ApiResponse<AdminRoadNodeResponse> createRoadNode(@Valid @RequestBody AdminRoadNodeUpsertRequest body,
                                                              HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
@@ -213,7 +213,7 @@ public class AdminInfrastructureController {
     }
 
     @PutMapping("/road-nodes/{nodeId}")
-    @Operation(summary = "Update road node")
+    @Operation(summary = "更新路网节点")
     public ApiResponse<AdminRoadNodeResponse> updateRoadNode(@PathVariable Long nodeId,
                                                              @Valid @RequestBody AdminRoadNodeUpsertRequest body,
                                                              HttpServletRequest request) {
@@ -222,7 +222,7 @@ public class AdminInfrastructureController {
     }
 
     @GetMapping("/road-segments")
-    @Operation(summary = "List road segments")
+    @Operation(summary = "查询路段列表")
     public ApiResponse<List<AdminRoadSegmentResponse>> listRoadSegments(@RequestParam(required = false) Long parkId,
                                                                         HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
@@ -230,7 +230,7 @@ public class AdminInfrastructureController {
     }
 
     @PostMapping("/road-segments")
-    @Operation(summary = "Create road segment")
+    @Operation(summary = "创建路段")
     public ApiResponse<AdminRoadSegmentResponse> createRoadSegment(@Valid @RequestBody AdminRoadSegmentUpsertRequest body,
                                                                    HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
@@ -238,7 +238,7 @@ public class AdminInfrastructureController {
     }
 
     @PutMapping("/road-segments/{segmentId}")
-    @Operation(summary = "Update road segment")
+    @Operation(summary = "更新路段")
     public ApiResponse<AdminRoadSegmentResponse> updateRoadSegment(@PathVariable Long segmentId,
                                                                    @Valid @RequestBody AdminRoadSegmentUpsertRequest body,
                                                                    HttpServletRequest request) {
@@ -247,7 +247,7 @@ public class AdminInfrastructureController {
     }
 
     @PostMapping("/road-segments/{segmentId}/toggle-status")
-    @Operation(summary = "Toggle road segment status")
+    @Operation(summary = "切换路段状态")
     public ApiResponse<AdminRoadSegmentResponse> toggleRoadSegmentStatus(@PathVariable Long segmentId,
                                                                          HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
@@ -255,7 +255,7 @@ public class AdminInfrastructureController {
     }
 
     @GetMapping("/geofences")
-    @Operation(summary = "List geofences")
+    @Operation(summary = "查询地理围栏列表")
     public ApiResponse<List<AdminGeofenceResponse>> listGeofences(@RequestParam Long parkId,
                                                                   HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
@@ -263,7 +263,7 @@ public class AdminInfrastructureController {
     }
 
     @PostMapping("/geofences")
-    @Operation(summary = "Create geofence")
+    @Operation(summary = "创建地理围栏")
     public ApiResponse<AdminGeofenceResponse> createGeofence(@Valid @RequestBody AdminGeofenceUpsertRequest body,
                                                              HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
@@ -271,7 +271,7 @@ public class AdminInfrastructureController {
     }
 
     @PutMapping("/geofences/{geofenceId}")
-    @Operation(summary = "Update geofence")
+    @Operation(summary = "更新地理围栏")
     public ApiResponse<AdminGeofenceResponse> updateGeofence(@PathVariable Long geofenceId,
                                                              @Valid @RequestBody AdminGeofenceUpdateRequest body,
                                                              HttpServletRequest request) {
@@ -280,7 +280,7 @@ public class AdminInfrastructureController {
     }
 
     @PostMapping("/geofences/{geofenceId}/delete")
-    @Operation(summary = "Delete geofence")
+    @Operation(summary = "删除地理围栏")
     public ApiResponse<Void> deleteGeofence(@PathVariable Long geofenceId, HttpServletRequest request) {
         adminPermissionService.check(request, AdminResource.INFRASTRUCTURE, AdminAction.WRITE);
         infrastructureAdminService.deleteGeofence(geofenceId);

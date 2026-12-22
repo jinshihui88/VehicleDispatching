@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/api/admin/dispatch/decisions")
-@Tag(name = "Dispatch Decisions", description = "Read-side explanation of past vehicle-selection decisions")
+@Tag(name = "调度决策快照", description = "历史选车决策的读侧解释")
 @SecurityRequirement(name = "adminToken")
 public class AdminDecisionSnapshotController {
 
@@ -42,8 +42,8 @@ public class AdminDecisionSnapshotController {
     }
 
     @GetMapping
-    @Operation(summary = "List decision snapshots for a task or order",
-            description = "Returns the candidate funnel and per-candidate score breakdown, newest first")
+    @Operation(summary = "查询任务或订单的决策快照",
+            description = "返回候选漏斗及各候选的评分明细，按时间倒序")
     public ApiResponse<List<AdminDecisionExplainResponse>> list(@RequestParam(required = false) Long taskId,
                                                                 @RequestParam(required = false) Long orderId,
                                                                 @RequestParam(required = false) Integer limit,

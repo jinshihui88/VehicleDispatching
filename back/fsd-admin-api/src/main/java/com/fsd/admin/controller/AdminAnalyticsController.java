@@ -35,7 +35,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/analytics")
-@Tag(name = "Analytics", description = "Efficiency, KPI, peak compare, and report export")
+@Tag(name = "运营分析", description = "效率、KPI、高峰对比与报表导出")
 @SecurityRequirement(name = "adminToken")
 public class AdminAnalyticsController {
 
@@ -49,10 +49,10 @@ public class AdminAnalyticsController {
     }
 
     @GetMapping("/efficiency")
-    @Operation(summary = "Efficiency metrics", description = "Task completion rate, average duration, and utilization by period")
+    @Operation(summary = "效率指标", description = "按周期统计任务完成率、平均耗时与利用率")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Efficiency data returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回效率数据"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminAnalyticsEfficiencyResponse> efficiency(
             @RequestParam(defaultValue = "week") String period,
@@ -63,10 +63,10 @@ public class AdminAnalyticsController {
     }
 
     @GetMapping("/station-hourly")
-    @Operation(summary = "Station-hourly demand", description = "P1-1: order demand aggregated by pickup station and hour of day")
+    @Operation(summary = "站点分时段需求", description = "P1-1：按取货站点与一天中的小时聚合的订单需求")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Station-hourly demand returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回站点分时段需求"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminAnalyticsStationHourResponse> stationHourly(
             @RequestParam(defaultValue = "week") String period,
@@ -77,10 +77,10 @@ public class AdminAnalyticsController {
     }
 
     @GetMapping("/exceptions")
-    @Operation(summary = "Exception analysis", description = "Exception counts, trends, and severity distribution")
+    @Operation(summary = "异常分析", description = "异常数量、趋势与严重级别分布")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Exception analysis returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回异常分析"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminAnalyticsExceptionResponse> exceptions(
             @RequestParam(defaultValue = "week") String period,
@@ -91,10 +91,10 @@ public class AdminAnalyticsController {
     }
 
     @GetMapping("/daily-summary")
-    @Operation(summary = "Daily summary", description = "Aggregated metrics for a single day")
+    @Operation(summary = "每日汇总", description = "单日汇总指标")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Daily summary returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回每日汇总"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminAnalyticsDailySummaryResponse> dailySummary(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
@@ -105,10 +105,10 @@ public class AdminAnalyticsController {
     }
 
     @GetMapping("/charging")
-    @Operation(summary = "Charging overview", description = "Charging pile utilization and session statistics")
+    @Operation(summary = "充电概览", description = "充电桩利用率与会话统计")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Charging overview returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回充电概览"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminAnalyticsChargingOverviewResponse> chargingOverview(
             @RequestParam(required = false) Long parkId, HttpServletRequest request) {
@@ -123,10 +123,10 @@ public class AdminAnalyticsController {
     }
 
     @GetMapping("/park-comparison")
-    @Operation(summary = "Cross-park comparison", description = "Side-by-side efficiency metrics across all parks")
+    @Operation(summary = "跨园区对比", description = "所有园区效率指标并排对比")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Comparison data returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回对比数据"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<List<AdminAnalyticsParkCompareItem>> parkComparison(
             @RequestParam(defaultValue = "week") String period,
@@ -136,10 +136,10 @@ public class AdminAnalyticsController {
     }
 
     @GetMapping("/chain-kpi")
-    @Operation(summary = "Chain KPI", description = "End-to-end dispatch chain key performance indicators")
+    @Operation(summary = "调度链条 KPI", description = "端到端调度链条关键绩效指标")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Chain KPI returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回链条 KPI"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminAnalyticsChainKpiResponse> chainKpi(
             @RequestParam(defaultValue = "week") String period,
@@ -150,10 +150,10 @@ public class AdminAnalyticsController {
     }
 
     @GetMapping("/peak-compare")
-    @Operation(summary = "Peak period comparison", description = "Compare metrics between peak and off-peak hours")
+    @Operation(summary = "高峰时段对比", description = "对比高峰与平峰时段指标")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Peak comparison returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回高峰对比"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminPeakCompareResponse> peakCompare(
             @RequestParam(defaultValue = "week") String period,
@@ -164,11 +164,11 @@ public class AdminAnalyticsController {
     }
 
     @GetMapping("/energy-forecast")
-    @Operation(summary = "Energy demand forecast",
-            description = "Read-only 24h charging demand profile per station (ALG-FC), with staleness flags")
+    @Operation(summary = "补能需求预测",
+            description = "按站点返回只读的 24 小时补能需求曲线（ALG-FC），带数据过期标记")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Forecast profiles returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回预测曲线"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminAnalyticsEnergyForecastResponse> energyForecast(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
@@ -179,10 +179,10 @@ public class AdminAnalyticsController {
     }
 
     @GetMapping("/export/pdf")
-    @Operation(summary = "Export daily report as PDF")
+    @Operation(summary = "导出日报为 PDF")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "PDF file returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回 PDF 文件"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public void exportPdf(@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
                           @RequestParam(required = false) Long parkId,
@@ -197,10 +197,10 @@ public class AdminAnalyticsController {
     }
 
     @GetMapping("/export/csv")
-    @Operation(summary = "Export analytics dataset as CSV")
+    @Operation(summary = "导出分析数据集为 CSV")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "CSV file returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回 CSV 文件"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public void exportCsv(@RequestParam String dataset,
                           @RequestParam(defaultValue = "week") String period,

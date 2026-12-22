@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/users")
-@Tag(name = "User Management", description = "Admin users and RBAC roles")
+@Tag(name = "用户管理", description = "管理端用户与 RBAC 角色")
 @SecurityRequirement(name = "adminToken")
 public class AdminUserController {
 
@@ -34,11 +34,11 @@ public class AdminUserController {
     }
 
     @GetMapping
-    @Operation(summary = "List admin users")
+    @Operation(summary = "查询管理员用户列表")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "User list returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回用户列表"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<List<AdminUserResponse>> listUsers(HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -46,12 +46,12 @@ public class AdminUserController {
     }
 
     @PostMapping
-    @Operation(summary = "Create admin user")
+    @Operation(summary = "创建管理员用户")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "User created"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error or username taken"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "用户已创建"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败或用户名已被占用"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<AdminUserResponse> createUser(@Valid @RequestBody AdminUserCreateRequest body,
                                                      HttpServletRequest request) {
@@ -60,12 +60,12 @@ public class AdminUserController {
     }
 
     @PutMapping("/{userId}")
-    @Operation(summary = "Update admin user")
+    @Operation(summary = "更新管理员用户")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "User updated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "用户已更新"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<AdminUserResponse> updateUser(@PathVariable Long userId,
                                                        @Valid @RequestBody AdminUserUpdateRequest body,
@@ -75,11 +75,11 @@ public class AdminUserController {
     }
 
     @PostMapping("/{userId}/disable")
-    @Operation(summary = "Disable admin user")
+    @Operation(summary = "禁用管理员用户")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "User disabled"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "用户已禁用"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<Void> disableUser(@PathVariable Long userId, HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);

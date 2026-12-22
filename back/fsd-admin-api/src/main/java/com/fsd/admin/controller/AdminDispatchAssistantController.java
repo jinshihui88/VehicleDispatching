@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/assistant")
-@Tag(name = "Dispatch Assistant", description = "Rule-based voice/text command interpretation")
+@Tag(name = "指令助手", description = "基于规则的语音/文本指令解析")
 @SecurityRequirement(name = "adminToken")
 public class AdminDispatchAssistantController {
 
@@ -29,11 +29,11 @@ public class AdminDispatchAssistantController {
     }
 
     @PostMapping("/interpret")
-    @Operation(summary = "Interpret dispatch command", description = "Parse a natural-language or shorthand command into structured dispatch actions")
+    @Operation(summary = "解析调度指令", description = "把自然语言或简写指令解析为结构化调度动作")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Interpretation result returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Unrecognized command"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回指令解析结果"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "无法识别的指令"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminAssistantResponse> interpret(@Valid @RequestBody AdminAssistantRequest request,
                                                         HttpServletRequest httpRequest) {

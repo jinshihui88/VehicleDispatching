@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/dispatch/pause")
-@Tag(name = "Dispatch Pause", description = "Global or per-park dispatch pause control")
+@Tag(name = "暂停派单", description = "全局或按园区的暂停派单控制")
 @SecurityRequirement(name = "adminToken")
 public class AdminDispatchPauseController {
 
@@ -32,10 +32,10 @@ public class AdminDispatchPauseController {
     }
 
     @GetMapping
-    @Operation(summary = "Get dispatch pause status", description = "Returns whether dispatch is paused globally or for a specific park")
+    @Operation(summary = "获取暂停派单状态", description = "返回全局或指定园区是否处于暂停派单状态")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Pause status returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回暂停状态"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminDispatchPauseStatusResponse> status(@RequestParam(required = false) Long parkId,
                                                                 HttpServletRequest request) {
@@ -44,12 +44,12 @@ public class AdminDispatchPauseController {
     }
 
     @PostMapping
-    @Operation(summary = "Set dispatch pause state", description = "Pause or resume dispatch globally or for a specific park")
+    @Operation(summary = "设置暂停派单状态", description = "全局或按园区暂停/恢复派单")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Pause state updated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "暂停状态已更新"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<AdminDispatchPauseStatusResponse> setPaused(@Valid @RequestBody AdminDispatchPauseRequest body,
                                                                    HttpServletRequest request) {

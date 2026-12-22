@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/traffic")
-@Tag(name = "Traffic", description = "Congestion overview, segment control, and pause zones")
+@Tag(name = "交通管制", description = "拥堵总览、路段控制与暂停区")
 @SecurityRequirement(name = "adminToken")
 public class AdminTrafficController {
 
@@ -36,7 +36,7 @@ public class AdminTrafficController {
     }
 
     @GetMapping("/overview")
-    @Operation(summary = "Traffic segment overview")
+    @Operation(summary = "路段交通总览")
     public ApiResponse<List<AdminTrafficSegmentResponse>> overview(@RequestParam(required = false) Long parkId,
                                                                    HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -44,14 +44,14 @@ public class AdminTrafficController {
     }
 
     @GetMapping("/summary")
-    @Operation(summary = "Traffic summary")
+    @Operation(summary = "交通汇总")
     public ApiResponse<AdminTrafficSummaryResponse> summary(@RequestParam(required = false) Long parkId, HttpServletRequest request) {
         AdminAuthSupport.requireAuth(request);
         return ApiResponse.success(trafficAdminService.getSummary(parkId));
     }
 
     @PostMapping("/refresh-congestion")
-    @Operation(summary = "Refresh congestion data")
+    @Operation(summary = "刷新拥堵数据")
     public ApiResponse<Void> refresh(@RequestParam(required = false) Long parkId, HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
         trafficAdminService.refreshCongestion(parkId);
@@ -59,7 +59,7 @@ public class AdminTrafficController {
     }
 
     @GetMapping("/segments/{segmentId}/impact")
-    @Operation(summary = "Get segment impact analysis")
+    @Operation(summary = "获取路段影响分析")
     public ApiResponse<AdminTrafficSegmentImpactResponse> segmentImpact(@PathVariable Long segmentId,
                                                                       HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -67,7 +67,7 @@ public class AdminTrafficController {
     }
 
     @PostMapping("/segments/{segmentId}/disable")
-    @Operation(summary = "Disable road segment")
+    @Operation(summary = "禁用路段")
     public ApiResponse<AdminTrafficSegmentResponse> disableSegment(@PathVariable Long segmentId,
                                                                    HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -75,7 +75,7 @@ public class AdminTrafficController {
     }
 
     @PostMapping("/segments/{segmentId}/downgrade-congestion")
-    @Operation(summary = "Downgrade segment congestion level")
+    @Operation(summary = "降低路段拥堵等级")
     public ApiResponse<AdminTrafficSegmentResponse> downgradeCongestion(@PathVariable Long segmentId,
                                                                           HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -83,7 +83,7 @@ public class AdminTrafficController {
     }
 
     @GetMapping("/pause-zones")
-    @Operation(summary = "List traffic pause zones")
+    @Operation(summary = "查询交通管制暂停区")
     public ApiResponse<List<AdminTrafficPauseZoneResponse>> listPauseZones(@RequestParam(required = false) Long parkId,
                                                                            HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -91,7 +91,7 @@ public class AdminTrafficController {
     }
 
     @PostMapping("/pause-zones")
-    @Operation(summary = "Add traffic pause zone")
+    @Operation(summary = "新增交通管制暂停区")
     public ApiResponse<AdminTrafficPauseZoneResponse> addPauseZone(@Valid @RequestBody AdminTrafficPauseZoneRequest body,
                                                                    HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);
@@ -99,7 +99,7 @@ public class AdminTrafficController {
     }
 
     @DeleteMapping("/pause-zones")
-    @Operation(summary = "Clear traffic pause zones")
+    @Operation(summary = "清空交通管制暂停区")
     public ApiResponse<Void> clearPauseZones(@RequestParam(required = false) Long parkId,
                                              HttpServletRequest request) {
         AdminAuthSupport.requireAdmin(request);

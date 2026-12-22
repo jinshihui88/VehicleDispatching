@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 @RequestMapping("/api/admin/dispatch/policy")
-@Tag(name = "Dispatch Policy Stage", description = "Runtime SHADOW/GRAY/PRIMARY stage and challenger routing")
+@Tag(name = "策略晋级阶段", description = "运行期 SHADOW/GRAY/PRIMARY 阶段与挑战者策略路由")
 @SecurityRequirement(name = "adminToken")
 public class AdminDecisionPolicyController {
 
@@ -42,7 +42,7 @@ public class AdminDecisionPolicyController {
     }
 
     @GetMapping
-    @Operation(summary = "Current effective policy stage", description = "Shows config value, runtime override and routable policies")
+    @Operation(summary = "当前生效的策略阶段", description = "展示配置值、运行时覆盖值与可路由的策略")
     public ApiResponse<Map<String, Object>> status(HttpServletRequest request) {
         AdminAuthSupport.requireAuth(request);
         Map<String, Object> body = new LinkedHashMap<>();
@@ -60,8 +60,8 @@ public class AdminDecisionPolicyController {
     }
 
     @PostMapping
-    @Operation(summary = "Switch policy stage at runtime",
-            description = "mode=OFF|SHADOW|GRAY|PRIMARY; reset=true hands control back to the config file")
+    @Operation(summary = "运行期切换策略阶段",
+            description = "mode=OFF|SHADOW|GRAY|PRIMARY；reset=true 时把控制权交回配置文件")
     public ApiResponse<Map<String, Object>> switchStage(@RequestParam(required = false) String mode,
                                                         @RequestParam(required = false) Integer grayPercent,
                                                         @RequestParam(required = false) String challenger,

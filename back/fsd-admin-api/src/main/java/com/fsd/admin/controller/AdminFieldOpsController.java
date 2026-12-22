@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin/field-ops")
-@Tag(name = "Field Ops", description = "On-site tickets and exception assignment")
+@Tag(name = "现场运维", description = "现场工单与异常指派")
 @SecurityRequirement(name = "adminToken")
 public class AdminFieldOpsController {
 
@@ -36,12 +36,12 @@ public class AdminFieldOpsController {
     }
 
     @PostMapping("/exceptions/{exceptionId}/assign")
-    @Operation(summary = "Assign exception to field ops", description = "Creates a field-ops ticket from a dispatch exception")
+    @Operation(summary = "将异常指派给现场运维", description = "根据调度异常创建现场运维工单")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Ticket created"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Validation error"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "Admin role required")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "工单已创建"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "参数校验失败"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "403", description = "需要管理员角色")
     })
     public ApiResponse<AdminFieldOpsTicketResponse> assign(@PathVariable Long exceptionId,
                                                            @Valid @RequestBody AdminFieldOpsAssignRequest body,
@@ -60,10 +60,10 @@ public class AdminFieldOpsController {
     }
 
     @GetMapping("/tickets")
-    @Operation(summary = "List field-ops tickets", description = "Filter by assignee or status")
+    @Operation(summary = "查询现场运维工单列表", description = "按处理人或状态过滤")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Ticket list returned"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "已返回工单列表"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<List<AdminFieldOpsTicketResponse>> list(@RequestParam(required = false) Long assigneeUserId,
                                                                @RequestParam(required = false) String status,
@@ -82,11 +82,11 @@ public class AdminFieldOpsController {
     }
 
     @PutMapping("/tickets/{ticketId}/status")
-    @Operation(summary = "Update ticket status", description = "Transition a field-ops ticket to a new status")
+    @Operation(summary = "更新工单状态", description = "将现场运维工单流转到新状态")
     @ApiResponses({
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Status updated"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Invalid status value"),
-            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Not authenticated")
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "状态已更新"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "状态值无效"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "未认证")
     })
     public ApiResponse<AdminFieldOpsTicketResponse> updateStatus(@PathVariable Long ticketId,
                                                                  @Valid @RequestBody AdminFieldOpsStatusUpdateRequest body,
