@@ -107,29 +107,30 @@
             <span><i class="legend-line charge"></i>回充走廊</span>
             <span><i class="legend-line service-range"></i>运营范围 5.5 × 6.2 km</span>
           </div>
-          <section class="map-status-bar" aria-label="地图数据状态">
-            <div class="status-item">
-              <span class="status-label">坐标系</span>
-              <span class="status-value">GCJ-02</span>
-            </div>
-            <div class="status-item">
-              <span class="status-label">地图版本</span>
-              <span class="status-value">{{ mapVersionLabel }}</span>
-            </div>
-            <div class="status-item">
-              <span class="status-label">路线来源</span>
-              <span class="status-value">{{ routeSourceLabel }}</span>
-            </div>
-            <div class="status-item">
-              <span class="status-label">层级</span>
-              <span class="status-value">{{ mapLevel }}</span>
-            </div>
-            <div class="status-item status-time">
-              <span class="status-label">更新时间</span>
-              <span class="status-value">{{ lastUpdatedLabel }}</span>
-            </div>
-          </section>
         </div>
+
+        <section class="map-status-bar" aria-label="地图数据状态">
+          <div class="status-item">
+            <span class="status-label">坐标系</span>
+            <span class="status-value">GCJ-02</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">地图版本</span>
+            <span class="status-value">{{ mapVersionLabel }}</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">路线来源</span>
+            <span class="status-value">{{ routeSourceLabel }}</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">层级</span>
+            <span class="status-value">{{ mapLevel }}</span>
+          </div>
+          <div class="status-item status-time">
+            <span class="status-label">更新时间</span>
+            <span class="status-value">{{ lastUpdatedLabel }}</span>
+          </div>
+        </section>
 
         <div class="scene-rail">
           <button
@@ -1292,12 +1293,31 @@ button {
   box-shadow: var(--fsd-shadow-popover);
 }
 .map-status-bar {
-  background: var(--fsd-surface-glass-strong);
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+  overflow: visible;
+  min-height: 42px;
+  border-top: 1px solid var(--fsd-border);
+  background: rgba(9, 18, 36, 0.72);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.status-item {
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  border-right: 1px solid var(--fsd-border-split);
+}
+.status-item.status-time {
+  margin-left: auto;
+  border-right: 0;
 }
 .status-label {
   color: var(--fsd-text-tertiary);
+  letter-spacing: 0.04em;
+}
+.status-value {
+  color: var(--fsd-text-primary);
 }
 
 /* ── Scene cards ── */
