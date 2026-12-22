@@ -14,7 +14,7 @@
     </div>
 
     <!-- ════ Navigation ════ -->
-    <nav class="sidebar-nav" v-if="visibleNavItems.length > 0">
+    <nav v-if="visibleNavItems.length > 0" class="sidebar-nav">
       <template v-for="item in visibleNavItems" :key="item.key">
         <!-- ── Leaf Item (no children: 调度工作台 / 数字孪生) ── -->
         <button
@@ -66,22 +66,64 @@
 
             <Transition name="sidebar-slide">
               <div v-show="expandedGroups.has(item.key)" class="nav-group-items">
-                <button
-                  v-for="child in item.children"
-                  :key="child.key"
-                  class="nav-item"
-                  :class="{ 'nav-item--active': selectedKeys[0] === child.key }"
-                  @click="handleNavClick(child.key, child.path)"
-                >
-                  <span class="nav-item__label nav-item__label--child">{{ child.label }}</span>
-                  <NavMenuBadgeIcon
-                    v-if="child.badge"
-                    :badge="child.badge"
-                    :workbench-badge-count="workbenchBadgeCount"
-                    :exception-badge-count="exceptionBadgeCount"
-                  />
-                  <span v-if="selectedKeys[0] === child.key" class="nav-item__accent" />
-                </button>
+                <template v-for="child in item.children" :key="child.key">
+                  <!-- L3 分组（如 配置 → 基础设施 / 运营策略 / 系统管理）：点击展开三级叶子 -->
+                  <template v-if="hasChildren(child)">
+                    <button
+                      class="nav-subgroup-header"
+                      :class="{ 'nav-subgroup-header--active': isGroupActive(child) }"
+                      :aria-expanded="expandedSubGroups.has(child.key)"
+                      @click="toggleSubGroup(child.key)"
+                    >
+                      <span class="nav-item__label nav-item__label--child">{{ child.label }}</span>
+                      <span
+                        class="nav-subgroup-arrow"
+                        :class="{ 'is-open': expandedSubGroups.has(child.key) }"
+                      >
+                        <CaretDownOutlined />
+                      </span>
+                    </button>
+                    <Transition name="sidebar-slide">
+                      <div v-show="expandedSubGroups.has(child.key)" class="nav-subgroup-items">
+                        <button
+                          v-for="leaf in child.children || []"
+                          :key="leaf.key"
+                          class="nav-item nav-item--leaf"
+                          :class="{ 'nav-item--active': selectedKeys[0] === leaf.key }"
+                          @click="handleNavClick(leaf.key, leaf.path)"
+                        >
+                          <span class="nav-item__label nav-item__label--grandchild">{{
+                            leaf.label
+                          }}</span>
+                          <NavMenuBadgeIcon
+                            v-if="leaf.badge"
+                            :badge="leaf.badge"
+                            :workbench-badge-count="workbenchBadgeCount"
+                            :exception-badge-count="exceptionBadgeCount"
+                          />
+                          <span v-if="selectedKeys[0] === leaf.key" class="nav-item__accent" />
+                        </button>
+                      </div>
+                    </Transition>
+                  </template>
+
+                  <!-- L2 叶子 -->
+                  <button
+                    v-else
+                    class="nav-item"
+                    :class="{ 'nav-item--active': selectedKeys[0] === child.key }"
+                    @click="handleNavClick(child.key, child.path)"
+                  >
+                    <span class="nav-item__label nav-item__label--child">{{ child.label }}</span>
+                    <NavMenuBadgeIcon
+                      v-if="child.badge"
+                      :badge="child.badge"
+                      :workbench-badge-count="workbenchBadgeCount"
+                      :exception-badge-count="exceptionBadgeCount"
+                    />
+                    <span v-if="selectedKeys[0] === child.key" class="nav-item__accent" />
+                  </button>
+                </template>
               </div>
             </Transition>
           </template>
@@ -112,26 +154,50 @@
               >
                 <div class="nav-popup__title">{{ item.label }}</div>
                 <div class="nav-popup__items">
-                  <button
-                    v-for="child in item.children"
-                    :key="child.key"
-                    class="nav-popup__item"
-                    :class="{ 'nav-popup__item--active': selectedKeys[0] === child.key }"
-                    @click="
-                      () => {
-                        handleNavClick(child.key, child.path)
-                        closePopup()
-                      }
-                    "
-                  >
-                    <span class="nav-popup__label">{{ child.label }}</span>
-                    <NavMenuBadgeIcon
-                      v-if="child.badge"
-                      :badge="child.badge"
-                      :workbench-badge-count="workbenchBadgeCount"
-                      :exception-badge-count="exceptionBadgeCount"
-                    />
-                  </button>
+                  <template v-for="child in item.children" :key="child.key">
+                    <template v-if="hasChildren(child)">
+                      <div class="nav-popup__group-title">{{ child.label }}</div>
+                      <button
+                        v-for="leaf in child.children || []"
+                        :key="leaf.key"
+                        class="nav-popup__item"
+                        :class="{ 'nav-popup__item--active': selectedKeys[0] === leaf.key }"
+                        @click="
+                          () => {
+                            handleNavClick(leaf.key, leaf.path)
+                            closePopup()
+                          }
+                        "
+                      >
+                        <span class="nav-popup__label">{{ leaf.label }}</span>
+                        <NavMenuBadgeIcon
+                          v-if="leaf.badge"
+                          :badge="leaf.badge"
+                          :workbench-badge-count="workbenchBadgeCount"
+                          :exception-badge-count="exceptionBadgeCount"
+                        />
+                      </button>
+                    </template>
+                    <button
+                      v-else
+                      class="nav-popup__item"
+                      :class="{ 'nav-popup__item--active': selectedKeys[0] === child.key }"
+                      @click="
+                        () => {
+                          handleNavClick(child.key, child.path)
+                          closePopup()
+                        }
+                      "
+                    >
+                      <span class="nav-popup__label">{{ child.label }}</span>
+                      <NavMenuBadgeIcon
+                        v-if="child.badge"
+                        :badge="child.badge"
+                        :workbench-badge-count="workbenchBadgeCount"
+                        :exception-badge-count="exceptionBadgeCount"
+                      />
+                    </button>
+                  </template>
                 </div>
               </div>
             </Transition>
@@ -190,6 +256,8 @@ const realtimeStore = useRealtimeStore()
 const visibleNavItems = computed(() => filterNavByRole(NAVIGATION_TREE, authStore.user?.role))
 const selectedKeys = ref<string[]>(['workbench'])
 const expandedGroups = ref<Set<string>>(new Set())
+/** 三级分组（如 配置 → 基础设施）展开状态 */
+const expandedSubGroups = ref<Set<string>>(new Set())
 const activePopup = ref<string | null>(null)
 let popupTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -207,9 +275,15 @@ function hasChildren(item: NavItem): boolean {
   return (item.children?.length ?? 0) > 0
 }
 
+/** 节点自身或其任意后代是否为当前选中项 */
+function containsKey(node: NavItem, key: string | undefined): boolean {
+  if (!key) return false
+  if (node.key === key) return true
+  return (node.children || []).some((child) => containsKey(child, key))
+}
+
 function isGroupActive(item: NavItem): boolean {
-  if (!hasChildren(item)) return false
-  return item.children!.some((c) => selectedKeys.value[0] === c.key)
+  return containsKey(item, selectedKeys.value[0])
 }
 
 // ── Group Expand/Collapse ─────────────────────────────────
@@ -221,6 +295,16 @@ function toggleGroup(key: string) {
     next.add(key)
   }
   expandedGroups.value = next
+}
+
+function toggleSubGroup(key: string) {
+  const next = new Set(expandedSubGroups.value)
+  if (next.has(key)) {
+    next.delete(key)
+  } else {
+    next.add(key)
+  }
+  expandedSubGroups.value = next
 }
 
 // ── Navigation ────────────────────────────────────────────
@@ -260,12 +344,22 @@ watch(
   () => router.currentRoute.value.path,
   (path) => {
     const menuKey = resolveMenuKeyFromPath(path)
-    if (menuKey) {
-      selectedKeys.value = [menuKey]
-      const parentKey = NAV_PARENT_KEY_MAP[menuKey]
-      if (parentKey && !expandedGroups.value.has(parentKey)) {
-        expandedGroups.value = new Set([...expandedGroups.value, parentKey])
+    if (!menuKey) return
+    selectedKeys.value = [menuKey]
+
+    const parentKey = NAV_PARENT_KEY_MAP[menuKey]
+    if (!parentKey) return
+    // 三级叶子：parentKey 是 L3 分组，再往上才是 L1 分组（配置 → 基础设施 → 园区管理）
+    const grandKey = NAV_PARENT_KEY_MAP[parentKey]
+    if (grandKey) {
+      if (!expandedSubGroups.value.has(parentKey)) {
+        expandedSubGroups.value = new Set([...expandedSubGroups.value, parentKey])
       }
+      if (!expandedGroups.value.has(grandKey)) {
+        expandedGroups.value = new Set([...expandedGroups.value, grandKey])
+      }
+    } else if (!expandedGroups.value.has(parentKey)) {
+      expandedGroups.value = new Set([...expandedGroups.value, parentKey])
     }
   },
   { immediate: true },
@@ -451,6 +545,67 @@ watch(
   padding: 2px 0 4px;
 }
 
+/* ── L3 Sub-group (配置 → 基础设施 / 运营策略 / 系统管理) ── */
+.nav-subgroup-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: var(--fsd-radius-sm);
+  background: transparent;
+  color: var(--fsd-text-secondary);
+  font-family: var(--fsd-font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  text-align: left;
+  transition:
+    background-color var(--fsd-transition-base),
+    color var(--fsd-transition-base);
+
+  &:hover {
+    background: rgba(77, 141, 255, 0.08);
+    color: var(--fsd-text-heading);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fsd-accent-strong);
+    outline-offset: -2px;
+  }
+
+  &--active {
+    color: var(--fsd-text-heading);
+
+    .nav-item__label--child::before {
+      background: var(--fsd-cyan);
+      box-shadow: 0 0 8px rgba(56, 225, 232, 0.8);
+    }
+  }
+}
+
+.nav-subgroup-arrow {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  font-size: 10px;
+  color: var(--fsd-text-muted);
+  transition: transform var(--fsd-transition-normal) var(--fsd-ease);
+
+  &.is-open {
+    transform: rotate(180deg);
+  }
+}
+
+.nav-subgroup-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 0 2px;
+}
+
 /* ── Nav Item (Shared) ───────────────────────────────────── */
 .nav-item {
   position: relative;
@@ -561,6 +716,38 @@ watch(
         box-shadow var(--fsd-transition-base);
     }
   }
+
+  &--grandchild {
+    font-size: 12.5px;
+    font-weight: 400;
+    padding-left: 30px;
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      background: var(--fsd-text-muted);
+      opacity: 0.85;
+      transition: background-color var(--fsd-transition-base);
+    }
+  }
+}
+
+.nav-item--active .nav-item__label--grandchild {
+  color: var(--fsd-accent-strong);
+  font-weight: 600;
+
+  &::before {
+    background: var(--fsd-cyan);
+    box-shadow: 0 0 8px rgba(56, 225, 232, 0.8);
+    opacity: 1;
+  }
 }
 
 .nav-item--active .nav-item__label--child::before {
@@ -625,6 +812,19 @@ watch(
   padding: 8px;
   z-index: 70;
   box-shadow: var(--fsd-shadow-popover);
+  /* 配置分组含 3 个 L3 分组共 21 项，限制高度避免超出视口 */
+  max-height: min(70vh, 640px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(126, 166, 255, 0.16) transparent;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(126, 166, 255, 0.16);
+    border-radius: 2px;
+  }
 }
 
 .nav-popup__title {
@@ -639,6 +839,18 @@ watch(
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+
+.nav-popup__group-title {
+  padding: 8px 10px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fsd-text-tertiary);
+  letter-spacing: 0.04em;
+
+  &:first-child {
+    padding-top: 4px;
+  }
 }
 
 .nav-popup__item {

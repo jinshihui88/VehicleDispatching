@@ -729,6 +729,284 @@ function pickWinner(
   return a < b ? 'A' : 'B'
 }
 
+// ============ 等距投影与标签避让（保证孪生画布内容铺满且清晰） ============
+
+/** 等距投影比例：x'=(x-y)*ISO_X_RATIO, y'=(x+y)*ISO_Y_RATIO */
+const ISO_X_RATIO = 0.5
+const ISO_Y_RATIO = 0.28
+const VEHICLE_RADIUS = 7
+const MIN_WORLD_SPAN = 10
+
+interface WorldBounds {
+  minX: number
+  maxX: number
+  minY: number
+  maxY: number
+}
+
+interface TwinProjection {
+  scale: number
+  toX: (x: number, y: number) => number
+  toY: (x: number, y: number) => number
+}
+
+let lastProjection: TwinProjection | null = null
+
+/** 以园区路网/站点/车辆的实际坐标范围为准（而非 layout.width/height 整图尺寸），避免内容被缩成一小团 */
+function collectWorldBounds(
+  layout: ParkLayout,
+  vehicles: ParkVehicleSnapshot[],
+): WorldBounds | null {
+  const bounds = {
+    minX: Infinity,
+    maxX: -Infinity,
+    minY: Infinity,
+    maxY: -Infinity,
+  }
+  let count = 0
+  const include = (x?: number | null, y?: number | null) => {
+    if (x == null || y == null) return
+    const nx = Number(x)
+    const ny = Number(y)
+    if (!Number.isFinite(nx) || !Number.isFinite(ny)) return
+    bounds.minX = Math.min(bounds.minX, nx)
+    bounds.maxX = Math.max(bounds.maxX, nx)
+    bounds.minY = Math.min(bounds.minY, ny)
+    bounds.maxY = Math.max(bounds.maxY, ny)
+    count++
+  }
+
+  // 主数据源：路网节点 + 站点
+  for (const n of layout.roadNodes || []) include(n.x, n.y)
+  for (const s of layout.stations || []) include(s.x, s.y)
+  // 兜底：无路网/站点时退到车位与车辆坐标
+  if (count === 0) {
+    for (const p of layout.parkingSpots || []) include(p.x, p.y)
+    for (const v of vehicles) include(v.x, v.y)
+  }
+  if (count === 0) return null
+
+  // 单点/极窄范围兜底，避免投影后除零或无限放大
+  const spanX = bounds.maxX - bounds.minX
+  const spanY = bounds.maxY - bounds.minY
+  if (spanX < MIN_WORLD_SPAN) {
+    const center = (bounds.minX + bounds.maxX) / 2
+    bounds.minX = center - MIN_WORLD_SPAN / 2
+    bounds.maxX = center + MIN_WORLD_SPAN / 2
+  }
+  if (spanY < MIN_WORLD_SPAN) {
+    const center = (bounds.minY + bounds.maxY) / 2
+    bounds.minY = center - MIN_WORLD_SPAN / 2
+    bounds.maxY = center + MIN_WORLD_SPAN / 2
+  }
+  return bounds
+}
+
+/** 按投影后的等距包围盒 fit-to-view 并居中，保证内容最大化利用画布 */
+function computeProjection(
+  world: WorldBounds,
+  width: number,
+  height: number,
+  pad: { top: number; right: number; bottom: number; left: number } = {
+    top: 44,
+    right: 56,
+    bottom: 56,
+    left: 56,
+  },
+): TwinProjection {
+  const corners = [
+    [world.minX, world.minY],
+    [world.minX, world.maxY],
+    [world.maxX, world.minY],
+    [world.maxX, world.maxY],
+  ].map(([x, y]) => ({
+    x: (x - y) * ISO_X_RATIO,
+    y: (x + y) * ISO_Y_RATIO,
+  }))
+  const projMinX = Math.min(...corners.map((c) => c.x))
+  const projMaxX = Math.max(...corners.map((c) => c.x))
+  const projMinY = Math.min(...corners.map((c) => c.y))
+  const projMaxY = Math.max(...corners.map((c) => c.y))
+  const projW = Math.max(projMaxX - projMinX, 1e-6)
+  const projH = Math.max(projMaxY - projMinY, 1e-6)
+
+  const availW = Math.max(width - pad.left - pad.right, 1)
+  const availH = Math.max(height - pad.top - pad.bottom, 1)
+  const scale = Math.min(availW / projW, availH / projH)
+  const tx = pad.left + (availW - projW * scale) / 2 - projMinX * scale
+  const ty = pad.top + (availH - projH * scale) / 2 - projMinY * scale
+
+  return {
+    scale,
+    toX: (x: number, y: number) => tx + (x - y) * ISO_X_RATIO * scale,
+    toY: (x: number, y: number) => ty + (x + y) * ISO_Y_RATIO * scale,
+  }
+}
+
+function hexToRgba(hex: string, alpha: number) {
+  const n = parseInt(hex.slice(1), 16)
+  const r = (n >> 16) & 255
+  const g = (n >> 8) & 255
+  const b = n & 255
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`
+}
+
+function vehicleColor(v: ParkVehicleSnapshot) {
+  if (v.onlineStatus && v.onlineStatus !== 'ONLINE') return '#6B7684'
+  if (v.lowBattery) return '#EB7474'
+  if (v.charging) return '#E3B65B'
+  return '#67C587'
+}
+
+interface LabelBox {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+interface LabelOptions {
+  fontSize: number
+  color: string
+  weight?: string
+  stroke?: boolean
+  /** 强制绘制：用于选中/悬停车辆，忽略碰撞避让 */
+  force?: boolean
+  /** 强制绘制时的深色底，避免盖住下方标签出现重影 */
+  background?: string
+}
+
+/** 带碰撞避让的文字标签绘制器：重叠的标签自动跳过，避免车辆编码糊成一团 */
+function createLabeler(ctx: CanvasRenderingContext2D) {
+  const placed: LabelBox[] = []
+  return {
+    /** 占位：把图形元素（如站点图标）登记为避让区，标签不会压在上面 */
+    occupy(x: number, y: number, w: number, h: number) {
+      placed.push({ x, y, w, h })
+    },
+    draw(text: string, cx: number, cy: number, opts: LabelOptions): boolean {
+      if (!text) return false
+      ctx.font = `${opts.weight ?? '500'} ${opts.fontSize}px "Plus Jakarta Sans", -apple-system, "Segoe UI", sans-serif`
+      const tw = ctx.measureText(text).width
+      // 碰撞盒比文字略大（含 3px 间距），避免上下相邻标签的描边视觉粘连
+      const boxW = tw + 12
+      const boxH = opts.fontSize + 8
+      const box: LabelBox = { x: cx - boxW / 2, y: cy - boxH / 2, w: boxW, h: boxH }
+      const textBox: LabelBox = {
+        x: cx - (tw + 6) / 2,
+        y: cy - (opts.fontSize + 4) / 2,
+        w: tw + 6,
+        h: opts.fontSize + 4,
+      }
+      if (!opts.force) {
+        for (const b of placed) {
+          const overlap =
+            box.x < b.x + b.w && box.x + box.w > b.x && box.y < b.y + b.h && box.y + box.h > b.y
+          if (overlap) return false
+        }
+      }
+      if (opts.background) {
+        ctx.fillStyle = opts.background
+        roundRectPath(ctx, textBox.x - 2, textBox.y - 1, textBox.w + 4, textBox.h + 2, 4)
+        ctx.fill()
+      }
+      if (opts.stroke) {
+        ctx.lineJoin = 'round'
+        ctx.lineWidth = 3
+        ctx.strokeStyle = 'rgba(10, 13, 18, 0.88)'
+        ctx.strokeText(text, cx - tw / 2, cy)
+      }
+      ctx.fillStyle = opts.color
+      ctx.textAlign = 'left'
+      ctx.textBaseline = 'middle'
+      ctx.fillText(text, cx - tw / 2, cy)
+      placed.push(box)
+      return true
+    },
+  }
+}
+
+function roundRectPath(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+) {
+  ctx.beginPath()
+  ctx.moveTo(x + r, y)
+  ctx.arcTo(x + w, y, x + w, y + h, r)
+  ctx.arcTo(x + w, y + h, x, y + h, r)
+  ctx.arcTo(x, y + h, x, y, r)
+  ctx.arcTo(x, y, x + w, y, r)
+  ctx.closePath()
+}
+
+/** 画布右下角紧凑图例：道路 / 站点 / 车辆状态颜色 */
+function drawLegend(ctx: CanvasRenderingContext2D, width: number, height: number) {
+  const items: { kind: 'line' | 'diamond' | 'dot'; color: string; label: string }[] = [
+    { kind: 'line', color: 'rgba(77, 141, 255, 0.85)', label: '道路' },
+    { kind: 'diamond', color: '#56B9C8', label: '站点' },
+    { kind: 'dot', color: '#67C587', label: '正常' },
+    { kind: 'dot', color: '#E3B65B', label: '充电' },
+    { kind: 'dot', color: '#EB7474', label: '低电量' },
+    { kind: 'dot', color: '#6B7684', label: '离线' },
+  ]
+  const fontSize = 11
+  const iconW = 12
+  const iconGap = 5
+  const itemGap = 14
+  const padX = 12
+  ctx.font = `500 ${fontSize}px "Plus Jakarta Sans", -apple-system, "Segoe UI", sans-serif`
+  const itemWidths = items.map((it) => iconW + iconGap + ctx.measureText(it.label).width)
+  const contentW = itemWidths.reduce((a, b) => a + b, 0) + itemGap * (items.length - 1)
+  const boxW = contentW + padX * 2
+  const boxH = 28
+  const bx = width - boxW - 14
+  const by = height - boxH - 14
+
+  ctx.fillStyle = 'rgba(14, 17, 22, 0.85)'
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)'
+  ctx.lineWidth = 1
+  roundRectPath(ctx, bx, by, boxW, boxH, 6)
+  ctx.fill()
+  ctx.stroke()
+
+  let cursorX = bx + padX
+  const cy = by + boxH / 2
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'middle'
+  items.forEach((it, i) => {
+    const mx = cursorX + iconW / 2
+    if (it.kind === 'line') {
+      ctx.strokeStyle = it.color
+      ctx.lineWidth = 2
+      ctx.beginPath()
+      ctx.moveTo(cursorX, cy)
+      ctx.lineTo(cursorX + iconW, cy)
+      ctx.stroke()
+    } else if (it.kind === 'diamond') {
+      ctx.fillStyle = it.color
+      ctx.beginPath()
+      ctx.moveTo(mx, cy - 5)
+      ctx.lineTo(mx + 5, cy)
+      ctx.lineTo(mx, cy + 5)
+      ctx.lineTo(mx - 5, cy)
+      ctx.closePath()
+      ctx.fill()
+    } else {
+      ctx.fillStyle = it.color
+      ctx.beginPath()
+      ctx.arc(mx, cy, 3.5, 0, Math.PI * 2)
+      ctx.fill()
+    }
+    ctx.fillStyle = '#B5C0CE'
+    ctx.fillText(it.label, cursorX + iconW + iconGap, cy + 0.5)
+    cursorX += itemWidths[i] + itemGap
+  })
+}
+
 async function scheduleDraw(layout: ParkLayout | null, vehicles: ParkVehicleSnapshot[]) {
   await nextTick()
   requestAnimationFrame(() => drawTwin(layout, vehicles))
@@ -817,18 +1095,37 @@ function drawTwin(layout: ParkLayout | null, vehicles: ParkVehicleSnapshot[]) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
   ctx.clearRect(0, 0, width, height)
 
-  ctx.fillStyle = '#0E1116'
+  // 背景：深色底 + 中心微光，提升层次感
+  const bgGradient = ctx.createRadialGradient(
+    width / 2,
+    height * 0.48,
+    0,
+    width / 2,
+    height * 0.48,
+    Math.max(width, height) * 0.72,
+  )
+  bgGradient.addColorStop(0, '#151E2C')
+  bgGradient.addColorStop(0.55, '#0F141C')
+  bgGradient.addColorStop(1, '#080B10')
+  ctx.fillStyle = bgGradient
   ctx.fillRect(0, 0, width, height)
 
-  const pad = 48
-  const scale = Math.min((width - pad * 2) / layout.width, (height - pad * 2) / layout.height) * 0.9
-  const offsetX = width / 2
-  const offsetY = height * 0.62
-  const isoX = (x: number, y: number) => offsetX + (x - y) * scale * 0.5
-  const isoY = (x: number, y: number) => offsetY + (x + y) * scale * 0.22
+  // 按实际实体范围 fit-to-view，内容铺满画布并居中
+  const world = collectWorldBounds(layout, vehicles)
+  if (!world) {
+    lastProjection = null
+    return
+  }
+  const proj = computeProjection(world, width, height)
+  lastProjection = proj
+  const isoX = proj.toX
+  const isoY = proj.toY
+  const labeler = createLabeler(ctx)
 
+  // ---- 道路 ----
   const nodeMap = new Map((layout.roadNodes || []).map((n) => [n.code, n]))
-  ctx.strokeStyle = 'rgba(77, 141, 255, 0.35)'
+  ctx.lineCap = 'round'
+  ctx.strokeStyle = 'rgba(77, 141, 255, 0.42)'
   ctx.lineWidth = 2
   for (const seg of layout.roadSegments || []) {
     const from = nodeMap.get(seg.from)
@@ -839,14 +1136,62 @@ function drawTwin(layout: ParkLayout | null, vehicles: ParkVehicleSnapshot[]) {
     ctx.lineTo(isoX(to.x, to.y), isoY(to.x, to.y))
     ctx.stroke()
   }
+  // 路网节点
+  ctx.fillStyle = 'rgba(120, 170, 255, 0.65)'
+  for (const node of layout.roadNodes || []) {
+    const nx = isoX(node.x, node.y)
+    const ny = isoY(node.x, node.y)
+    ctx.beginPath()
+    ctx.arc(nx, ny, 2, 0, Math.PI * 2)
+    ctx.fill()
+  }
 
+  // ---- 站点（立体菱形台体；标签在车辆之后绘制，优先级低于车辆） ----
+  const stationLabels: { sx: number; sy: number; label: string }[] = []
   for (const station of layout.stations || []) {
-    const x = isoX(station.x, station.y)
-    const y = isoY(station.x, station.y)
-    ctx.fillStyle = 'rgba(77, 141, 255, 0.35)'
-    ctx.fillRect(x - 10, y - 6, 20, 12)
+    const sx = isoX(station.x, station.y)
+    const sy = isoY(station.x, station.y)
+
+    // 地面阴影
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)'
+    ctx.beginPath()
+    ctx.ellipse(sx, sy + 1, 12, 5, 0, 0, Math.PI * 2)
+    ctx.fill()
+
+    // 左侧面
+    ctx.fillStyle = '#2D7C8C'
+    ctx.beginPath()
+    ctx.moveTo(sx - 11, sy - 11)
+    ctx.lineTo(sx, sy - 4)
+    ctx.lineTo(sx, sy + 3)
+    ctx.lineTo(sx - 11, sy - 4)
+    ctx.closePath()
+    ctx.fill()
+
+    // 右侧面
+    ctx.fillStyle = '#3A97A8'
+    ctx.beginPath()
+    ctx.moveTo(sx, sy - 4)
+    ctx.lineTo(sx + 11, sy - 11)
+    ctx.lineTo(sx + 11, sy - 4)
+    ctx.lineTo(sx, sy + 3)
+    ctx.closePath()
+    ctx.fill()
+
+    // 顶面
     ctx.fillStyle = '#56B9C8'
-    ctx.fillRect(x - 8, y - 14, 16, 8)
+    ctx.beginPath()
+    ctx.moveTo(sx, sy - 18)
+    ctx.lineTo(sx + 11, sy - 11)
+    ctx.lineTo(sx, sy - 4)
+    ctx.lineTo(sx - 11, sy - 11)
+    ctx.closePath()
+    ctx.fill()
+
+    const label = station.stationName || station.stationCode
+    if (label) stationLabels.push({ sx, sy, label })
+    // 站点台体占位，避免标签压在站点图标上
+    labeler.occupy(sx - 14, sy - 18, 28, 25)
   }
 
   // P2-1: 绘制车辆轨迹（按类型使用不同颜色与虚实线）
@@ -883,40 +1228,87 @@ function drawTwin(layout: ParkLayout | null, vehicles: ParkVehicleSnapshot[]) {
     }
   }
 
+  // ---- 车辆（先画点与普通标签，选中/悬停标签最后置顶绘制） ----
   vehiclePositions.value = new Map()
   for (const vehicle of vehicles) {
     if (vehicle.x == null || vehicle.y == null) continue
     const x = isoX(Number(vehicle.x), Number(vehicle.y))
     const y = isoY(Number(vehicle.x), Number(vehicle.y))
-    const color = vehicle.lowBattery ? '#EB7474' : vehicle.charging ? '#E3B65B' : '#67C587'
+    const color = vehicleColor(vehicle)
+    const isSelected = selectedVehicle.value?.vehicleId === vehicle.vehicleId
+    const isHovered = hoveredVehicleId.value === vehicle.vehicleId
 
-    // V9-UX4: Hover highlight — translucent ring around hovered vehicle
-    if (hoveredVehicleId.value === vehicle.vehicleId) {
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)'
-      ctx.lineWidth = 1.5
+    // 外圈光晕
+    ctx.fillStyle = hexToRgba(color, 0.16)
+    ctx.beginPath()
+    ctx.arc(x, y, VEHICLE_RADIUS + 6, 0, Math.PI * 2)
+    ctx.fill()
+
+    // V9-UX4: Hover / 选中高亮环
+    if (isHovered || isSelected) {
+      ctx.strokeStyle = isSelected ? 'rgba(255, 255, 255, 0.95)' : 'rgba(255, 255, 255, 0.6)'
+      ctx.lineWidth = isSelected ? 2 : 1.5
       ctx.beginPath()
-      ctx.arc(x, y - 10, 11, 0, Math.PI * 2)
+      ctx.arc(x, y, VEHICLE_RADIUS + (isSelected ? 5 : 4), 0, Math.PI * 2)
       ctx.stroke()
     }
 
-    // Highlight selected vehicle
-    if (selectedVehicle.value?.vehicleId === vehicle.vehicleId) {
-      ctx.strokeStyle = '#ffffff'
-      ctx.lineWidth = 2
-      ctx.beginPath()
-      ctx.arc(x, y - 10, 10, 0, Math.PI * 2)
-      ctx.stroke()
-    }
-
+    // 车体：实心圆 + 深色描边，避免同色背景粘连
     ctx.fillStyle = color
     ctx.beginPath()
-    ctx.arc(x, y - 10, 7, 0, Math.PI * 2)
+    ctx.arc(x, y, VEHICLE_RADIUS, 0, Math.PI * 2)
     ctx.fill()
-    ctx.fillStyle = '#EEF2F6'
-    ctx.font = '11px sans-serif'
-    ctx.fillText(vehicle.vehicleCode, x - 24, y - 22)
+    ctx.strokeStyle = 'rgba(10, 13, 18, 0.88)'
+    ctx.lineWidth = 1.5
+    ctx.beginPath()
+    ctx.arc(x, y, VEHICLE_RADIUS, 0, Math.PI * 2)
+    ctx.stroke()
 
     vehiclePositions.value.set(vehicle.vehicleId, { x, y, vehicle })
+
+    // 普通车辆标签走碰撞避让，重叠时自动隐藏（悬停/点击仍可查看）；优先车顶，其次车底
+    if (!isSelected && !isHovered) {
+      const labelOpts: LabelOptions = {
+        fontSize: 11,
+        color: '#DCE6F2',
+        weight: '500',
+        stroke: true,
+      }
+      const shownAbove = labeler.draw(vehicle.vehicleCode, x, y - VEHICLE_RADIUS - 9, labelOpts)
+      if (!shownAbove) {
+        labeler.draw(vehicle.vehicleCode, x, y + VEHICLE_RADIUS + 12, labelOpts)
+      }
+    }
+  }
+
+  // ---- 站点标签（在车辆标签之后，只占剩余空位；优先站点上方，其次下方） ----
+  for (const item of stationLabels) {
+    const labelOpts: LabelOptions = {
+      fontSize: 10,
+      color: '#8FC7D4',
+      weight: '500',
+      stroke: true,
+    }
+    const shownAbove = labeler.draw(item.label, item.sx, item.sy - 30, labelOpts)
+    if (!shownAbove) {
+      labeler.draw(item.label, item.sx, item.sy + 22, labelOpts)
+    }
+  }
+
+  // ---- 选中车辆标签置顶（强制绘制，带深色底；悬停车辆由 tooltip 展示，避免重复） ----
+  for (const vehicle of vehicles) {
+    const isSelected = selectedVehicle.value?.vehicleId === vehicle.vehicleId
+    if (!isSelected) continue
+    const pos = vehiclePositions.value.get(vehicle.vehicleId)
+    if (!pos) continue
+    labeler.draw(vehicle.vehicleCode, pos.x, pos.y - VEHICLE_RADIUS - 11, {
+      fontSize: 12,
+      color: '#FFFFFF',
+      weight: '700',
+      stroke: true,
+      force: true,
+      background: 'rgba(10, 13, 18, 0.92)',
+    })
   }
 
   // Draw selection rectangle
@@ -933,6 +1325,9 @@ function drawTwin(layout: ParkLayout | null, vehicles: ParkVehicleSnapshot[]) {
     ctx.fillRect(sx, sy, ex - sx, ey - sy)
     ctx.setLineDash([])
   }
+
+  // ---- 图例 ----
+  drawLegend(ctx, width, height)
 }
 
 // V5-DT1: Canvas click handler for vehicle detection
@@ -941,7 +1336,7 @@ function findVehicleAt(x: number, y: number, threshold = 10): number | null {
   let closestId: number | null = null
   let closestDist = Infinity
   for (const [id, pos] of vehiclePositions.value.entries()) {
-    const dist = Math.hypot(x - pos.x, y - (pos.y - 10))
+    const dist = Math.hypot(x - pos.x, y - pos.y)
     if (dist < threshold && dist < closestDist) {
       closestDist = dist
       closestId = id
@@ -1059,29 +1454,19 @@ function onMouseUp(_e: MouseEvent) {
   if (maxX - minX > 20 && maxY - minY > 20) {
     let vCount = 0
     for (const [, pos] of vehiclePositions.value.entries()) {
-      if (pos.x >= minX && pos.x <= maxX && pos.y - 10 >= minY && pos.y - 10 <= maxY) {
+      if (pos.x >= minX && pos.x <= maxX && pos.y >= minY && pos.y <= maxY) {
         vCount++
       }
     }
 
-    // Count stations in the area
+    // Count stations in the area（复用 drawTwin 的投影，避免与画面错位）
     const layout = snapshot.value?.layout
     let sCount = 0
-    if (layout) {
-      const pad = 48
-      const scale =
-        Math.min(
-          (canvas.clientWidth - pad * 2) / layout.width,
-          (canvas.clientHeight - pad * 2) / layout.height,
-        ) * 0.9
-      const offsetX = canvas.clientWidth / 2
-      const offsetY = canvas.clientHeight * 0.62
-      const isoXfn = (x: number, y: number) => offsetX + (x - y) * scale * 0.5
-      const isoYfn = (x: number, y: number) => offsetY + (x + y) * scale * 0.22
-
+    if (layout && lastProjection) {
+      const proj = lastProjection
       for (const st of layout.stations || []) {
-        const sx = isoXfn(st.x, st.y)
-        const sy = isoYfn(st.x, st.y)
+        const sx = proj.toX(st.x, st.y)
+        const sy = proj.toY(st.x, st.y)
         if (sx >= minX && sx <= maxX && sy >= minY && sy <= maxY) {
           sCount++
         }

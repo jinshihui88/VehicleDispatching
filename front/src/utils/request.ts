@@ -75,17 +75,20 @@ instance.interceptors.response.use(
     const errMsg = friendlyApiMessage(data.code, data.message)
     // P3-1: 提取 pinia 到函数顶部复用，避免在 if 分支内重复声明遮蔽外层变量
     const pinia = getActivePinia()
-    if (pinia) {
-      useApiErrorsStore(pinia).push({
-        code: data.code || 'UNKNOWN',
-        message: errMsg,
-        rawMessage: data.message || '',
-        url: response.config.url || '',
-        method: (response.config.method || 'GET').toUpperCase(),
-        status: response.status,
-      })
-    } else {
-      console.warn('[request] pinia 未初始化，跳过 API 错误记录')
+    // skipErrorToast 语义为"静默请求"：既不弹 toast，也不写入错误中心（供可选能力探测 / 后台轮询用）
+    if (!response.config.skipErrorToast) {
+      if (pinia) {
+        useApiErrorsStore(pinia).push({
+          code: data.code || 'UNKNOWN',
+          message: errMsg,
+          rawMessage: data.message || '',
+          url: response.config.url || '',
+          method: (response.config.method || 'GET').toUpperCase(),
+          status: response.status,
+        })
+      } else {
+        console.warn('[request] pinia 未初始化，跳过 API 错误记录')
+      }
     }
     if (data.code === 'PARK_NOT_FOUND') {
       localStorage.removeItem('fsd_selected_park_id')

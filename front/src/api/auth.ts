@@ -58,9 +58,14 @@ export function disableUser(userId: number) {
   return request.post<unknown, ApiResponse<void>>(`/admin/users/${userId}/disable`)
 }
 
-/** V5-S2: 获取角色模板 */
+/**
+ * V5-S2: 获取角色模板（可选能力探测）。
+ * 后端未实现该接口时静默降级为"无角色复制能力"，不弹错误提示、不写入错误中心。
+ */
 export function fetchRoleTemplates(): Promise<ApiResponse<RoleTemplate[]>> {
-  return request.get<unknown, ApiResponse<RoleTemplate[]>>('/admin/auth/role-templates')
+  return request.get<unknown, ApiResponse<RoleTemplate[]>>('/admin/auth/role-templates', {
+    skipErrorToast: true,
+  })
 }
 
 /** V5-S2: 复制角色权限 */

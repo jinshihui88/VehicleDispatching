@@ -255,12 +255,17 @@ export function buildPathMap(items: NavItem[] = NAVIGATION_TREE): Record<string,
   return map
 }
 
+/**
+ * 每个节点（叶子或分组）→ 最近一级父节点 key。
+ * 三级菜单（配置 → 基础设施 → 园区管理）需要两跳才能回溯到一级分组：
+ * `infra-parks → config-infrastructure → config`。
+ */
 export function buildParentKeyMap(items: NavItem[] = NAVIGATION_TREE): Record<string, string> {
   const map: Record<string, string> = {}
 
   function walk(nodes: NavItem[], parentKey?: string) {
     for (const node of nodes) {
-      if (parentKey && node.path) {
+      if (parentKey) {
         map[node.key] = parentKey
       }
       if (node.children?.length) {
