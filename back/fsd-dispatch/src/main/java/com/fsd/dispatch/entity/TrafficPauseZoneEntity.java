@@ -16,22 +16,31 @@ import lombok.Data;
 @TableName("t_traffic_pause_zone")
 public class TrafficPauseZoneEntity {
 
+    /** 主键ID。 */
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 园区ID（NULL 归一化为 0）。 */
     private Long parkId;
 
+    /** 矩形左下角 X。 */
     private Double minX;
 
+    /** 矩形左下角 Y。 */
     private Double minY;
 
+    /** 矩形右上角 X。 */
     private Double maxX;
 
+    /** 矩形右上角 Y。 */
     private Double maxY;
 
+    /** 管制区标签。 */
     private String label;
 
+    /** 创建时间。 */
     private LocalDateTime createdAt;
 
+    /** 更新时间。 */
     private LocalDateTime updatedAt;
 }

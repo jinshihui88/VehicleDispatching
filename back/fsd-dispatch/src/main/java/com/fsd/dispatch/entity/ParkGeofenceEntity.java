@@ -7,20 +7,27 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import lombok.Data;
 
+/**
+ * 园区地理围栏（对应数据库表 {@code t_park_geofence}）。
+ */
 @Data
 @TableName("t_park_geofence")
 public class ParkGeofenceEntity {
 
+    /** 主键ID。 */
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 园区ID。 */
     private Long parkId;
 
+    /** 围栏编码。 */
     private String fenceCode;
 
+    /** 围栏名称。 */
     private String fenceName;
 
-    /** BOUNDARY = alert on exit; RESTRICTED = alert on enter */
+    /** 围栏类型：BOUNDARY（离开时告警）/ RESTRICTED（进入时告警）。 */
     private String fenceType;
 
     /**
@@ -37,17 +44,23 @@ public class ParkGeofenceEntity {
      */
     private BigDecimal bufferMeters;
 
+    /** GCJ-02 多边形 [[lng,lat],...]。 */
     private String polygonJson;
 
+    /** ACTIVE/INACTIVE。 */
     private String status;
 
+    /** 备注。 */
     private String remark;
 
+    /** 创建时间。 */
     private LocalDateTime createdAt;
 
+    /** 更新时间。 */
     private LocalDateTime updatedAt;
 
 
+    /** 逻辑删除。 */
     private Integer deleted;
 
     /**

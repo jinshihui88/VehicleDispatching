@@ -22,24 +22,34 @@ public class OrderIdempotencyEntity {
     /** 幂等记录已完成：响应快照可安全重放。 */
     public static final String STATUS_COMPLETED = "COMPLETED";
 
+    /** 主键ID。 */
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 客户端幂等键。 */
     private String idempotencyKey;
 
+    /** 请求语义字段 SHA-256 指纹。 */
     private String requestHash;
 
+    /** 园区ID。 */
     private Long parkId;
 
+    /** 状态：PROCESSING/COMPLETED。 */
     private String status;
 
+    /** 订单ID。 */
     private Long orderId;
 
+    /** 调度任务ID。 */
     private Long taskId;
 
+    /** 首次成功响应 JSON 快照。 */
     private String responseSnapshot;
 
+    /** 创建时间。 */
     private LocalDateTime createdAt;
 
+    /** 更新时间。 */
     private LocalDateTime updatedAt;
 }

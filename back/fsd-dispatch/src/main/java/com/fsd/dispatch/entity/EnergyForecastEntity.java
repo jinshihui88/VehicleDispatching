@@ -17,13 +17,17 @@ import lombok.Data;
 @TableName("t_energy_forecast")
 public class EnergyForecastEntity {
 
+    /** 主键ID。 */
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 园区ID。 */
     private Long parkId;
 
+    /** 站点ID。 */
     private Long stationId;
 
+    /** 站点编码（便于人工核对）。 */
     private String stationCode;
 
     /** 预测日期。 */
@@ -50,12 +54,16 @@ public class EnergyForecastEntity {
     /** 预测生成时间；超过 {@code max-data-age-hours} 后视为失效。 */
     private LocalDateTime generatedAt;
 
+    /** 备注。 */
     private String remark;
 
+    /** 创建时间。 */
     private LocalDateTime createdAt;
 
+    /** 更新时间。 */
     private LocalDateTime updatedAt;
 
 
+    /** 逻辑删除标记。 */
     private Integer deleted;
 }

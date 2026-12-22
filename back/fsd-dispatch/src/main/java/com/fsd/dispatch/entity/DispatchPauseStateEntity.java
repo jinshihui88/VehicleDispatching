@@ -14,22 +14,29 @@ import lombok.Data;
 @TableName("t_dispatch_pause_state")
 public class DispatchPauseStateEntity {
 
+    /** 主键ID。 */
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 园区ID；0 = 全局暂停档（所有园区一并暂停）。 */
     private Long parkId;
 
     /** 是否暂停派单（1=暂停，0=正常） */
     private Integer isPaused;
 
+    /** 暂停原因。 */
     private String pauseReason;
 
+    /** 暂停操作人。 */
     private String pausedBy;
 
+    /** 暂停时间。 */
     private LocalDateTime pausedAt;
 
+    /** 恢复时间。 */
     private LocalDateTime resumedAt;
 
+    /** 更新时间。 */
     private LocalDateTime updatedAt;
 
 }

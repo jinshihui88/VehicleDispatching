@@ -6,17 +6,24 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import java.time.LocalDateTime;
 import lombok.Data;
 
+/**
+ * 路网边表（无向，服务层双向建图）（对应数据库表 {@code t_road_segment}）。
+ */
 @Data
 @TableName("t_road_segment")
 public class RoadSegmentEntity {
 
+    /** 主键ID。 */
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 所属园区ID。 */
     private Long parkId;
 
+    /** 起点节点编码。 */
     private String fromNodeCode;
 
+    /** 终点节点编码。 */
     private String toNodeCode;
 
     /**
@@ -31,10 +38,13 @@ public class RoadSegmentEntity {
      */
     private Long connectingParkId;
 
+    /** 状态: ACTIVE/DISABLED。 */
     private String status;
 
+    /** 限速 km/h。 */
     private Integer speedLimitKmh;
 
+    /** 拥堵等级 0-3。 */
     private Integer congestionLevel;
 
     /** 道路可行驶宽度（米），用于车辆外接矩形碰撞检查 */
@@ -67,12 +77,16 @@ public class RoadSegmentEntity {
     /** 封路结束时间（NULL=永久或未封路） */
     private LocalDateTime blockedUntil;
 
+    /** 备注。 */
     private String remark;
 
+    /** 创建时间。 */
     private LocalDateTime createdAt;
 
+    /** 更新时间。 */
     private LocalDateTime updatedAt;
 
 
+    /** 逻辑删除标记。 */
     private Integer deleted;
 }

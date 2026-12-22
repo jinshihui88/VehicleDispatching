@@ -7,49 +7,72 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import lombok.Data;
 
+/**
+ * 车辆表（对应数据库表 {@code t_vehicle}）。
+ */
 @Data
 @TableName("t_vehicle")
 public class VehicleEntity {
 
+    /** 主键ID。 */
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 所属园区ID。 */
     private Long parkId;
 
+    /** 车辆编码。 */
     private String vehicleCode;
 
+    /** 车辆名称。 */
     private String vehicleName;
 
+    /** 车辆类型。 */
     private String vehicleType;
 
+    /** 接入模式 SIM/REAL。 */
     private String linkMode;
 
+    /** VDA5050 manufacturer。 */
     private String vdaManufacturer;
 
+    /** VDA5050 serialNumber。 */
     private String vdaSerialNumber;
 
+    /** VDA5050 interfaceName。 */
     private String vdaInterfaceName;
 
+    /** 在线状态。 */
     private String onlineStatus;
 
+    /** 调度状态。 */
     private String dispatchStatus;
 
+    /** 当前任务ID。 */
     private Long currentTaskId;
 
+    /** 当前订单ID。 */
     private Long currentOrderId;
 
+    /** 当前纬度。 */
     private BigDecimal currentLatitude;
 
+    /** 当前经度。 */
     private BigDecimal currentLongitude;
 
+    /** 电量百分比。 */
     private Integer batteryLevel;
 
+    /** 最后上报时间。 */
     private LocalDateTime lastReportTime;
 
+    /** 备注。 */
     private String remark;
 
+    /** 创建时间。 */
     private LocalDateTime createdAt;
 
+    /** 更新时间。 */
     private LocalDateTime updatedAt;
 
     /** 最大载重(kg) */
@@ -94,5 +117,6 @@ public class VehicleEntity {
     /** V43: 当前地图数据版本ID（关联 t_map_data_version.id） */
     private Long currentMapVersionId;
 
+    /** 逻辑删除标记。 */
     private Integer deleted;
 }

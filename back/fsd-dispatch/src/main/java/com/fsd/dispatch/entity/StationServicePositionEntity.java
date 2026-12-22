@@ -15,21 +15,29 @@ import lombok.Data;
 @TableName("t_station_service_position")
 public class StationServicePositionEntity {
 
+    /** 主键ID。 */
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 所属站点ID。 */
     private Long stationId;
 
+    /** 服务位编码（站内唯一）。 */
     private String positionCode;
 
+    /** 服务位名称。 */
     private String positionName;
 
+    /** 服务位经度（GCJ-02）。 */
     private BigDecimal coordLng;
 
+    /** 服务位纬度（GCJ-02）。 */
     private BigDecimal coordLat;
 
+    /** 示意图坐标X（向后兼容）。 */
     private BigDecimal coordX;
 
+    /** 示意图坐标Y（向后兼容）。 */
     private BigDecimal coordY;
 
     /** 接入道路节点编码 */
@@ -56,16 +64,22 @@ public class StationServicePositionEntity {
     /** 状态：ACTIVE/OCCUPIED/RESERVED/MAINTENANCE/OUT_OF_SERVICE */
     private String status;
 
+    /** 当前预约车辆ID。 */
     private Long reservedVehicleId;
 
+    /** 预约保留至（超时自动释放）。 */
     private LocalDateTime reservedUntil;
 
+    /** 备注。 */
     private String remark;
 
+    /** 创建时间。 */
     private LocalDateTime createdAt;
 
+    /** 更新时间。 */
     private LocalDateTime updatedAt;
 
 
+    /** 逻辑删除标记。 */
     private Integer deleted;
 }
