@@ -5,7 +5,7 @@
     "description": "Autonomous vehicle dispatch platform — admin console, core dispatch, fleet gateway, and open integration APIs.\nAdmin endpoints (except `/api/admin/auth/login`) require header `X-Admin-Token` from login response.\nSSE streams require a short-lived ticket issued with `X-Admin-Token`; do not put long-lived admin tokens in URLs.\n",
     "contact": {
       "name": "VehicleDispatching",
-      "url": "https://github.com/1634594707/VehicleDispatching"
+      "url": "https://github.com/jinshihui88/VehicleDispatching"
     },
     "license": {
       "name": "Proprietary"

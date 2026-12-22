@@ -1,6 +1,6 @@
 # VehicleDispatching
 
-[![CI](https://github.com/1634594707/VehicleDispatching/actions/workflows/ci.yml/badge.svg)](https://github.com/1634594707/VehicleDispatching/actions/workflows/ci.yml)
+[![CI](https://github.com/jinshihui88/VehicleDispatching/actions/workflows/ci.yml/badge.svg)](https://github.com/jinshihui88/VehicleDispatching/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Java](https://img.shields.io/badge/Java-21-orange.svg)](back/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.12-6DB33F.svg)](back/pom.xml)
