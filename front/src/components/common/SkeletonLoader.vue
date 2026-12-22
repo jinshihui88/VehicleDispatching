@@ -142,7 +142,9 @@ withDefaults(
 .skl-line {
   height: 14px;
   border-radius: 6px;
-  background: var(--fsd-neutral-bg);
+  background: linear-gradient(90deg, rgba(126, 166, 255, 0.06) 25%, rgba(126, 166, 255, 0.14) 37%, rgba(126, 166, 255, 0.06) 63%);
+  background-size: 300% 100%;
+  animation: fsd-shimmer 1.6s linear infinite;
   flex: 1;
 
   &--xs {
@@ -164,7 +166,9 @@ withDefaults(
 
 .skl-block {
   border-radius: 8px;
-  background: var(--fsd-neutral-bg);
+  background: linear-gradient(90deg, rgba(126, 166, 255, 0.06) 25%, rgba(126, 166, 255, 0.14) 37%, rgba(126, 166, 255, 0.06) 63%);
+  background-size: 300% 100%;
+  animation: fsd-shimmer 1.6s linear infinite;
 
   &--sm {
     width: 48px;
@@ -185,7 +189,9 @@ withDefaults(
   height: 40px;
   border-radius: 50%;
   flex-shrink: 0;
-  background: var(--fsd-neutral-bg);
+  background: linear-gradient(90deg, rgba(126, 166, 255, 0.06) 25%, rgba(126, 166, 255, 0.14) 37%, rgba(126, 166, 255, 0.06) 63%);
+  background-size: 300% 100%;
+  animation: fsd-shimmer 1.6s linear infinite;
 }
 
 .skl-inline {
@@ -193,12 +199,14 @@ withDefaults(
   height: 1em;
   border-radius: 4px;
   vertical-align: middle;
-  background: var(--fsd-neutral-bg);
+  background: linear-gradient(90deg, rgba(126, 166, 255, 0.06) 25%, rgba(126, 166, 255, 0.14) 37%, rgba(126, 166, 255, 0.06) 63%);
+  background-size: 300% 100%;
+  animation: fsd-shimmer 1.6s linear infinite;
 }
 
 /* ── Card skeleton ──────────────────────────────────────── */
 .skl-card {
-  background: var(--fsd-bg-base);
+  background: var(--fsd-gradient-card);
   border: 1px solid var(--fsd-border);
   border-radius: var(--fsd-radius-md);
   padding: var(--fsd-space-5);
@@ -221,7 +229,7 @@ withDefaults(
 
 /* ── Table skeleton ─────────────────────────────────────── */
 .skl-table {
-  background: var(--fsd-bg-base);
+  background: var(--fsd-gradient-card);
   border: 1px solid var(--fsd-border);
   border-radius: var(--fsd-radius-md);
   overflow: hidden;
@@ -248,7 +256,7 @@ withDefaults(
 
 /* ── Chart skeleton ─────────────────────────────────────── */
 .skl-chart {
-  background: var(--fsd-bg-base);
+  background: var(--fsd-gradient-card);
   border: 1px solid var(--fsd-border);
   border-radius: var(--fsd-radius-md);
   padding: var(--fsd-space-5);
@@ -269,7 +277,9 @@ withDefaults(
 .skl-chart-bar {
   flex: 1;
   border-radius: 6px 6px 0 0;
-  background: var(--fsd-neutral-bg);
+  background: linear-gradient(90deg, rgba(126, 166, 255, 0.06) 25%, rgba(126, 166, 255, 0.14) 37%, rgba(126, 166, 255, 0.06) 63%);
+  background-size: 300% 100%;
+  animation: fsd-shimmer 1.6s linear infinite;
 }
 
 /* ── Stats skeleton ─────────────────────────────────────── */
@@ -283,7 +293,7 @@ withDefaults(
 }
 
 .skl-stat-card {
-  background: var(--fsd-bg-base);
+  background: var(--fsd-gradient-card);
   border: 1px solid var(--fsd-border);
   border-radius: var(--fsd-radius-md);
   padding: var(--fsd-space-5);
@@ -311,7 +321,7 @@ withDefaults(
   align-items: center;
   gap: var(--fsd-space-3);
   padding: var(--fsd-space-3) var(--fsd-space-4);
-  background: var(--fsd-bg-base);
+  background: var(--fsd-gradient-card);
   border: 1px solid var(--fsd-border);
   border-radius: var(--fsd-radius);
 }

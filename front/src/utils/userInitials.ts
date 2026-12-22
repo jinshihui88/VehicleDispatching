@@ -33,14 +33,14 @@ export function userInitials(name?: string | null, username?: string | null): st
 }
 
 const AVATAR_PALETTE: Array<[string, string]> = [
-  ['#1E88E5', '#1565C0'],
-  ['#5C6BC0', '#3949AB'],
-  ['#26A69A', '#00897B'],
-  ['#43A047', '#2E7D32'],
-  ['#7E57C2', '#5E35B1'],
-  ['#EC407A', '#C2185B'],
-  ['#FB8C00', '#EF6C00'],
-  ['#00ACC1', '#00838F'],
+  ['#4D8DFF', '#2F6FEB'],
+  ['#38BDF8', '#1D8FD8'],
+  ['#38E1E8', '#0891B2'],
+  ['#8B7CFF', '#5B4FE0'],
+  ['#5B8DEF', '#3457C4'],
+  ['#2DD4BF', '#0D9488'],
+  ['#7FB0FF', '#3D6FD1'],
+  ['#6366F1', '#4338CA'],
 ]
 
 function hashName(name: string): number {
@@ -53,7 +53,7 @@ function hashName(name: string): number {
 
 export function userAvatarBackground(name?: string | null, role?: UserAvatarRole): string {
   if (role === 'VIEWER') {
-    return 'linear-gradient(145deg, #78909C 0%, #546E7A 100%)'
+    return 'linear-gradient(145deg, #7C90B4 0%, #475569 100%)'
   }
   const key = (name ?? '').trim() || 'guest'
   const [from, to] = AVATAR_PALETTE[hashName(key) % AVATAR_PALETTE.length]

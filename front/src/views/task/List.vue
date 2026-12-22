@@ -721,7 +721,7 @@ watch(
 
 .link-cell {
   color: var(--fsd-accent);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 13px;
 
   &:hover {
@@ -734,7 +734,7 @@ watch(
 }
 
 .mono-text {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 12px;
   color: var(--fsd-text-secondary);
 }

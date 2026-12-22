@@ -185,7 +185,7 @@ onMounted(loadAll)
 }
 
 .mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
 }
 
 .text-muted {

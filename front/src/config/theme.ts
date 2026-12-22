@@ -3,9 +3,9 @@
  *
  * CSS 视觉源：src/styles/tokens.css
  * TypeScript 同步源：src/config/tokens.ts
- * 设计语言：Operational Clarity
- * 控制参数：DESIGN_VARIANCE 3 / MOTION_INTENSITY 2 / VISUAL_DENSITY 8
- * 青色仅用于选中、可执行操作和实时连接。
+ * 设计语言：Aurora Command · 极光指挥中枢
+ * 控制参数：DESIGN_VARIANCE 6 / MOTION_INTENSITY 4 / VISUAL_DENSITY 7
+ * 极光蓝承担主操作与选中态，实时青仅用于遥测/在线/实时连接。
  */
 
 import { theme } from 'ant-design-vue'
@@ -57,14 +57,14 @@ export const themeConfig = {
     colorBgElevated: bg.elevated,
     colorBgLayout: bg.deep,
     colorBgSpotlight: bg.spotlight,
-    colorBgMask: 'rgba(8, 9, 12, 0.65)',
+    colorBgMask: 'rgba(3, 7, 18, 0.72)',
 
     // ── Text (from tokens.ts text) ───────────────────────
     colorTextBase: text.primary,
     colorText: text.primary,
     colorTextSecondary: text.secondary,
     colorTextTertiary: text.tertiary,
-    colorTextQuaternary: 'rgba(163, 173, 186, 0.52)',
+    colorTextQuaternary: 'rgba(163, 180, 212, 0.5)',
 
     // ── Border (from tokens.ts border) ───────────────────
     colorBorder: border.base,
@@ -77,13 +77,13 @@ export const themeConfig = {
     fontSize: 14,
     fontSizeSM: 12,
     fontSizeLG: 16,
-    fontSizeXL: 20,
-    fontSizeHeading1: 24,
-    fontSizeHeading2: 20,
+    fontSizeXL: 22,
+    fontSizeHeading1: 28,
+    fontSizeHeading2: 22,
     fontSizeHeading3: 18,
-    fontSizeHeading4: 15,
+    fontSizeHeading4: 16,
     fontSizeHeading5: 14,
-    lineHeight: parseFloat(lineHeight.relaxed),
+    lineHeight: parseFloat(lineHeight.normal),
     fontWeightStrong: fontWeight.semibold,
 
     // ── Border Radius (from tokens.ts radius) ────────────
@@ -138,7 +138,7 @@ export const themeConfig = {
       colorPrimaryHover: accent.actionHover,
       colorPrimaryActive: accent.actionActive,
       primaryColor: text.onAction,
-      primaryShadow: 'none',
+      primaryShadow: '0 8px 22px -8px rgba(47, 111, 235, 0.55)',
       fontWeight: fontWeight.semibold,
       defaultBg: bg.elevated,
       defaultBorderColor: border.base,
@@ -168,10 +168,10 @@ export const themeConfig = {
       rowSelectedBg: accent.selected,
       rowExpandedBg: bg.elevated,
       borderColor: border.base,
-      cellPaddingBlock: 12,
-      cellPaddingInline: 16,
+      cellPaddingBlock: 14,
+      cellPaddingInline: 12,
       cellPaddingBlockMD: 10,
-      cellPaddingInlineMD: 12,
+      cellPaddingInlineMD: 10,
       cellPaddingBlockSM: 8,
       cellPaddingInlineSM: 10,
       fontSize: 13,
@@ -180,14 +180,14 @@ export const themeConfig = {
     },
 
     Card: {
-      colorBgContainer: bg.base,
+      colorBgContainer: bg.elevated,
       colorBorderSecondary: border.base,
-      borderRadius: parseInt(radius.md),
-      borderRadiusLG: parseInt(radius.md),
+      borderRadius: parseInt(radius.lg),
+      borderRadiusLG: parseInt(radius.lg),
       padding: 20,
       paddingLG: 24,
-      boxShadow: 'none',
-      boxShadowTertiary: 'none',
+      boxShadow: shadow.card,
+      boxShadowTertiary: shadow.card,
       headerBg: 'transparent',
       headerFontSize: parseInt(fontSize.lg),
     },
@@ -247,7 +247,7 @@ export const themeConfig = {
     Modal: {
       colorBgElevated: bg.elevated,
       colorBorder: border.base,
-      borderRadiusLG: parseInt(radius.lg),
+      borderRadiusLG: parseInt(radius.xl),
       headerBg: 'transparent',
       contentBg: bg.elevated,
       titleColor: text.heading,
@@ -258,7 +258,7 @@ export const themeConfig = {
     Drawer: {
       colorBgElevated: bg.elevated,
       colorBorder: border.base,
-      borderRadiusLG: parseInt(radius.lg),
+      borderRadiusLG: parseInt(radius.xl),
     },
 
     Breadcrumb: {

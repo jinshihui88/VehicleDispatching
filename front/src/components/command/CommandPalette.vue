@@ -101,7 +101,7 @@ function onInput(event: Event) {
   align-items: center;
   gap: 10px;
   padding: 4px 2px 12px;
-  border-bottom: 1px solid var(--fsd-border, rgba(255, 255, 255, 0.07));
+  border-bottom: 1px solid var(--fsd-border);
 }
 
 .palette-input {
@@ -109,7 +109,13 @@ function onInput(event: Event) {
   border: none;
   outline: none;
   font-size: 15px;
+  font-family: var(--fsd-font-sans);
+  color: var(--fsd-text-primary);
   background: transparent;
+}
+
+.palette-input::placeholder {
+  color: var(--fsd-text-tertiary);
 }
 
 .palette-kbd-group {
@@ -119,18 +125,19 @@ function onInput(event: Event) {
 }
 
 .palette-kbd {
+  font-family: var(--fsd-font-mono);
   font-size: 11px;
   color: var(--fsd-text-tertiary);
   border: 1px solid var(--fsd-border);
-  border-radius: 4px;
+  border-radius: 6px;
   padding: 2px 6px;
   white-space: nowrap;
 }
 
 .palette-kbd--accent {
-  background: rgba(34, 199, 230, 0.12);
-  border-color: rgba(34, 199, 230, 0.3);
-  color: var(--fsd-accent);
+  background: var(--fsd-accent-selected);
+  border-color: var(--fsd-accent-border);
+  color: var(--fsd-accent-strong);
   font-weight: 600;
 }
 
@@ -146,17 +153,22 @@ function onInput(event: Event) {
   grid-template-columns: 64px 1fr auto;
   gap: 8px;
   align-items: center;
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
+  color: var(--fsd-text-primary);
   text-align: left;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--fsd-radius-md);
   cursor: pointer;
+  transition:
+    background-color var(--fsd-transition-fast),
+    border-color var(--fsd-transition-fast);
 }
 
 .palette-item.active,
 .palette-item:hover {
-  background: rgba(34, 199, 230, 0.08);
+  background: var(--fsd-accent-selected);
+  border-color: var(--fsd-accent-border);
 }
 
 .palette-group {
@@ -183,14 +195,14 @@ function onInput(event: Event) {
   display: flex;
   gap: 16px;
   padding-top: 10px;
-  border-top: 1px solid var(--fsd-border, rgba(255, 255, 255, 0.07));
+  border-top: 1px solid var(--fsd-border);
   font-size: 12px;
   color: var(--fsd-text-secondary);
 }
 
 .palette-footer kbd {
   border: 1px solid var(--fsd-border);
-  border-radius: 4px;
+  border-radius: 6px;
   padding: 1px 5px;
   margin: 0 2px;
 }

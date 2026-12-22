@@ -83,14 +83,14 @@ const routeMapPoints = computed(() => form.stationIds
     label: `${index + 1}. ${s!.stationName}`,
     x: Number(s!.coordX),
     y: Number(s!.coordY),
-    color: index === 0 ? '#2DE08A' : index === form.stationIds.length - 1 ? '#22C7E6' : '#FFC04D',
+    color: index === 0 ? '#34D399' : index === form.stationIds.length - 1 ? '#38E1E8' : '#FBBF24',
   })))
 
 const routeMapSegments = computed(() => {
   const points = routeMapPoints.value
   const segments: { from: string; to: string; color?: string }[] = []
   for (let i = 0; i < points.length - 1; i++) {
-    segments.push({ from: points[i].code, to: points[i + 1].code, color: '#22C7E6' })
+    segments.push({ from: points[i].code, to: points[i + 1].code, color: '#38E1E8' })
   }
   return segments
 })

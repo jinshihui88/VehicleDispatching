@@ -230,7 +230,7 @@ watch(
 .station-info-value {
   font-size: 22px;
   font-weight: 700;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   color: var(--fsd-accent);
 
   &.fast {
@@ -281,7 +281,7 @@ watch(
     margin-top: 8px;
     font-size: 28px;
     color: var(--fsd-accent);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--fsd-font-mono);
   }
 }
 

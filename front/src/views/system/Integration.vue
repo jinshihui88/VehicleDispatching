@@ -724,7 +724,7 @@ onMounted(() => {
   align-items: center;
 }
 .mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 12px;
 }
 
@@ -754,7 +754,7 @@ onMounted(() => {
 .stats-card-value {
   font-size: 24px;
   font-weight: 600;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   color: var(--fsd-text-primary, #EEF3F9);
 }
 
@@ -798,7 +798,7 @@ onMounted(() => {
 .trend-label {
   font-size: 11px;
   color: var(--fsd-text-tertiary, #6B7787);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
 }
 
 .trend-bar-track {
@@ -825,7 +825,7 @@ onMounted(() => {
   font-size: 11px;
   color: var(--fsd-text-secondary, #9BA8B8);
   text-align: right;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
 }
 
 .trend-legend {
@@ -871,7 +871,7 @@ onMounted(() => {
 
   code {
     font-size: 12px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--fsd-font-mono);
     color: var(--fsd-success);
     white-space: pre;
   }

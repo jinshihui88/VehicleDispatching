@@ -92,8 +92,8 @@ function drawServiceAreas() {
   }
   // 0.16 不是审美值：浅色底图上 0.12 的绿几乎看不出来（本机截图实测），
   // 而这块面存在的唯一目的就是"让人在点之前就知道边界在哪"。
-  shape.allowed.forEach((path) => add(path, '#2DE08A', 0.16))
-  shape.excluded.forEach((path) => add(path, '#FF5C7C', 0.26))
+  shape.allowed.forEach((path) => add(path, '#34D399', 0.16))
+  shape.excluded.forEach((path) => add(path, '#FB7185', 0.26))
 }
 
 async function mountMap() {
@@ -201,7 +201,7 @@ function placeRejectPin(lng: number, lat: number) {
     rejectPin = new AMapNs.Marker({
       position: [lng, lat],
       content: '<span style="display:inline-block;width:18px;height:18px;line-height:16px;text-align:center;'
-        + 'border-radius:50%;background:#FF5C7C;color:#0b1018;font-weight:700">!</span>',
+        + 'border-radius:50%;background:#FB7185;color:#0b1018;font-weight:700">!</span>',
       offset: new AMapNs.Pixel(-9, -9),
     })
     rejectPin.setMap(map)
@@ -263,7 +263,7 @@ watch(
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(11, 16, 24, 0.85);
+  background: rgba(9, 18, 36, 0.85);
   color: #9ba8b8;
   font-size: 13px;
 }
@@ -274,7 +274,7 @@ watch(
   padding: 6px 12px;
   font-size: 12px;
   color: #9ba8b8;
-  background: rgba(11, 16, 24, 0.6);
+  background: rgba(9, 18, 36, 0.6);
   border-top: 1px solid var(--fsd-border, #1f2937);
 }
 .amap-point-picker__reject {
@@ -282,7 +282,7 @@ watch(
   padding: 8px 12px;
   font-size: 12px;
   color: #ff7875;
-  background: rgba(255, 92, 124, 0.12);
-  border-top: 1px solid rgba(255, 92, 124, 0.4);
+  background: rgba(251, 113, 133, 0.12);
+  border-top: 1px solid rgba(251, 113, 133, 0.4);
 }
 </style>

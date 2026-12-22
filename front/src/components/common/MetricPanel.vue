@@ -65,32 +65,39 @@ function handleActivate() {
 
 <style scoped lang="less">
 .metric-panel {
+  position: relative;
   display: flex;
   min-width: 0;
-  min-height: 132px;
+  min-height: 136px;
   flex-direction: column;
   gap: var(--fsd-space-4);
-  padding: var(--fsd-space-4);
+  padding: var(--fsd-space-5);
+  overflow: hidden;
   border: 1px solid var(--fsd-border);
-  border-radius: var(--fsd-radius-md);
-  background: var(--fsd-surface-workspace);
+  border-radius: var(--fsd-radius-lg);
+  background: var(--fsd-gradient-card);
+  box-shadow: var(--fsd-shadow-card);
   color: var(--fsd-text-primary);
   font: inherit;
   text-align: left;
+  transition:
+    background-color var(--fsd-transition-base),
+    border-color var(--fsd-transition-base),
+    box-shadow var(--fsd-transition-base),
+    transform var(--fsd-transition-base);
 }
 
 .metric-panel--actionable {
   cursor: pointer;
-  transition:
-    background-color var(--fsd-transition-base),
-    border-color var(--fsd-transition-base);
 
   &:hover:not(:disabled) {
-    background: var(--fsd-bg-hover);
-    border-color: var(--fsd-border-active);
+    transform: translateY(-2px);
+    border-color: var(--fsd-accent-border);
+    box-shadow: var(--fsd-shadow-glow);
   }
 
   &:active:not(:disabled) {
+    transform: translateY(0);
     background: var(--fsd-bg-active);
   }
 
@@ -111,13 +118,19 @@ function handleActivate() {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--fsd-text-secondary);
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--fsd-accent-subtle);
+  color: var(--fsd-accent-strong);
+  font-size: 15px;
 }
 
 .metric-panel-label {
   overflow: hidden;
   color: var(--fsd-text-secondary);
   font-size: var(--fsd-text-sm);
+  font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -129,12 +142,13 @@ function handleActivate() {
 }
 
 .metric-panel-value {
-  color: var(--fsd-text-primary);
-  font-family: var(--fsd-font-mono);
-  font-size: 32px;
-  font-weight: var(--fsd-font-semibold);
-  letter-spacing: var(--fsd-tracking-tight);
+  color: var(--fsd-text-heading);
+  font-family: var(--fsd-font-display);
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: var(--fsd-tracking-tighter);
   line-height: var(--fsd-leading-tight);
+  font-variant-numeric: tabular-nums;
 }
 
 .metric-panel-unit {

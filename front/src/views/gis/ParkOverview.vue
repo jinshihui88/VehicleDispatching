@@ -637,7 +637,7 @@ onUnmounted(() => {
   background: var(--fsd-surface-overlay);
   box-shadow: var(--fsd-shadow-popover);
   color: var(--fsd-text-secondary);
-  font-family: 'Geist Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 10px;
 }
 

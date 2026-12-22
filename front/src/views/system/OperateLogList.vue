@@ -342,11 +342,11 @@ watch(() => parkScope.scopeVersion, () => {
 
 .link {
   color: var(--fsd-accent);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
 }
 
 .mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 12px;
 }
 

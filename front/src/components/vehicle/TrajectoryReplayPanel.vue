@@ -106,7 +106,7 @@ function draw() {
   if (!ctx) return
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
   ctx.clearRect(0, 0, width, height)
-  ctx.fillStyle = '#0B1018'
+  ctx.fillStyle = '#070E1E'
   ctx.fillRect(0, 0, width, height)
   const xs = pts.map((p) => p.x!)
   const ys = pts.map((p) => p.y!)
@@ -118,7 +118,7 @@ function draw() {
   const scale = Math.min((width - pad * 2) / (maxX - minX || 1), (height - pad * 2) / (maxY - minY || 1))
   const tx = (x: number) => pad + (x - minX) * scale
   const ty = (y: number) => height - pad - (y - minY) * scale
-  ctx.strokeStyle = '#22C7E6'
+  ctx.strokeStyle = '#38E1E8'
   ctx.lineWidth = 2
   ctx.beginPath()
   pts.forEach((p, i) => {
@@ -130,14 +130,14 @@ function draw() {
   ctx.stroke()
   for (const dwell of dwellPoints.value) {
     ctx.fillStyle = 'rgba(255, 170, 0, 0.35)'
-    ctx.strokeStyle = '#FFC04D'
+    ctx.strokeStyle = '#FBBF24'
     ctx.beginPath()
     ctx.arc(tx(dwell.x), ty(dwell.y), 10, 0, Math.PI * 2)
     ctx.fill()
     ctx.stroke()
   }
   const last = pts[pts.length - 1]
-  ctx.fillStyle = '#FF5C7C'
+  ctx.fillStyle = '#FB7185'
   ctx.beginPath()
   ctx.arc(tx(last.x!), ty(last.y!), 5, 0, Math.PI * 2)
   ctx.fill()

@@ -89,12 +89,19 @@ const sizeClass = computed(() => `fsd-status--${props.size}`)
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 500;
+  padding: 1px 9px 1px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--fsd-radius-full);
+  font-family: var(--fsd-font-sans);
+  font-weight: 600;
+  line-height: 20px;
   white-space: nowrap;
 }
 
 .fsd-status--sm {
   font-size: 11px;
+  padding: 0 8px 0 7px;
+  line-height: 19px;
 }
 
 .fsd-status--md {
@@ -102,49 +109,81 @@ const sizeClass = computed(() => `fsd-status--${props.size}`)
 }
 
 .fsd-status-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   flex-shrink: 0;
+  box-shadow: 0 0 0 3px currentColor;
+  opacity: 0.92;
 }
 
-.fsd-status--critical .fsd-status-dot {
-  background: var(--fsd-risk-critical);
+.fsd-status--critical {
+  color: var(--fsd-error);
+  background: var(--fsd-error-bg);
+  border-color: rgba(251, 113, 133, 0.3);
+
+  .fsd-status-dot {
+    background: var(--fsd-error);
+    box-shadow: 0 0 8px rgba(251, 113, 133, 0.55);
+  }
+  .fsd-status-label {
+    color: var(--fsd-error);
+  }
 }
 
-.fsd-status--critical .fsd-status-label {
-  color: var(--fsd-risk-critical);
+.fsd-status--warning {
+  color: var(--fsd-warning);
+  background: var(--fsd-warning-bg);
+  border-color: rgba(251, 191, 36, 0.3);
+
+  .fsd-status-dot {
+    background: var(--fsd-warning);
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.5);
+  }
+  .fsd-status-label {
+    color: var(--fsd-warning);
+  }
 }
 
-.fsd-status--warning .fsd-status-dot {
-  background: var(--fsd-risk-warning);
+.fsd-status--active {
+  color: var(--fsd-accent-strong);
+  background: var(--fsd-accent-selected);
+  border-color: var(--fsd-accent-border);
+
+  .fsd-status-dot {
+    background: var(--fsd-cyan);
+    box-shadow: 0 0 8px rgba(56, 225, 232, 0.7);
+  }
+  .fsd-status-label {
+    color: var(--fsd-accent-strong);
+  }
 }
 
-.fsd-status--warning .fsd-status-label {
-  color: var(--fsd-risk-warning);
+.fsd-status--normal {
+  color: var(--fsd-success);
+  background: var(--fsd-success-bg);
+  border-color: rgba(52, 211, 153, 0.3);
+
+  .fsd-status-dot {
+    background: var(--fsd-success);
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+  }
+  .fsd-status-label {
+    color: var(--fsd-success);
+  }
 }
 
-.fsd-status--active .fsd-status-dot {
-  background: var(--fsd-risk-active);
-}
-
-.fsd-status--active .fsd-status-label {
-  color: var(--fsd-risk-active);
-}
-
-.fsd-status--normal .fsd-status-dot {
-  background: var(--fsd-risk-normal);
-}
-
-.fsd-status--normal .fsd-status-label {
-  color: var(--fsd-risk-normal);
-}
-
-.fsd-status--muted .fsd-status-dot {
-  background: var(--fsd-risk-muted);
-}
-
-.fsd-status--muted .fsd-status-label {
+.fsd-status--muted {
   color: var(--fsd-text-tertiary);
+  background: var(--fsd-neutral-bg);
+  border-color: var(--fsd-border);
+
+  .fsd-status-dot {
+    background: var(--fsd-text-muted);
+    box-shadow: none;
+  }
+  .fsd-status-label {
+    color: var(--fsd-text-tertiary);
+  }
 }
 </style>

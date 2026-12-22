@@ -97,7 +97,7 @@ function draw() {
   const ty = (y: number) => offsetY + y * scale
   lastTransform = { offsetX, offsetY, scale }
 
-  ctx.fillStyle = '#0B1018'
+  ctx.fillStyle = '#070E1E'
   ctx.fillRect(0, 0, width, height)
 
   const nodeMap = new Map(data.roadNodes.map((n) => [n.code, n]))
@@ -121,7 +121,7 @@ function draw() {
 
   for (const point of props.points) {
     ctx.beginPath()
-    ctx.fillStyle = dragging?.code === point.code ? '#FFC04D' : (point.color || '#22C7E6')
+    ctx.fillStyle = dragging?.code === point.code ? '#FBBF24' : (point.color || '#38E1E8')
     ctx.arc(tx(point.x), ty(point.y), 6, 0, Math.PI * 2)
     ctx.fill()
     if (point.label) {

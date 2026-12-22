@@ -176,7 +176,7 @@ const loadError = ref('')
 const ZONE_COLORS: Record<string, string> = Object.fromEntries(
   ZJF_DELIVERY_ZONES.map((zone) => [zone.code, zone.color]),
 )
-const DEFAULT_ZONE_COLOR = '#22C7E6'
+const DEFAULT_ZONE_COLOR = '#38E1E8'
 
 interface ServiceZoneRow {
   code: string

@@ -337,7 +337,7 @@ function applyManualCoord() {
   cursor: pointer;
 }
 .endpoint-input--filled .endpoint-row {
-  background: rgba(45, 224, 138, 0.06);
+  background: rgba(52, 211, 153, 0.06);
 }
 .endpoint-row:disabled {
   cursor: default;

@@ -121,20 +121,38 @@ const emit = defineEmits<{
   display: grid;
   min-width: 0;
   grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
-  border-block: 1px solid var(--fsd-border);
+  border: 1px solid var(--fsd-border);
+  border-radius: var(--fsd-radius-lg);
+  background: var(--fsd-gradient-card);
+  box-shadow: var(--fsd-shadow-card);
+  overflow: hidden;
 }
 
 .metric-strip-item {
+  position: relative;
   display: flex;
   min-width: 0;
-  min-height: 92px;
-  padding: var(--fsd-space-3) var(--fsd-space-4);
+  min-height: 96px;
+  padding: var(--fsd-space-4) var(--fsd-space-5);
   border: 0;
-  border-right: 1px solid var(--fsd-border);
+  border-right: 1px solid var(--fsd-border-split);
   background: transparent;
   color: inherit;
   font: inherit;
   text-align: left;
+  transition: background-color var(--fsd-transition-base);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--fsd-gradient-accent);
+    opacity: 0;
+    transition: opacity var(--fsd-transition-base);
+  }
 
   &:last-child {
     border-right: 0;
@@ -143,12 +161,13 @@ const emit = defineEmits<{
 
 .metric-strip-item--actionable {
   cursor: pointer;
-  transition:
-    background-color var(--fsd-transition-fast),
-    color var(--fsd-transition-fast);
 
   &:hover:not(:disabled) {
-    background: var(--fsd-bg-hover);
+    background: rgba(77, 141, 255, 0.07);
+
+    &::after {
+      opacity: 0.9;
+    }
   }
 
   &:active:not(:disabled) {
@@ -174,13 +193,15 @@ const emit = defineEmits<{
   flex: 1;
   flex-direction: column;
   justify-content: center;
-  gap: var(--fsd-space-1);
+  gap: 6px;
 }
 
 .metric-strip-label {
   overflow: hidden;
   color: var(--fsd-text-secondary);
   font-size: var(--fsd-text-xs);
+  font-weight: 500;
+  letter-spacing: 0.02em;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -194,12 +215,13 @@ const emit = defineEmits<{
 
 .metric-strip-value {
   overflow: hidden;
-  color: var(--fsd-text-primary);
-  font-family: var(--fsd-font-mono);
+  color: var(--fsd-text-heading);
+  font-family: var(--fsd-font-display);
   font-size: var(--fsd-text-2xl);
-  font-weight: var(--fsd-font-semibold);
-  letter-spacing: var(--fsd-tracking-tight);
+  font-weight: 800;
+  letter-spacing: var(--fsd-tracking-tighter);
   line-height: var(--fsd-leading-tight);
+  font-variant-numeric: tabular-nums;
   text-overflow: ellipsis;
 }
 
@@ -208,7 +230,7 @@ const emit = defineEmits<{
   color: var(--fsd-text-secondary);
   font-family: var(--fsd-font-sans);
   font-size: var(--fsd-text-xs);
-  font-weight: var(--fsd-font-medium);
+  font-weight: 500;
 }
 
 .metric-strip-trend {
@@ -250,6 +272,7 @@ const emit = defineEmits<{
 
   .metric-strip-item {
     min-height: 84px;
+    padding: var(--fsd-space-3) var(--fsd-space-4);
   }
 }
 </style>

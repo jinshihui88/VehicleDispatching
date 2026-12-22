@@ -3,8 +3,8 @@ import { onMounted, ref, watch } from 'vue'
 const STORAGE_KEY = 'fsd_guard_mode'
 
 // P3-5: theme-color 跟随 Guard Mode 切换，影响 Android 浏览器地址栏颜色
-const THEME_COLOR_DEFAULT = '#08090C'
-const THEME_COLOR_GUARD = '#0F1218'
+const THEME_COLOR_DEFAULT = '#050914'
+const THEME_COLOR_GUARD = '#070D1A'
 
 function loadStored(): boolean {
   try {

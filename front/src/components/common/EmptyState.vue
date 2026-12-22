@@ -21,5 +21,10 @@ withDefaults(defineProps<{
   padding: 48px 0;
   display: flex;
   justify-content: center;
+
+  :deep(.ant-empty-description) {
+    color: var(--fsd-text-tertiary);
+    font-size: 13px;
+  }
 }
 </style>

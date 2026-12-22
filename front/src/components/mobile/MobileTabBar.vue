@@ -78,8 +78,11 @@ function isActive(tab: TabItem): boolean {
   justify-content: space-around;
   height: calc(56px + env(safe-area-inset-bottom, 0px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  border-top: 1px solid var(--fsd-border);
-  background: var(--fsd-bg-base);
+  border-top: 1px solid #dce4f1;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: 0 -10px 30px -22px rgba(15, 28, 51, 0.22);
   transition: opacity var(--fsd-transition-base);
 
   &.tab-bar-hidden {
@@ -95,23 +98,35 @@ function isActive(tab: TabItem): boolean {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   min-height: var(--fsd-touch-target-min);
   border-top: 2px solid transparent;
-  color: var(--fsd-text-tertiary);
+  color: #7c8ba4;
   text-decoration: none;
   transition:
     color var(--fsd-transition-base),
     background-color var(--fsd-transition-base);
 
   &.tab-active {
-    border-top-color: var(--fsd-accent);
-    background: var(--fsd-accent-selected);
-    color: var(--fsd-accent-strong);
+    border-top-color: transparent;
+    background: linear-gradient(180deg, rgba(47, 111, 235, 0.12) 0%, rgba(47, 111, 235, 0) 100%);
+    color: #1f56c4;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 22px;
+      height: 2px;
+      transform: translateX(-50%);
+      border-radius: 0 0 3px 3px;
+      background: linear-gradient(135deg, #2f6feb 0%, #38bdf8 100%);
+    }
   }
 
   &:active {
-    background: var(--fsd-bg-hover);
+    background: #edf3fc;
   }
 
   &:focus-visible {
@@ -126,6 +141,7 @@ function isActive(tab: TabItem): boolean {
   justify-content: center;
   width: 24px;
   height: 24px;
+  font-size: 20px;
 }
 
 .tab-label {
@@ -137,13 +153,13 @@ function isActive(tab: TabItem): boolean {
 
 .tab-badge {
   position: absolute;
-  top: 4px;
+  top: 5px;
   right: 50%;
   min-width: 16px;
   height: 16px;
   padding: 0 5px;
-  border: 1px solid var(--fsd-bg-base);
-  border-radius: var(--fsd-radius-sm);
+  border: 1px solid var(--fsd-surface-workspace);
+  border-radius: var(--fsd-radius-full);
   background: var(--fsd-error);
   color: var(--fsd-text-on-action);
   font-size: 9px;

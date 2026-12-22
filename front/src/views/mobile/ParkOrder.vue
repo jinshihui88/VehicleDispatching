@@ -694,45 +694,58 @@ onUnmounted(() => {
 <style scoped lang="less">
 /* Light mobile surface overrides. They retain the shared operational semantics. */
 .mobile-order-page {
-  --fsd-bg-deep: #f5f7f8;
+  --fsd-bg-deep: #f2f6fd;
   --fsd-bg-base: #ffffff;
   --fsd-bg-elevated: #ffffff;
-  --fsd-bg-hover: #edf2f3;
-  --fsd-bg-active: rgba(86, 185, 200, 0.16);
+  --fsd-bg-hover: #edf3fc;
+  --fsd-bg-active: rgba(47, 111, 235, 0.14);
   --fsd-bg-spotlight: #ffffff;
 
-  --fsd-text-primary: #1a1a1a;
-  --fsd-text-secondary: #666666;
-  --fsd-text-tertiary: #999999;
-  --fsd-text-heading: #1a1a1a;
-  --fsd-text-muted: #cccccc;
+  --fsd-text-primary: #101c35;
+  --fsd-text-secondary: #51617c;
+  --fsd-text-tertiary: #7c8ba4;
+  --fsd-text-heading: #0b1630;
+  --fsd-text-muted: #a6b3c8;
 
-  --fsd-border: #dbe1e5;
-  --fsd-border-active: #8baeb4;
-  --fsd-border-split: #e7ecef;
-  --fsd-border-strong: #b9c6cb;
+  --fsd-border: #dce4f1;
+  --fsd-border-active: #93a9cf;
+  --fsd-border-split: #e8eef8;
+  --fsd-border-strong: #bcc9de;
 
-  --fsd-accent: #438f9b;
-  --fsd-accent-strong: #326f78;
-  --fsd-accent-muted: #438f9b;
-  --fsd-accent-deep: #285c64;
-  --fsd-accent-selected: rgba(86, 185, 200, 0.16);
+  --fsd-accent: #2f6feb;
+  --fsd-accent-strong: #1f56c4;
+  --fsd-accent-muted: #2f6feb;
+  --fsd-accent-deep: #1d49a8;
+  --fsd-accent-selected: rgba(47, 111, 235, 0.12);
   --fsd-accent-bg: var(--fsd-accent-selected);
-  --fsd-accent-border: rgba(67, 143, 155, 0.45);
-  --fsd-accent-subtle: rgba(86, 185, 200, 0.08);
-  --fsd-action-primary: #7fd1dd;
-  --fsd-action-primary-hover: #91d9e2;
-  --fsd-action-primary-active: #68c4d1;
-  --fsd-text-on-action: #071014;
+  --fsd-accent-border: rgba(47, 111, 235, 0.4);
+  --fsd-accent-subtle: rgba(47, 111, 235, 0.06);
+  --fsd-action-primary: #2f6feb;
+  --fsd-action-primary-hover: #3d7cf4;
+  --fsd-action-primary-active: #2860d2;
+  --fsd-text-on-action: #ffffff;
 
-  --fsd-success: #4a9a75;
-  --fsd-warning: #c29440;
-  --fsd-error: #c45868;
-  --fsd-info: #5f6c76;
+  --fsd-success: #0e9f6e;
+  --fsd-warning: #b45309;
+  --fsd-error: #d92d4c;
+  --fsd-info: #52617c;
 
-  --fsd-shadow-card: none;
-  --fsd-shadow-elevated: none;
-  --fsd-shadow-soft: none;
+  --fsd-success-bg: rgba(14, 159, 110, 0.1);
+  --fsd-warning-bg: rgba(180, 83, 9, 0.1);
+  --fsd-error-bg: rgba(217, 45, 76, 0.08);
+  --fsd-neutral-bg: rgba(16, 28, 53, 0.05);
+
+  --fsd-cyan: #0891b2;
+  --fsd-cyan-strong: #0e7490;
+  --fsd-cyan-soft: rgba(8, 145, 178, 0.1);
+  --fsd-cyan-border: rgba(8, 145, 178, 0.35);
+  --fsd-live: #0e9f6e;
+  --fsd-surface-glass-strong: rgba(255, 255, 255, 0.92);
+
+  --fsd-shadow-card: 0 10px 28px -20px rgba(15, 28, 51, 0.28);
+  --fsd-shadow-elevated: 0 20px 44px -24px rgba(15, 28, 51, 0.32);
+  --fsd-shadow-popover: 0 20px 44px -20px rgba(15, 28, 51, 0.32);
+  --fsd-shadow-soft: 0 6px 18px -12px rgba(15, 28, 51, 0.24);
 
   /* 关键修复：使用固定 height 而非 min-height，让 overflow-y:auto 生效。
      原因：global.less 中 html/body/#app 均为 height:100% + overflow:hidden，
@@ -747,7 +760,7 @@ onUnmounted(() => {
   touch-action: pan-y;
   background: var(--fsd-bg-deep);
   color: var(--fsd-text-primary);
-  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-family: var(--fsd-font-sans);
 }
 
 .mobile-header {
@@ -880,7 +893,7 @@ onUnmounted(() => {
 }
 
 .mobile-order-select-dropdown .ant-select-item-option-selected {
-  background: rgba(86, 185, 200, 0.16) !important;
+  background: rgba(77, 141, 255, 0.16) !important;
   color: #326f78 !important;
   font-weight: 600;
 }

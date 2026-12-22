@@ -111,6 +111,7 @@
             :percent="record.batteryLevel"
             :stroke-color="record.batteryLevel < 20 ? 'var(--fsd-error)' : 'var(--fsd-success)'"
             size="small"
+            :show-info="false"
             :style="{ width: '80px' }"
           />
           <span class="battery-text" :class="{ 'battery-low': record.batteryLevel < 20 }">
@@ -268,17 +269,17 @@ const pageSize = ref(DEFAULT_PAGE_SIZE)
 let stopRealtimeRefresh: (() => void) | null = null
 
 const columns = [
-  { title: '车辆编号', dataIndex: 'vehicleCode', width: 140 },
-  { title: '车辆名称', dataIndex: 'vehicleName', width: 140 },
-  { title: '在线状态', dataIndex: 'onlineStatus', width: 100 },
-  { title: '调度状态', dataIndex: 'dispatchStatus', width: 100 },
-  { title: '尺寸(宽×长 cm)', key: 'dimensions', width: 140 },
-  { title: '转弯半径(m)', key: 'turningRadiusM', width: 110 },
-  { title: '允许道路等级', key: 'allowedRoadClasses', width: 180 },
-  { title: '当前任务', dataIndex: 'currentTaskId', width: 100 },
-  { title: '电量', dataIndex: 'batteryLevel', width: 140 },
-  { title: '最后回传', dataIndex: 'lastReportTime', width: 160 },
-  { title: '操作', dataIndex: 'action', width: 100, fixed: 'right' as const },
+  { title: '车辆编号', dataIndex: 'vehicleCode', width: 130 },
+  { title: '车辆名称', dataIndex: 'vehicleName', width: 124 },
+  { title: '在线状态', dataIndex: 'onlineStatus', width: 94 },
+  { title: '调度状态', dataIndex: 'dispatchStatus', width: 94 },
+  { title: '尺寸(宽×长 cm)', key: 'dimensions', width: 122 },
+  { title: '转弯半径(m)', key: 'turningRadiusM', width: 104 },
+  { title: '允许道路等级', key: 'allowedRoadClasses', width: 120 },
+  { title: '当前任务', dataIndex: 'currentTaskId', width: 92 },
+  { title: '电量', dataIndex: 'batteryLevel', width: 150 },
+  { title: '最后回传', dataIndex: 'lastReportTime', width: 150 },
+  { title: '操作', dataIndex: 'action', width: 118, fixed: 'right' as const },
 ]
 
 const pagination = computed(() => ({
@@ -446,7 +447,7 @@ watch(
 
 .link-cell {
   color: var(--fsd-accent);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 13px;
 
   &:hover {
@@ -459,13 +460,13 @@ watch(
 }
 
 .mono-text {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 12px;
   color: var(--fsd-text-secondary);
 }
 
 .battery-text {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 12px;
   color: var(--fsd-text-secondary);
   margin-left: 8px;

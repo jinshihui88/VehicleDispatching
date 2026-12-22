@@ -5,7 +5,7 @@
       v-if="!resp.isPhone.value"
       v-model:collapsed="sidebarCollapsed"
       :width="sidebarWidth"
-      :collapsed-width="64"
+      :collapsed-width="68"
       :trigger="null"
       collapsible
       class="fsd-sider"
@@ -500,7 +500,7 @@ const sidebarCollapsed = computed({
   },
 })
 
-const sidebarWidth = computed(() => (resp.isTablet.value ? 64 : 208))
+const sidebarWidth = computed(() => (resp.isTablet.value ? 68 : 236))
 
 // ── Page title for mobile header ─────────────────────────
 const pageTitle = computed(() => {
@@ -701,14 +701,18 @@ onUnmounted(() => {
 </script>
 
 <style scoped lang="less">
-/* ── Layout ─────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════
+   Aurora Command — 应用外壳（侧栏 / 玻璃顶栏 / 画布 / 底部导航）
+   ═══════════════════════════════════════════════════════════ */
 .fsd-layout {
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
+  background: transparent;
 }
 
 .fsd-main-area {
+  background: transparent;
   transition: margin-left var(--fsd-transition-base);
 }
 
@@ -721,6 +725,15 @@ onUnmounted(() => {
   z-index: var(--fsd-z-sticky);
   overflow: hidden;
 
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 240px;
+    background: radial-gradient(120px 180px at 24px 0%, rgba(77, 141, 255, 0.24), transparent 72%);
+    pointer-events: none;
+  }
+
   :deep(.ant-layout-sider-children) {
     display: flex;
     flex-direction: column;
@@ -729,7 +742,6 @@ onUnmounted(() => {
   }
 }
 
-/* Allow popup to overflow when sidebar is collapsed */
 .fsd-sider--collapsed {
   overflow: visible;
 
@@ -742,12 +754,11 @@ onUnmounted(() => {
 :global(.fsd-mobile-drawer) {
   .ant-drawer-body {
     padding: 0 !important;
-    background: var(--fsd-bg-base) !important;
+    background: var(--fsd-gradient-sidebar) !important;
   }
 
-  /* SidebarContent now renders custom nav, not ant-menu */
   .sidebar-logo {
-    height: 56px;
+    height: 64px;
     padding: 0 20px;
     display: flex;
     align-items: center;
@@ -761,13 +772,14 @@ onUnmounted(() => {
   position: sticky;
   top: 0;
   z-index: 9;
-  margin-left: 208px;
-  height: 64px;
+  margin-left: var(--fsd-sidebar-expanded);
+  height: var(--fsd-header-height);
   padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   transition: margin-left var(--fsd-transition-base);
+  box-shadow: 0 8px 32px -24px rgba(0, 0, 0, 0.9);
 
   .header-left {
     display: flex;
@@ -779,32 +791,40 @@ onUnmounted(() => {
   }
 
   .trigger-btn {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: var(--fsd-radius) !important;
+    border-radius: var(--fsd-radius-sm) !important;
     color: var(--fsd-text-secondary) !important;
-    font-size: 20px;
+    font-size: 19px;
 
     &:hover {
-      background: var(--fsd-bg-hover) !important;
-      color: var(--fsd-text-primary) !important;
+      background: var(--fsd-accent-selected) !important;
+      color: var(--fsd-accent-strong) !important;
     }
   }
 
   .header-breadcrumb {
     flex: 1;
     min-width: 0;
-    font-size: 14px;
+    font-size: 13px;
 
     :deep(ol) {
       flex-wrap: nowrap;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    :deep(li) {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     :deep(li:last-child) {
+      flex-shrink: 1;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -813,9 +833,10 @@ onUnmounted(() => {
   }
 
   .header-page-title {
+    font-family: var(--fsd-font-display);
     font-size: 16px;
     font-weight: 600;
-    color: var(--fsd-text-primary);
+    color: var(--fsd-text-heading);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -824,54 +845,57 @@ onUnmounted(() => {
   .header-right {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     flex-shrink: 0;
   }
 
   .header-icon-btn {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: var(--fsd-radius) !important;
+    border-radius: var(--fsd-radius-sm) !important;
     color: var(--fsd-text-secondary) !important;
-    font-size: 20px;
+    font-size: 18px;
 
     &:hover {
-      background: var(--fsd-bg-hover) !important;
-      color: var(--fsd-text-primary) !important;
+      background: var(--fsd-accent-selected) !important;
+      color: var(--fsd-accent-strong) !important;
     }
 
     &.active {
-      color: var(--fsd-accent) !important;
+      color: var(--fsd-accent-strong) !important;
       background: var(--fsd-accent-selected) !important;
+      box-shadow: 0 0 0 1px var(--fsd-accent-border) inset;
     }
   }
 
-  /* Command palette trigger styled as a search box */
+  /* Command palette trigger styled as a command-bar input */
   .command-trigger {
     display: flex;
     align-items: center;
     gap: 8px;
-    height: 36px;
-    width: 240px;
+    height: 38px;
+    width: 260px;
     max-width: 26vw;
-    padding: 0 10px;
-    margin-right: 4px;
+    padding: 0 8px 0 12px;
+    margin-right: 6px;
     border: 1px solid var(--fsd-border);
-    border-radius: var(--fsd-radius);
-    background: var(--fsd-bg-hover);
+    border-radius: var(--fsd-radius-full);
+    background: rgba(9, 18, 36, 0.6);
     color: var(--fsd-text-tertiary);
     font-size: 13px;
     cursor: pointer;
     transition:
       border-color var(--fsd-transition-base),
-      background-color var(--fsd-transition-base);
+      background-color var(--fsd-transition-base),
+      box-shadow var(--fsd-transition-base);
 
     &:hover {
-      border-color: var(--fsd-border-active);
-      background: var(--fsd-bg-base);
+      border-color: var(--fsd-accent-border);
+      background: rgba(21, 36, 65, 0.85);
+      box-shadow: 0 0 0 3px rgba(77, 141, 255, 0.1);
     }
 
     &:focus-visible {
@@ -881,8 +905,8 @@ onUnmounted(() => {
   }
 
   .command-trigger-icon {
-    font-size: 16px;
-    color: var(--fsd-text-tertiary);
+    font-size: 15px;
+    color: var(--fsd-accent);
     flex-shrink: 0;
   }
 
@@ -899,27 +923,33 @@ onUnmounted(() => {
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    font-size: 11px;
+    font-family: var(--fsd-font-mono);
+    font-size: 10px;
     font-weight: 600;
     line-height: 1;
     color: var(--fsd-text-tertiary);
-    padding: 3px 6px;
+    padding: 5px 7px;
     border: 1px solid var(--fsd-border);
-    border-radius: 4px;
-    background: var(--fsd-bg-base);
+    border-radius: 6px;
+    background: rgba(11, 21, 40, 0.9);
   }
 
   .user-info {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 4px 8px 4px 4px;
-    border-radius: 999px;
+    padding: 4px 10px 4px 4px;
+    margin-left: 2px;
+    border: 1px solid transparent;
+    border-radius: var(--fsd-radius-full);
     cursor: pointer;
-    transition: background-color var(--fsd-transition-base);
+    transition:
+      background-color var(--fsd-transition-base),
+      border-color var(--fsd-transition-base);
 
     &:hover {
       background: var(--fsd-bg-hover);
+      border-color: var(--fsd-border);
     }
   }
 
@@ -933,25 +963,46 @@ onUnmounted(() => {
     white-space: nowrap;
   }
 
-  /* Mobile header adjustments */
+  @media (max-width: 1400px) {
+    .command-trigger {
+      width: 200px;
+    }
+  }
+
+  @media (max-width: 1280px) {
+    .command-trigger {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1180px) {
+    .header-right :deep(.ant-select) {
+      width: 138px !important;
+      margin-right: 4px !important;
+    }
+
+    .realtime-status .realtime-time {
+      display: none;
+    }
+  }
+
   &.fsd-header--mobile {
     margin-left: 0;
     padding: 0 12px;
-    height: 56px;
-    // P2-5: iOS PWA black-translucent 状态栏适配，避免内容被状态栏遮挡
+    height: 58px;
     padding-top: env(safe-area-inset-top, 0px);
-    height: calc(56px + env(safe-area-inset-top, 0px));
+    height: calc(58px + env(safe-area-inset-top, 0px));
   }
 }
 
 /* ── Content area ───────────────────────────────────────── */
 .fsd-content {
-  margin-left: 208px;
-  min-height: calc(100vh - 64px);
-  min-height: calc(100dvh - 64px);
+  margin-left: var(--fsd-sidebar-expanded);
+  min-height: calc(100vh - var(--fsd-header-height));
+  min-height: calc(100dvh - var(--fsd-header-height));
   padding: var(--fsd-space-6);
   overflow: auto;
-  background: var(--fsd-bg-deep);
+  background: transparent;
   transition: margin-left var(--fsd-transition-base);
 
   &.fullscreen-mode {
@@ -966,8 +1017,7 @@ onUnmounted(() => {
 
   &.fsd-content--phone {
     padding: var(--fsd-space-4);
-    // P2-5: 同步 header 的 safe-area-inset-top 高度
-    min-height: calc(100dvh - 56px - env(safe-area-inset-top, 0px) - 64px);
+    min-height: calc(100dvh - 58px - env(safe-area-inset-top, 0px) - 64px);
     padding-bottom: calc(var(--fsd-space-4) + 64px + env(safe-area-inset-bottom, 0px));
   }
 }
@@ -975,7 +1025,7 @@ onUnmounted(() => {
 /* Sidebar collapsed state */
 :deep(.ant-layout-sider-collapsed) ~ .fsd-main-area .fsd-header,
 :deep(.ant-layout-sider-collapsed) ~ .fsd-main-area .fsd-content {
-  margin-left: 64px;
+  margin-left: var(--fsd-sidebar-collapsed);
 }
 
 /* ── Bottom Navigation ──────────────────────────────────── */
@@ -990,7 +1040,9 @@ onUnmounted(() => {
   align-items: center;
   height: 64px;
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: var(--fsd-bg-base);
+  background: var(--fsd-surface-glass-strong);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
   border-top: 1px solid var(--fsd-border);
 }
 
@@ -1000,7 +1052,7 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   flex: 1;
   height: 100%;
   padding: 8px 4px;
@@ -1016,16 +1068,29 @@ onUnmounted(() => {
   }
 
   &--active {
-    color: var(--fsd-accent);
+    color: var(--fsd-accent-strong);
 
     .bottom-nav-icon {
-      color: var(--fsd-accent);
+      color: var(--fsd-accent-strong);
+      filter: drop-shadow(0 0 8px rgba(77, 141, 255, 0.6));
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 24px;
+      height: 2px;
+      transform: translateX(-50%);
+      border-radius: 0 0 3px 3px;
+      background: var(--fsd-gradient-accent);
     }
   }
 }
 
 .bottom-nav-icon {
-  font-size: 22px;
+  font-size: 21px;
   transition: color var(--fsd-transition-base);
 }
 
@@ -1049,45 +1114,58 @@ onUnmounted(() => {
   font-weight: 700;
   line-height: 18px;
   text-align: center;
+  box-shadow: 0 0 0 2px var(--fsd-surface-workspace);
 }
 
 /* ── Stream indicator ───────────────────────────────────── */
 .realtime-status {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  margin-right: 4px;
+  border: 1px solid var(--fsd-border);
+  border-radius: var(--fsd-radius-full);
+  background: rgba(9, 18, 36, 0.62);
   cursor: default;
 
   .realtime-time {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--fsd-text-secondary);
+    letter-spacing: 0.01em;
   }
 
   .realtime-degraded-tag {
-    font-size: 12px;
-    padding: 0 4px;
-    border-radius: 2px;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: var(--fsd-radius-full);
     color: var(--fsd-warning);
-    border: 1px solid var(--fsd-warning);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    background: var(--fsd-warning-bg);
   }
 
   @media (max-width: 768px) {
     .realtime-time {
       display: none;
     }
+
+    height: 32px;
+    padding: 0 8px;
   }
 }
 
 .stream-indicator {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: var(--fsd-radius-full);
   background: var(--fsd-text-tertiary);
   display: inline-block;
-  margin-right: 8px;
+  flex-shrink: 0;
 
   &.online {
-    background: var(--fsd-success);
+    background: var(--fsd-live);
+    animation: var(--fsd-anim-pulse-glow);
   }
 
   &.degraded {
@@ -1099,7 +1177,7 @@ onUnmounted(() => {
 .mobile-park-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   padding: 8px 0;
   max-height: 50vh;
   overflow-y: auto;
@@ -1108,8 +1186,8 @@ onUnmounted(() => {
 .mobile-park-item {
   width: 100%;
   padding: 14px 16px;
-  border: none;
-  border-radius: var(--fsd-radius);
+  border: 1px solid transparent;
+  border-radius: var(--fsd-radius-md);
   background: transparent;
   color: var(--fsd-text-primary);
   font-size: 15px;
@@ -1123,7 +1201,8 @@ onUnmounted(() => {
 
   &.active {
     background: var(--fsd-accent-selected);
-    color: var(--fsd-accent);
+    border-color: var(--fsd-accent-border);
+    color: var(--fsd-accent-strong);
     font-weight: 600;
   }
 }
@@ -1140,7 +1219,9 @@ onUnmounted(() => {
 }
 
 .page-fade-enter-active {
-  transition: opacity var(--fsd-transition-slow);
+  transition:
+    opacity var(--fsd-transition-slow),
+    transform var(--fsd-transition-slow);
 }
 
 .page-fade-leave-active {
@@ -1149,24 +1230,20 @@ onUnmounted(() => {
 
 .page-fade-enter-from {
   opacity: 0;
+  transform: translateY(6px);
 }
 
 .page-fade-leave-to {
   opacity: 0;
 }
 
-/* ── Responsive: Tablet ─────────────────────────────────── */
-@media (max-width: 991px) {
-  /* SidebarContent handles its own responsive sizing */
-}
-
 /* ── Responsive: Phone ──────────────────────────────────── */
 @media (max-width: 575px) {
   .fsd-header {
     .header-icon-btn {
-      width: 40px;
-      height: 40px;
-      font-size: 18px;
+      width: 38px;
+      height: 38px;
+      font-size: 17px;
     }
   }
 }

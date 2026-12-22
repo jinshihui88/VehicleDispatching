@@ -68,8 +68,11 @@ const emit = defineEmits<{
   min-width: 0;
   flex-direction: column;
   gap: var(--fsd-space-3);
-  padding: 0 0 var(--fsd-space-3);
-  border-bottom: 1px solid var(--fsd-border);
+  padding: var(--fsd-space-4);
+  border: 1px solid var(--fsd-border);
+  border-radius: var(--fsd-radius-lg);
+  background: var(--fsd-gradient-card);
+  box-shadow: var(--fsd-shadow-card);
 }
 
 .query-toolbar-main {
@@ -83,8 +86,10 @@ const emit = defineEmits<{
   flex: 0 0 auto;
   color: var(--fsd-text-secondary);
   font-size: var(--fsd-text-sm);
-  font-weight: var(--fsd-font-semibold);
+  font-weight: 600;
   line-height: var(--fsd-leading-normal);
+  padding-right: var(--fsd-space-3);
+  border-right: 1px solid var(--fsd-border);
 }
 
 .query-toolbar-fields {
@@ -102,6 +107,10 @@ const emit = defineEmits<{
   font-size: var(--fsd-text-xs);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: var(--fsd-radius-full);
+  background: rgba(9, 18, 36, 0.55);
+  border: 1px solid var(--fsd-border-split);
 }
 
 .query-toolbar-filters {
@@ -122,9 +131,9 @@ const emit = defineEmits<{
   min-height: 28px;
   align-items: center;
   gap: 4px;
-  padding: 3px var(--fsd-space-2);
+  padding: 3px 10px;
   border: 1px solid var(--fsd-accent-border);
-  border-radius: var(--fsd-radius-sm);
+  border-radius: var(--fsd-radius-full);
   background: var(--fsd-accent-selected);
   color: var(--fsd-accent-strong);
   cursor: pointer;
@@ -164,9 +173,18 @@ const emit = defineEmits<{
 }
 
 @media (max-width: 767px) {
+  .query-toolbar {
+    padding: var(--fsd-space-3);
+  }
+
   .query-toolbar-main {
     align-items: flex-start;
     flex-wrap: wrap;
+  }
+
+  .query-toolbar-label {
+    border-right: 0;
+    padding-right: 0;
   }
 
   .query-toolbar-fields {

@@ -125,7 +125,7 @@ function manualNext() {
 }
 
 .demo-info-value {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 12px;
   font-weight: 600;
   color: var(--fsd-text-primary);

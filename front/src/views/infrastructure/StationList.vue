@@ -189,7 +189,7 @@ const mapPoints = computed(() =>
       label: s.stationCode,
       x: Number(s.coordX),
       y: Number(s.coordY),
-      color: s.stationType === 'PICKUP' ? '#22C7E6' : s.stationType === 'DROPOFF' ? '#FFC04D' : '#9BA8B8',
+      color: s.stationType === 'PICKUP' ? '#38E1E8' : s.stationType === 'DROPOFF' ? '#FBBF24' : '#9BA8B8',
     }))
 )
 
@@ -385,7 +385,7 @@ onMounted(loadData)
 }
 
 .mono-text {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 12px;
   color: var(--fsd-text-secondary);
 }

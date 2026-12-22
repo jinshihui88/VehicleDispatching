@@ -123,18 +123,18 @@ export function stationGeoPosition(station: ParkStation): [number, number] | nul
 }
 
 export function markerColor(vehicle: ParkVehicleSnapshot): string {
-  if (vehicle.onlineStatus === 'OFFLINE') return '#FF5C7C'
-  if (vehicle.charging) return '#FFC04D'
-  if (vehicle.lowBattery) return '#FF5C7C'
-  if (vehicle.dispatchStatus === 'BUSY') return '#22C7E6'
-  return '#2DE08A'
+  if (vehicle.onlineStatus === 'OFFLINE') return '#FB7185'
+  if (vehicle.charging) return '#FBBF24'
+  if (vehicle.lowBattery) return '#FB7185'
+  if (vehicle.dispatchStatus === 'BUSY') return '#38E1E8'
+  return '#34D399'
 }
 
 export function orderColor(stage: string): string {
-  if (stage === 'COMPLETED') return '#2DE08A'
-  if (stage === 'FAILED' || stage === 'MANUAL_PENDING') return '#FF5C7C'
-  if (stage === 'LOADING' || stage === 'UNLOADING' || stage === 'CHARGING') return '#FFC04D'
-  return '#22C7E6'
+  if (stage === 'COMPLETED') return '#34D399'
+  if (stage === 'FAILED' || stage === 'MANUAL_PENDING') return '#FB7185'
+  if (stage === 'LOADING' || stage === 'UNLOADING' || stage === 'CHARGING') return '#FBBF24'
+  return '#38E1E8'
 }
 
 export function shortVehicleCode(code: string): string {
@@ -285,7 +285,7 @@ export function buildGeoPolylines(
         path: vehicle.plannedRouteGeo.map(
           (p) => [Number(p.longitude ?? p.x), Number(p.latitude ?? p.y)] as [number, number],
         ),
-        strokeColor: '#22C7E6',
+        strokeColor: '#38E1E8',
         strokeWeight: 5,
         strokeOpacity: 0.55,
         zIndex: 40,
@@ -407,17 +407,17 @@ export function buildGeofencePolygons(
       const strokeColor =
         zoneColor?.stroke ??
         (fence.fenceType === 'RESTRICTED'
-          ? '#FF5C7C'
+          ? '#FB7185'
           : isServiceEnvelope
             ? '#13C2C2'
-            : '#2DE08A')
+            : '#34D399')
       const fillColor =
         zoneColor?.fill ??
         (fence.fenceType === 'RESTRICTED'
-          ? 'rgba(255, 92, 124, 0.15)'
+          ? 'rgba(251, 113, 133, 0.15)'
           : isServiceEnvelope
             ? 'rgba(19, 194, 194, 0.06)'
-            : 'rgba(45, 224, 138, 0.12)')
+            : 'rgba(52, 211, 153, 0.12)')
       const flash = options?.flashOutline === true && !isServiceEnvelope
       return {
         id: String(fence.id),

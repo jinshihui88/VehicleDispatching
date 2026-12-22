@@ -829,8 +829,7 @@ button {
 .scene-target {
   color: var(--fsd-text-secondary);
   font:
-    700 11px 'Geist Mono',
-    monospace;
+    700 11px var(--fsd-font-mono);
 }
 
 .decision-stack {
@@ -964,13 +963,11 @@ button {
 }
 .soc-rule b {
   font:
-    700 12px 'Geist Mono',
-    monospace;
+    700 12px var(--fsd-font-mono);
 }
 .soc-band {
   font:
-    700 11px 'Geist Mono',
-    monospace;
+    700 11px var(--fsd-font-mono);
 }
 .soc-rule.safe .soc-band {
   color: var(--fsd-success);
@@ -1127,4 +1124,348 @@ button {
     margin-left: 0;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   Aurora Command —— 调度工作台视觉覆盖层
+   ═══════════════════════════════════════════════════════════ */
+.ops-cockpit {
+  padding: 0;
+  background: transparent;
+}
+.ops-hero {
+  padding-bottom: 4px;
+}
+.hero-copy h1 {
+  font-family: var(--fsd-font-display);
+  font-size: var(--fsd-text-xl);
+  font-weight: 700;
+  letter-spacing: var(--fsd-tracking-tighter);
+}
+.hero-copy p {
+  margin-top: 6px;
+  color: var(--fsd-text-tertiary);
+  font-family: var(--fsd-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.ghost-action,
+.primary-action,
+.dispatch-button {
+  border-radius: 10px;
+  transition:
+    background-color var(--fsd-transition-base),
+    border-color var(--fsd-transition-base),
+    box-shadow var(--fsd-transition-base),
+    transform var(--fsd-transition-base);
+}
+.ghost-action {
+  min-height: 40px;
+  padding: 0 16px;
+  background: rgba(20, 34, 64, 0.72);
+  border-color: var(--fsd-border);
+}
+.ghost-action:hover {
+  border-color: var(--fsd-accent-border);
+  background: var(--fsd-bg-hover);
+  box-shadow: 0 0 0 3px rgba(77, 141, 255, 0.1);
+}
+.primary-action {
+  min-height: 40px;
+  padding: 0 18px;
+  background: var(--fsd-gradient-action);
+  border-color: rgba(126, 166, 255, 0.34);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
+    0 8px 22px -10px rgba(47, 111, 235, 0.8);
+}
+.primary-action:hover {
+  background: linear-gradient(135deg, #4c8dff 0%, #3a7cf4 58%, #2f6feb 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.26) inset,
+    0 10px 26px -8px rgba(47, 111, 235, 0.9);
+}
+
+/* ── Pulse metrics as floating glass cards ── */
+.pulse-strip {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  gap: 12px;
+  border: 0;
+}
+.pulse-metric {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 18px;
+  border: 1px solid var(--fsd-border);
+  border-radius: var(--fsd-radius-lg);
+  background: var(--fsd-gradient-card);
+  box-shadow: var(--fsd-shadow-card);
+}
+.pulse-metric::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--fsd-gradient-accent);
+  opacity: 0.5;
+}
+.pulse-value {
+  font-family: var(--fsd-font-display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: var(--fsd-tracking-tighter);
+}
+.pulse-label {
+  margin-top: 8px;
+  color: var(--fsd-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+.pulse-note {
+  color: var(--fsd-text-tertiary);
+  font-size: 11px;
+}
+.pulse-status {
+  align-self: stretch;
+  padding: 0 16px;
+  border: 1px solid var(--fsd-cyan-border);
+  border-radius: var(--fsd-radius-lg);
+  background: var(--fsd-cyan-soft);
+  color: var(--fsd-cyan-strong);
+  font-family: var(--fsd-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.live-dot {
+  background: var(--fsd-cyan);
+  box-shadow: 0 0 10px rgba(56, 225, 232, 0.9);
+  animation: var(--fsd-anim-pulse-glow);
+}
+
+/* ── Map shell ── */
+.command-grid {
+  gap: 16px;
+  margin-top: 16px;
+}
+.map-shell {
+  border-radius: var(--fsd-radius-xl);
+  border-color: var(--fsd-border);
+  background: var(--fsd-gradient-panel);
+  box-shadow: var(--fsd-shadow-card);
+}
+.map-toolbar {
+  padding: 18px 20px;
+}
+.map-toolbar h2,
+.panel-title-row h2 {
+  font-family: var(--fsd-font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fsd-text-heading);
+}
+.map-modes {
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(9, 18, 36, 0.72);
+}
+.map-modes button {
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.map-modes button.active {
+  background: var(--fsd-gradient-action);
+  box-shadow: 0 4px 14px -4px rgba(47, 111, 235, 0.75);
+}
+.map-stage {
+  height: 604px;
+  border-block: 1px solid var(--fsd-border-split);
+}
+.map-legend {
+  padding: 8px 14px;
+  border: 1px solid var(--fsd-border-active);
+  border-radius: var(--fsd-radius-full);
+  background: var(--fsd-surface-glass-strong);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: var(--fsd-shadow-popover);
+}
+.map-status-bar {
+  background: var(--fsd-surface-glass-strong);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+.status-label {
+  color: var(--fsd-text-tertiary);
+}
+
+/* ── Scene cards ── */
+.scene-rail {
+  gap: 10px;
+  padding: 14px;
+  border-top: 0;
+}
+.scene-card {
+  min-height: 88px;
+  padding: 12px;
+  border: 1px solid var(--fsd-border);
+  border-radius: var(--fsd-radius-md);
+  background: rgba(9, 18, 36, 0.48);
+  transition:
+    border-color var(--fsd-transition-base),
+    background-color var(--fsd-transition-base),
+    box-shadow var(--fsd-transition-base),
+    transform var(--fsd-transition-base);
+}
+.scene-card:hover {
+  border-color: var(--fsd-border-active);
+  background: var(--fsd-bg-hover);
+  transform: translateY(-1px);
+}
+.scene-card.selected {
+  border-color: var(--fsd-accent-border);
+  background: var(--fsd-accent-selected);
+  box-shadow: 0 0 0 3px rgba(77, 141, 255, 0.08);
+}
+.scene-color {
+  width: 4px;
+  height: 46px;
+  border-radius: 4px;
+}
+
+/* ── Decision panels as cards ── */
+.decision-stack {
+  gap: 16px;
+}
+.decision-panel {
+  padding: 18px;
+  border: 1px solid var(--fsd-border);
+  border-radius: var(--fsd-radius-lg);
+  background: var(--fsd-gradient-card);
+  box-shadow: var(--fsd-shadow-card);
+}
+.panel-title-row h2 {
+  position: relative;
+  padding-left: 12px;
+}
+.panel-title-row h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 3px;
+  bottom: 3px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--fsd-gradient-accent);
+  box-shadow: 0 0 10px rgba(77, 141, 255, 0.6);
+}
+.text-link {
+  min-height: 32px;
+  color: var(--fsd-accent-strong);
+  font-weight: 500;
+}
+.task-list {
+  margin-top: 10px;
+  border-top: 0;
+}
+.task-card {
+  padding: 12px 10px;
+  border: 1px solid transparent;
+  border-bottom: 1px solid var(--fsd-border-split);
+  border-radius: 10px;
+  transition:
+    background-color var(--fsd-transition-base),
+    border-color var(--fsd-transition-base);
+}
+.task-card:hover {
+  background: rgba(77, 141, 255, 0.06);
+}
+.task-card.selected {
+  border-color: var(--fsd-accent-border);
+  background: var(--fsd-accent-selected);
+}
+.task-card.urgent-task {
+  border-left: 3px solid var(--fsd-error);
+}
+.task-main strong {
+  font-family: var(--fsd-font-mono);
+  font-size: 13px;
+  color: var(--fsd-text-primary);
+}
+.task-main small {
+  color: var(--fsd-text-tertiary);
+}
+.task-priority {
+  border-radius: 6px;
+  padding: 3px 7px;
+}
+.dispatch-button {
+  min-height: 34px;
+  padding: 6px 12px;
+  background: var(--fsd-gradient-action);
+  box-shadow: 0 6px 14px -6px rgba(47, 111, 235, 0.75);
+}
+.dispatch-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4c8dff 0%, #3a7cf4 100%);
+}
+.panel-empty {
+  border-bottom: 0;
+  color: var(--fsd-text-tertiary);
+}
+.soc-rule,
+.exception-row {
+  border-bottom-color: var(--fsd-border-split);
+}
+.soc-rule:hover,
+.exception-row:hover {
+  background: rgba(77, 141, 255, 0.05);
+}
+.soc-rule b,
+.soc-band {
+  font-family: var(--fsd-font-mono);
+}
+
+@media (max-width: 1280px) {
+  .decision-stack {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1200px) {
+  .pulse-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .pulse-metric {
+    padding: 14px;
+  }
+  .pulse-status {
+    grid-column: 1 / -1;
+    min-height: 44px;
+  }
+}
+@media (max-width: 900px) {
+  .pulse-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .ops-cockpit {
+    padding: 0;
+  }
+  .decision-stack {
+    grid-template-columns: 1fr;
+  }
+  .scene-rail {
+    grid-template-columns: 1fr;
+  }
+  .scene-card {
+    border: 1px solid var(--fsd-border);
+  }
+}
+@media (max-width: 560px) {
+  .pulse-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 </style>

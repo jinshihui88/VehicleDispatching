@@ -218,7 +218,7 @@ const mapPoints = computed(() =>
       label: n.nodeCode,
       x: Number(n.coordX),
       y: Number(n.coordY),
-      color: n.status === 'ACTIVE' ? '#22C7E6' : '#6B7787',
+      color: n.status === 'ACTIVE' ? '#38E1E8' : '#6B7787',
     }))
 )
 
@@ -233,10 +233,10 @@ const mapSegments = computed(() =>
 )
 
 function segmentCongestionColor(level: number) {
-  if (level >= 3) return '#FF5C7C'
-  if (level === 2) return '#FFC04D'
-  if (level === 1) return '#FFC04D'
-  return '#22C7E6'
+  if (level >= 3) return '#FB7185'
+  if (level === 2) return '#FBBF24'
+  if (level === 1) return '#FBBF24'
+  return '#38E1E8'
 }
 
 const nodeForm = reactive({
@@ -509,7 +509,7 @@ onMounted(loadAll)
 }
 
 .mono-text {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 12px;
   color: var(--fsd-text-secondary);
 }

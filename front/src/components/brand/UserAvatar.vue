@@ -75,8 +75,9 @@ const labelStyle = computed(() => {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  border: 1px solid var(--fsd-border);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   color: #ffffff;
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.5);
   overflow: hidden;
   user-select: none;
 }
@@ -98,7 +99,7 @@ const labelStyle = computed(() => {
   height: 8px;
   border-radius: 50%;
   border: 1.5px solid var(--fsd-surface-raised);
-  background: var(--fsd-text-tertiary);
+  background: var(--fsd-success);
   pointer-events: none;
 }
 

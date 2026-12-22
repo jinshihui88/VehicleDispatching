@@ -201,9 +201,9 @@ export class AmapProvider implements MapProvider {
         polygons = nextPolygons.map((item) => {
           const polygon = new AMap.Polygon({
             path: item.path,
-            strokeColor: item.strokeColor ?? '#2DE08A',
+            strokeColor: item.strokeColor ?? '#34D399',
             strokeWeight: item.strokeWeight ?? 2,
-            fillColor: item.fillColor ?? 'rgba(45, 224, 138, 0.12)',
+            fillColor: item.fillColor ?? 'rgba(52, 211, 153, 0.12)',
             fillOpacity: item.fillOpacity ?? 0.35,
             strokeStyle: item.lineDash?.length ? 'dashed' : 'solid',
             strokeDasharray: item.lineDash,
@@ -218,7 +218,7 @@ export class AmapProvider implements MapProvider {
         polylines = nextPolylines.map((item) => {
           const polyline = new AMap.Polyline({
             path: item.path,
-            strokeColor: item.strokeColor ?? '#22C7E6',
+            strokeColor: item.strokeColor ?? '#38E1E8',
             strokeWeight: item.strokeWeight ?? 4,
             strokeOpacity: item.strokeOpacity ?? 0.85,
             strokeStyle: item.lineDash?.length ? 'dashed' : 'solid',

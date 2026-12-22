@@ -51,7 +51,7 @@ const COLOR_BY_STATUS: Record<AvMapStatus, string> = {
   waiting: '#94A3B8',
   charging: '#FACC15',
   off_route: '#C4B5FD',
-  offline: '#FF5C7C',
+  offline: '#FB7185',
   manual_override: '#F97316',
 }
 

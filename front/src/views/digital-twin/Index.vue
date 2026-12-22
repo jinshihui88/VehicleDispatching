@@ -828,7 +828,7 @@ function drawTwin(layout: ParkLayout | null, vehicles: ParkVehicleSnapshot[]) {
   const isoY = (x: number, y: number) => offsetY + (x + y) * scale * 0.22
 
   const nodeMap = new Map((layout.roadNodes || []).map((n) => [n.code, n]))
-  ctx.strokeStyle = 'rgba(86, 185, 200, 0.35)'
+  ctx.strokeStyle = 'rgba(77, 141, 255, 0.35)'
   ctx.lineWidth = 2
   for (const seg of layout.roadSegments || []) {
     const from = nodeMap.get(seg.from)
@@ -843,7 +843,7 @@ function drawTwin(layout: ParkLayout | null, vehicles: ParkVehicleSnapshot[]) {
   for (const station of layout.stations || []) {
     const x = isoX(station.x, station.y)
     const y = isoY(station.x, station.y)
-    ctx.fillStyle = 'rgba(86, 185, 200, 0.35)'
+    ctx.fillStyle = 'rgba(77, 141, 255, 0.35)'
     ctx.fillRect(x - 10, y - 6, 20, 12)
     ctx.fillStyle = '#56B9C8'
     ctx.fillRect(x - 8, y - 14, 16, 8)
@@ -925,11 +925,11 @@ function drawTwin(layout: ParkLayout | null, vehicles: ParkVehicleSnapshot[]) {
     const sy = Math.min(dragStart.value.y, dragEnd.value.y)
     const ex = Math.max(dragStart.value.x, dragEnd.value.x)
     const ey = Math.max(dragStart.value.y, dragEnd.value.y)
-    ctx.strokeStyle = 'rgba(34, 199, 230, 0.8)'
+    ctx.strokeStyle = 'rgba(77, 141, 255, 0.8)'
     ctx.lineWidth = 1.5
     ctx.setLineDash([4, 4])
     ctx.strokeRect(sx, sy, ex - sx, ey - sy)
-    ctx.fillStyle = 'rgba(34, 199, 230, 0.08)'
+    ctx.fillStyle = 'rgba(77, 141, 255, 0.08)'
     ctx.fillRect(sx, sy, ex - sx, ey - sy)
     ctx.setLineDash([])
   }
@@ -1451,7 +1451,7 @@ onUnmounted(() => {
 }
 
 .meta-value {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   color: var(--fsd-text-primary);
 }
 
@@ -1530,7 +1530,7 @@ onUnmounted(() => {
   .value {
     font-size: 14px;
     color: var(--fsd-text-primary);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--fsd-font-mono);
   }
 }
 

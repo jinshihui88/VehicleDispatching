@@ -96,32 +96,35 @@ onUnmounted(() => {
   z-index: var(--fsd-z-sticky);
   width: 44px;
   height: 44px;
-  border: 1px solid var(--fsd-border);
+  border: 1px solid var(--fsd-border-active);
   border-radius: var(--fsd-radius-full);
-  background: var(--fsd-bg-elevated);
+  background: var(--fsd-surface-glass-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   color: var(--fsd-text-secondary);
-  font-size: 20px;
+  font-size: 19px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: none;
+  box-shadow: var(--fsd-shadow-popover);
   transition:
     color var(--fsd-transition-fast),
     background-color var(--fsd-transition-fast),
-    border-color var(--fsd-transition-fast);
+    border-color var(--fsd-transition-fast),
+    transform var(--fsd-transition-fast);
 
   &:hover {
-    background: var(--fsd-bg-hover);
+    background: var(--fsd-accent-selected);
     border-color: var(--fsd-accent-border);
-    color: var(--fsd-accent);
+    color: var(--fsd-accent-strong);
+    transform: translateY(-2px);
   }
 
   &:active {
-    background: var(--fsd-bg-active);
+    transform: translateY(0) scale(0.96);
   }
 
-  /* Mobile: adjust position for bottom nav */
   &--mobile {
     right: 16px;
     bottom: calc(80px + env(safe-area-inset-bottom, 0px));
@@ -130,7 +133,6 @@ onUnmounted(() => {
   }
 }
 
-/* ── Transition ─────────────────────────────────────────── */
 .btt-fade-enter-active,
 .btt-fade-leave-active {
   transition: opacity var(--fsd-transition-base);

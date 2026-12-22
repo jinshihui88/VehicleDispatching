@@ -4,28 +4,21 @@
  */
 
 export const visualPolicy = {
-  id: 'operational-clarity',
-  label: 'Operational Clarity',
+  id: 'aurora-command',
+  label: 'Aurora Command · 极光指挥中枢',
   controls: {
-    designVariance: 3,
-    motionIntensity: 2,
-    visualDensity: 8,
+    designVariance: 6,
+    motionIntensity: 4,
+    visualDensity: 7,
   },
-  accentUsage: ['selected', 'action', 'realtime'] as const,
+  accentUsage: ['selected', 'action', 'realtime', 'insight'] as const,
   semanticUsage: {
     error: ['risk', 'failure', 'offline'],
     warning: ['attention', 'degraded', 'pending'],
     success: ['healthy', 'completed', 'online'],
   },
   containerUsage: ['independent-reading', 'draggable', 'overlay'] as const,
-  prohibitedDecoration: [
-    'grid-background',
-    'ambient-glow',
-    'generic-gradient',
-    'decorative-shimmer',
-    'infinite-pulse',
-    'hover-lift',
-  ] as const,
+  prohibitedDecoration: ['decorative-shimmer', 'cartoon-illustration', 'rainbow-gradient'] as const,
   protectedBoundaries: [
     'url',
     'route-name',

@@ -1,5 +1,10 @@
 @import './theme.less';
 
+/* ══════════════════════════════════════════════════════════════
+   Aurora Command · 极光指挥中枢 — 全局基础层
+   画布极光 + 网格、Ant Design Vue 组件皮肤、响应式与无障碍
+   ══════════════════════════════════════════════════════════════ */
+
 * {
   margin: 0;
   padding: 0;
@@ -16,18 +21,56 @@ body,
 
 body {
   font-family: var(--fsd-font-sans);
-  background: var(--fsd-surface-page);
+  font-size: 14px;
   color: var(--fsd-text-primary);
+  color-scheme: dark;
+  background-color: var(--fsd-surface-page);
+  background-image:
+    radial-gradient(1100px 640px at 6% -10%, rgba(56, 104, 255, 0.22), transparent 62%),
+    radial-gradient(900px 560px at 102% -6%, rgba(56, 225, 232, 0.11), transparent 58%),
+    radial-gradient(760px 520px at 50% 118%, rgba(139, 124, 255, 0.08), transparent 60%),
+    linear-gradient(var(--fsd-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fsd-grid-line) 1px, transparent 1px),
+    linear-gradient(180deg, #060b1a 0%, #050914 55%, #04070f 100%);
+  background-size:
+    auto,
+    auto,
+    auto,
+    48px 48px,
+    48px 48px,
+    auto;
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: 'cv11', 'ss01', 'ss02';
-  letter-spacing: -0.005em;
+  letter-spacing: -0.003em;
+  text-rendering: optimizeLegibility;
 }
 
-// Scrollbar
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--fsd-font-display);
+  letter-spacing: var(--fsd-tracking-tight);
+  color: var(--fsd-text-heading);
+}
+
+::selection {
+  background: rgba(77, 141, 255, 0.35);
+  color: #fff;
+}
+
+a {
+  color: var(--fsd-accent);
+}
+
+// ── Scrollbar ─────────────────────────────────────────────────
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
@@ -35,46 +78,163 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--fsd-border-active);
-  border: 2px solid transparent;
+  background: rgba(126, 166, 255, 0.2);
+  border: 3px solid transparent;
   background-clip: padding-box;
-  border-radius: var(--fsd-radius-md);
+  border-radius: var(--fsd-radius-full);
 
   &:hover {
-    background: var(--fsd-border-strong);
+    background: rgba(126, 166, 255, 0.38);
     background-clip: padding-box;
   }
 }
 
-// Ant Design Vue Dark Overrides
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(126, 166, 255, 0.24) transparent;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Layout shell
+   ══════════════════════════════════════════════════════════════ */
 .ant-layout {
-  background: var(--fsd-bg-deep) !important;
-}
-
-.ant-layout-sider {
-  background: var(--fsd-bg-base) !important;
-  border-right: 1px solid var(--fsd-border) !important;
-}
-
-.ant-layout-header {
-  background: var(--fsd-bg-base) !important;
-  border-bottom: 1px solid var(--fsd-border) !important;
-}
-
-.ant-menu-dark,
-.ant-menu-dark .ant-menu-sub {
   background: transparent !important;
 }
 
-.ant-menu-dark .ant-menu-item-selected {
-  background: var(--fsd-accent-selected) !important;
+.ant-layout-sider {
+  background: var(--fsd-gradient-sidebar) !important;
+  border-right: 1px solid var(--fsd-border) !important;
+  box-shadow: 1px 0 0 rgba(126, 166, 255, 0.04), 16px 0 48px -32px rgba(0, 0, 0, 0.8);
+}
+
+.ant-layout-header {
+  background: var(--fsd-surface-glass) !important;
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid var(--fsd-border) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Buttons
+   ══════════════════════════════════════════════════════════════ */
+.ant-btn {
+  font-family: var(--fsd-font-sans);
+  font-weight: 500;
+  border-radius: var(--fsd-radius-sm) !important;
+  transition:
+    color var(--fsd-transition-fast),
+    background-color var(--fsd-transition-fast),
+    border-color var(--fsd-transition-fast),
+    box-shadow var(--fsd-transition-fast),
+    transform var(--fsd-transition-fast) !important;
+
+  &:focus-visible {
+    outline: 2px solid var(--fsd-accent-strong);
+    outline-offset: 2px;
+  }
+
+  &:not(:disabled):active {
+    transform: translateY(0) scale(0.985);
+  }
+}
+
+.ant-btn-default {
+  background: rgba(20, 34, 64, 0.72) !important;
+  border: 1px solid var(--fsd-border) !important;
+  color: var(--fsd-text-primary) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset !important;
+
+  &:hover {
+    border-color: var(--fsd-accent-border) !important;
+    color: var(--fsd-text-heading) !important;
+    background: var(--fsd-bg-hover) !important;
+    box-shadow: 0 0 0 3px rgba(77, 141, 255, 0.1) !important;
+  }
+}
+
+.ant-btn-primary {
+  background: var(--fsd-gradient-action) !important;
+  border: 1px solid rgba(126, 166, 255, 0.34) !important;
+  color: var(--fsd-text-on-action) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.22) inset,
+    0 8px 22px -10px rgba(47, 111, 235, 0.75) !important;
+
+  &:hover {
+    background: linear-gradient(135deg, #4c8dff 0%, #3a7cf4 58%, #2f6feb 100%) !important;
+    border-color: rgba(147, 183, 255, 0.6) !important;
+    color: var(--fsd-text-on-action) !important;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.26) inset,
+      0 10px 28px -8px rgba(47, 111, 235, 0.85) !important;
+  }
+
+  &:active {
+    background: var(--fsd-action-primary-active) !important;
+    border-color: var(--fsd-action-primary-active) !important;
+    color: var(--fsd-text-on-action) !important;
+    box-shadow: 0 4px 12px -6px rgba(47, 111, 235, 0.7) !important;
+  }
+
+  &:disabled,
+  &.ant-btn-disabled {
+    background: rgba(27, 46, 82, 0.7) !important;
+    border-color: var(--fsd-border) !important;
+    color: var(--fsd-text-muted) !important;
+    box-shadow: none !important;
+  }
+
+  &.ant-btn-dangerous:not(:disabled) {
+    background: var(--fsd-gradient-danger) !important;
+    border-color: rgba(251, 113, 133, 0.5) !important;
+    color: #fff !important;
+    box-shadow: 0 8px 22px -10px rgba(251, 113, 133, 0.7) !important;
+  }
+}
+
+.ant-btn-text {
+  color: var(--fsd-text-secondary) !important;
+
+  &:hover {
+    background: var(--fsd-bg-hover) !important;
+    color: var(--fsd-text-primary) !important;
+  }
+}
+
+.ant-btn-link {
   color: var(--fsd-accent-strong) !important;
+  padding-inline: 2px !important;
+
+  &:hover {
+    color: var(--fsd-cyan-strong) !important;
+  }
+}
+
+.ant-btn-dangerous.ant-btn-link {
+  color: var(--fsd-error) !important;
+}
+
+.ant-btn-round {
+  border-radius: var(--fsd-radius-full) !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   Menus (dropdown overlays)
+   ══════════════════════════════════════════════════════════════ */
+.ant-menu,
+.ant-menu-sub,
+.ant-menu-dark,
+.ant-menu-dark .ant-menu-sub {
+  background: transparent !important;
+  color: var(--fsd-text-secondary);
 }
 
 .ant-menu-dark .ant-menu-item {
   color: var(--fsd-text-secondary) !important;
   border-radius: var(--fsd-radius-sm) !important;
-  margin: 2px 8px !important;
 
   &:hover {
     color: var(--fsd-text-primary) !important;
@@ -82,21 +242,65 @@ body {
   }
 }
 
-.ant-card {
-  background: var(--fsd-surface-workspace) !important;
-  border: 1px solid var(--fsd-border) !important;
+.ant-menu-dark .ant-menu-item-selected {
+  background: var(--fsd-accent-selected) !important;
+  color: var(--fsd-accent-strong) !important;
+}
+
+.ant-dropdown .ant-dropdown-menu {
+  background: var(--fsd-surface-glass-strong) !important;
+  border: 1px solid var(--fsd-border-active) !important;
   border-radius: var(--fsd-radius-md) !important;
-  box-shadow: none !important;
+  box-shadow: var(--fsd-shadow-popover) !important;
+  padding: 6px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Cards
+   ══════════════════════════════════════════════════════════════ */
+.ant-card {
+  background: var(--fsd-gradient-card) !important;
+  border: 1px solid var(--fsd-border) !important;
+  border-radius: var(--fsd-radius-lg) !important;
+  box-shadow: var(--fsd-shadow-card) !important;
   transition:
     border-color var(--fsd-transition-base),
-    background-color var(--fsd-transition-base) !important;
+    background-color var(--fsd-transition-base),
+    box-shadow var(--fsd-transition-base) !important;
 
   &.ant-card-hoverable:hover {
-    background: var(--fsd-surface-hover) !important;
+    background: var(--fsd-gradient-card) !important;
     border-color: var(--fsd-border-active) !important;
-    box-shadow: none !important;
-    transform: none;
+    box-shadow: var(--fsd-shadow-glow) !important;
+    transform: translateY(-2px);
   }
+
+  .ant-card-head {
+    border-bottom: 1px solid var(--fsd-border-split) !important;
+    color: var(--fsd-text-heading);
+    font-family: var(--fsd-font-display);
+    font-weight: 600;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Tables
+   ══════════════════════════════════════════════════════════════ */
+.ant-table-wrapper {
+  background: var(--fsd-gradient-card);
+  border: 1px solid var(--fsd-border);
+  border-radius: var(--fsd-radius-lg);
+  box-shadow: var(--fsd-shadow-card);
+  overflow: hidden;
+}
+
+.ant-card .ant-table-wrapper,
+.ant-modal .ant-table-wrapper,
+.ant-drawer .ant-table-wrapper {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .ant-table,
@@ -105,178 +309,187 @@ body {
 .ant-table-body,
 .ant-table-tbody,
 .ant-table-placeholder {
-  background: var(--fsd-bg-base) !important;
+  background: transparent !important;
 }
 
 .ant-table-container {
-  border-radius: var(--fsd-radius-md) !important;
+  border-radius: 0 !important;
 }
 
 .ant-table-thead > tr > th {
-  background: var(--fsd-bg-elevated) !important;
+  background: rgba(21, 36, 65, 0.72) !important;
   border-bottom: 1px solid var(--fsd-border) !important;
   color: var(--fsd-text-secondary) !important;
   font-weight: 600 !important;
   font-size: 12px !important;
+  letter-spacing: 0.04em !important;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.ant-table-thead > tr > th::before {
+  background: var(--fsd-border) !important;
 }
 
 .ant-table-tbody > tr,
 .ant-table-tbody > tr.ant-table-row {
-  background: var(--fsd-bg-base) !important;
+  background: transparent !important;
 }
 
 .ant-table-tbody > tr > td,
 .ant-table-tbody > tr > td.ant-table-cell,
 .ant-table-tbody > tr > td.ant-table-cell-fix-left,
 .ant-table-tbody > tr > td.ant-table-cell-fix-right {
-  background: var(--fsd-bg-base) !important;
-  border-bottom: 1px solid var(--fsd-border) !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--fsd-border-split) !important;
   color: var(--fsd-text-primary) !important;
+  transition: background-color var(--fsd-transition-fast);
 }
 
 .ant-table-tbody > tr.ant-table-row:hover > td,
 .ant-table-tbody > tr > td.ant-table-cell-row-hover,
 .ant-table-tbody > tr:hover > td.ant-table-cell-fix-left,
 .ant-table-tbody > tr:hover > td.ant-table-cell-fix-right {
-  background: var(--fsd-bg-hover) !important;
+  background: rgba(77, 141, 255, 0.08) !important;
+}
+
+.ant-table-thead > tr > th.ant-table-cell-fix-left,
+.ant-table-thead > tr > th.ant-table-cell-fix-right {
+  background: #15243f !important;
+}
+
+.ant-table-tbody > tr > td.ant-table-cell-fix-left,
+.ant-table-tbody > tr > td.ant-table-cell-fix-right {
+  background: #0f1a30 !important;
+}
+
+.ant-table-tbody > tr:hover > td.ant-table-cell-fix-left,
+.ant-table-tbody > tr:hover > td.ant-table-cell-fix-right {
+  background: #16294a !important;
 }
 
 .ant-table-tbody > tr.ant-table-expanded-row > td {
-  background: var(--fsd-bg-elevated) !important;
+  background: rgba(15, 26, 48, 0.85) !important;
 }
 
+.ant-table-tbody > tr.ant-table-row-selected > td {
+  background: var(--fsd-accent-selected) !important;
+}
+
+.ant-table-pagination.ant-pagination {
+  padding: 4px 16px 14px;
+  margin: 0 !important;
+}
+
+.ant-table-placeholder .ant-empty {
+  padding: 24px 0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Pagination
+   ══════════════════════════════════════════════════════════════ */
 .ant-pagination .ant-pagination-item {
-  background: var(--fsd-bg-elevated) !important;
+  background: rgba(20, 34, 64, 0.6) !important;
   border: 1px solid var(--fsd-border) !important;
+  border-radius: var(--fsd-radius-sm) !important;
+  transition:
+    border-color var(--fsd-transition-fast),
+    background-color var(--fsd-transition-fast);
 
   a {
     color: var(--fsd-text-secondary) !important;
   }
 
-  &.ant-pagination-item-active {
-    background: var(--fsd-accent-selected) !important;
+  &:hover {
     border-color: var(--fsd-accent-border) !important;
 
     a {
-      color: var(--fsd-accent) !important;
+      color: var(--fsd-text-primary) !important;
+    }
+  }
+
+  &.ant-pagination-item-active {
+    background: var(--fsd-accent-selected) !important;
+    border-color: var(--fsd-accent-border) !important;
+    box-shadow: 0 0 0 3px rgba(77, 141, 255, 0.1);
+
+    a {
+      color: var(--fsd-accent-strong) !important;
+      font-weight: 600;
     }
   }
 }
 
-.ant-btn {
-  transition:
-    color var(--fsd-transition-fast),
-    background-color var(--fsd-transition-fast),
-    border-color var(--fsd-transition-fast) !important;
-}
-
-.ant-btn-default {
-  background: var(--fsd-bg-elevated) !important;
-  border: 1px solid var(--fsd-border) !important;
-  color: var(--fsd-text-primary) !important;
-
-  &:hover {
-    border-color: var(--fsd-border-active) !important;
-    color: var(--fsd-text-primary) !important;
-    background: var(--fsd-bg-hover) !important;
+.ant-pagination .ant-pagination-prev,
+.ant-pagination .ant-pagination-next {
+  .ant-pagination-item-link {
+    background: rgba(20, 34, 64, 0.6) !important;
+    border: 1px solid var(--fsd-border) !important;
+    border-radius: var(--fsd-radius-sm) !important;
+    color: var(--fsd-text-secondary) !important;
   }
 }
 
-.ant-btn-primary {
-  background: var(--fsd-action-primary) !important;
-  border-color: var(--fsd-action-primary) !important;
-  color: var(--fsd-text-on-action) !important;
-  font-weight: 600 !important;
-  box-shadow: none !important;
-
-  &:hover {
-    background: var(--fsd-action-primary-hover) !important;
-    border-color: var(--fsd-action-primary-hover) !important;
-    color: var(--fsd-text-on-action) !important;
-    box-shadow: none !important;
-  }
-
-  &:active {
-    background: var(--fsd-action-primary-active) !important;
-    border-color: var(--fsd-action-primary-active) !important;
-    color: var(--fsd-text-on-action) !important;
-  }
-
-  &:disabled,
-  &.ant-btn-disabled {
-    background: var(--fsd-bg-active) !important;
-    border-color: var(--fsd-border) !important;
-    color: var(--fsd-text-muted) !important;
-    box-shadow: none !important;
-  }
-
-  &.ant-btn-dangerous:not(:disabled) {
-    background: var(--fsd-error) !important;
-    border-color: var(--fsd-error) !important;
-    color: var(--fsd-text-on-action) !important;
-    box-shadow: none !important;
-  }
+.ant-pagination .ant-pagination-total-text {
+  color: var(--fsd-text-tertiary);
 }
 
+/* ══════════════════════════════════════════════════════════════
+   Inputs / Selects / Pickers
+   ══════════════════════════════════════════════════════════════ */
 .ant-input,
 .ant-input-number,
 .ant-select-selector,
-.ant-picker {
-  background: var(--fsd-bg-elevated) !important;
+.ant-picker,
+.ant-input-affix-wrapper,
+.ant-input-password {
+  background: rgba(9, 18, 36, 0.72) !important;
   border: 1px solid var(--fsd-border) !important;
   color: var(--fsd-text-primary) !important;
   border-radius: var(--fsd-radius-sm) !important;
   transition:
     border-color var(--fsd-transition-base),
-    box-shadow var(--fsd-transition-base) !important;
+    box-shadow var(--fsd-transition-base),
+    background-color var(--fsd-transition-base) !important;
 
-  &:hover,
-  &:focus {
-    border-color: var(--fsd-accent) !important;
+  &:hover {
+    border-color: var(--fsd-accent-border) !important;
   }
 
   &:focus,
-  &-focused {
-    box-shadow: var(--fsd-focus-ring) !important;
-  }
-}
-
-.ant-input-affix-wrapper,
-.ant-input-password {
-  background: var(--fsd-bg-elevated) !important;
-  border: 1px solid var(--fsd-border) !important;
-  border-radius: var(--fsd-radius-sm) !important;
-
-  &:hover,
   &-focused,
   &:focus-within {
     border-color: var(--fsd-accent) !important;
     box-shadow: var(--fsd-focus-ring) !important;
   }
+}
 
-  .ant-input {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    color: var(--fsd-text-primary) !important;
+.ant-input::placeholder,
+.ant-select-selection-placeholder,
+.ant-picker-input > input::placeholder,
+.ant-input-number-input::placeholder {
+  color: var(--fsd-text-tertiary) !important;
+}
 
-    &::placeholder {
-      color: var(--fsd-text-tertiary) !important;
-    }
-  }
+.ant-select:hover .ant-select-selector,
+.ant-select-focused .ant-select-selector,
+.ant-picker-focused {
+  border-color: var(--fsd-accent) !important;
+  box-shadow: var(--fsd-focus-ring) !important;
+}
 
-  .ant-input-suffix,
-  .ant-input-prefix {
-    color: var(--fsd-text-tertiary) !important;
-  }
+.ant-select-arrow,
+.ant-picker-suffix,
+.ant-picker-clear,
+.ant-input-prefix,
+.ant-input-suffix {
+  color: var(--fsd-text-tertiary) !important;
+}
 
-  .anticon {
-    color: var(--fsd-text-tertiary) !important;
-
-    &:hover {
-      color: var(--fsd-text-secondary) !important;
-    }
-  }
+.ant-input-group-addon {
+  background: var(--fsd-surface-status) !important;
+  border-color: var(--fsd-border) !important;
+  color: var(--fsd-text-secondary) !important;
 }
 
 .ant-input,
@@ -287,25 +500,54 @@ body {
     -webkit-text-fill-color: var(--fsd-text-primary) !important;
     caret-color: var(--fsd-text-primary);
     transition: background-color 99999s ease-out 0s;
-    box-shadow: 0 0 0 1000px var(--fsd-bg-elevated) inset !important;
+    box-shadow: 0 0 0 1000px var(--fsd-surface-raised) inset !important;
   }
 }
 
+.ant-input-affix-wrapper .ant-input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.ant-input-number-handler-wrap {
+  background: var(--fsd-surface-status) !important;
+  border-color: var(--fsd-border) !important;
+}
+
+.ant-form-item-label > label {
+  color: var(--fsd-text-secondary) !important;
+  font-weight: 500;
+}
+
+.ant-form-item-explain-error {
+  color: var(--fsd-error) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Overlays: dropdown / select / popover / modal / drawer
+   ══════════════════════════════════════════════════════════════ */
 .ant-select-dropdown,
-.park-select-dropdown {
-  background: var(--fsd-surface-overlay) !important;
-  border: 1px solid var(--fsd-border) !important;
+.park-select-dropdown,
+.ant-dropdown-menu,
+.ant-popover-inner,
+.ant-picker-dropdown .ant-picker-panel-container {
+  background: var(--fsd-surface-glass-strong) !important;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--fsd-border-active) !important;
   border-radius: var(--fsd-radius-lg) !important;
   box-shadow: var(--fsd-shadow-popover) !important;
   font-family: var(--fsd-font-sans) !important;
+  color: var(--fsd-text-primary) !important;
 }
 
 .ant-select-item {
   color: var(--fsd-text-secondary) !important;
   border-radius: var(--fsd-radius-sm) !important;
   transition:
-    background-color var(--fsd-transition-slow),
-    color var(--fsd-transition-slow) !important;
+    background-color var(--fsd-transition-fast),
+    color var(--fsd-transition-fast) !important;
 
   &-option-active,
   &-option-selected {
@@ -314,64 +556,12 @@ body {
   }
 }
 
-.ant-modal-content {
-  background: var(--fsd-surface-overlay) !important;
-  border: 1px solid var(--fsd-border) !important;
-  border-radius: var(--fsd-radius-lg) !important;
-  box-shadow: var(--fsd-shadow-elevated) !important;
-}
-
-.ant-modal-header {
-  background: transparent !important;
-  border-bottom: 1px solid var(--fsd-border) !important;
-}
-
-.ant-modal-mask,
-.ant-drawer-mask {
-  background: rgba(8, 9, 12, 0.65) !important;
-}
-
-.ant-drawer-content {
-  background: var(--fsd-surface-overlay) !important;
-}
-
-.ant-drawer-content-wrapper {
-  box-shadow: var(--fsd-shadow-elevated) !important;
-}
-
-.ant-drawer-left .ant-drawer-content-wrapper {
-  border-radius: 0 var(--fsd-radius-lg) var(--fsd-radius-lg) 0;
-  overflow: hidden;
-}
-
-.ant-drawer-right .ant-drawer-content-wrapper {
-  border-radius: var(--fsd-radius-lg) 0 0 var(--fsd-radius-lg);
-  overflow: hidden;
-}
-
-.ant-drawer-bottom .ant-drawer-content-wrapper {
-  border-radius: var(--fsd-radius-lg) var(--fsd-radius-lg) 0 0;
-  overflow: hidden;
-}
-
-.ant-drawer-header {
-  background: transparent !important;
-  border-bottom: 1px solid var(--fsd-border) !important;
-}
-
-.ant-dropdown-menu,
-.ant-popover-inner {
-  background: var(--fsd-surface-overlay) !important;
-  border: 1px solid var(--fsd-border) !important;
-  border-radius: var(--fsd-radius-lg) !important;
-  box-shadow: var(--fsd-shadow-popover) !important;
-}
-
 .ant-dropdown-menu-item {
   border-radius: var(--fsd-radius-sm) !important;
+  color: var(--fsd-text-secondary) !important;
   transition:
-    background-color var(--fsd-transition-slow),
-    color var(--fsd-transition-slow) !important;
+    background-color var(--fsd-transition-fast),
+    color var(--fsd-transition-fast) !important;
 
   &:hover {
     background: var(--fsd-bg-hover) !important;
@@ -379,8 +569,117 @@ body {
   }
 }
 
-.ant-tag {
+.ant-modal .ant-modal-content {
+  background: linear-gradient(165deg, rgba(22, 40, 76, 0.96) 0%, rgba(10, 19, 38, 0.98) 100%) !important;
+  border: 1px solid var(--fsd-border-active) !important;
+  border-radius: var(--fsd-radius-xl) !important;
+  box-shadow: var(--fsd-shadow-elevated) !important;
+}
+
+.ant-modal .ant-modal-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--fsd-border-split) !important;
+  margin-bottom: 16px;
+}
+
+.ant-modal .ant-modal-title {
+  color: var(--fsd-text-heading) !important;
+  font-family: var(--fsd-font-display);
+  font-weight: 600;
+}
+
+.ant-modal .ant-modal-close,
+.ant-drawer .ant-drawer-close {
+  border-radius: var(--fsd-radius-sm);
+  color: var(--fsd-text-tertiary) !important;
+
+  &:hover {
+    background: var(--fsd-bg-hover) !important;
+    color: var(--fsd-text-primary) !important;
+  }
+}
+
+.ant-modal-mask,
+.ant-drawer-mask {
+  background: rgba(3, 7, 18, 0.72) !important;
+  backdrop-filter: blur(3px);
+}
+
+.ant-drawer .ant-drawer-content {
+  background: linear-gradient(180deg, #0e1a32 0%, #0a1428 100%) !important;
+  border-left: 1px solid var(--fsd-border) !important;
+}
+
+.ant-drawer .ant-drawer-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--fsd-border-split) !important;
+}
+
+.ant-drawer .ant-drawer-title {
+  color: var(--fsd-text-heading) !important;
+  font-family: var(--fsd-font-display);
+  font-weight: 600;
+}
+
+.ant-drawer .ant-drawer-content-wrapper {
+  box-shadow: var(--fsd-shadow-elevated) !important;
+}
+
+.ant-drawer-left .ant-drawer-content-wrapper {
+  border-radius: 0 var(--fsd-radius-xl) var(--fsd-radius-xl) 0;
+  overflow: hidden;
+}
+
+.ant-drawer-right .ant-drawer-content-wrapper {
+  border-radius: var(--fsd-radius-xl) 0 0 var(--fsd-radius-xl);
+  overflow: hidden;
+}
+
+.ant-drawer-bottom .ant-drawer-content-wrapper {
+  border-radius: var(--fsd-radius-xl) var(--fsd-radius-xl) 0 0;
+  overflow: hidden;
+}
+
+.ant-popover .ant-popover-inner {
+  padding: 12px;
+}
+
+.ant-popover .ant-popover-arrow::before {
+  background: var(--fsd-surface-overlay) !important;
+}
+
+.ant-tooltip .ant-tooltip-inner {
+  background: #16274a !important;
+  color: var(--fsd-text-primary) !important;
+  border: 1px solid var(--fsd-border-active);
   border-radius: var(--fsd-radius-sm) !important;
+  box-shadow: var(--fsd-shadow-popover);
+  font-size: 12px;
+}
+
+.ant-tooltip .ant-tooltip-arrow::before {
+  background: #16274a !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Tags / badges / status
+   ══════════════════════════════════════════════════════════════ */
+.ant-tag {
+  border-radius: var(--fsd-radius-xs) !important;
+  background: rgba(20, 34, 64, 0.7);
+  border-color: var(--fsd-border);
+  color: var(--fsd-text-secondary);
+  font-family: var(--fsd-font-mono);
+  font-size: 12px;
+  padding-inline: 8px;
+  line-height: 20px;
+}
+
+.ant-badge .ant-badge-count {
+  background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%) !important;
+  box-shadow: 0 0 0 2px var(--fsd-surface-workspace), 0 4px 12px -2px rgba(251, 113, 133, 0.6) !important;
+  font-weight: 600;
+  font-size: 11px;
 }
 
 .ant-badge-status-success {
@@ -393,44 +692,219 @@ body {
   background: var(--fsd-warning) !important;
 }
 .ant-badge-status-processing {
-  background: var(--fsd-accent) !important;
+  background: var(--fsd-cyan) !important;
+  box-shadow: 0 0 0 3px var(--fsd-cyan-soft);
 }
 
+/* ══════════════════════════════════════════════════════════════
+   Navigation bits / misc Ant components
+   ══════════════════════════════════════════════════════════════ */
 .ant-breadcrumb {
   color: var(--fsd-text-tertiary) !important;
+  font-size: 13px;
 
   a {
     color: var(--fsd-text-secondary) !important;
+    transition: color var(--fsd-transition-fast);
 
     &:hover {
-      color: var(--fsd-accent) !important;
+      color: var(--fsd-accent-strong) !important;
     }
   }
 
   > span:last-child {
     color: var(--fsd-text-primary) !important;
+    font-weight: 500;
+  }
+
+  .ant-breadcrumb-separator {
+    color: var(--fsd-text-muted) !important;
   }
 }
 
-// One-time loading reveal. No translation, scale or decorative staggering.
+.ant-tabs {
+  .ant-tabs-tab {
+    color: var(--fsd-text-secondary);
+    transition: color var(--fsd-transition-fast);
+
+    &:hover {
+      color: var(--fsd-text-primary);
+    }
+
+    &.ant-tabs-tab-active .ant-tabs-tab-btn {
+      color: var(--fsd-accent-strong) !important;
+      font-weight: 600;
+    }
+  }
+
+  .ant-tabs-ink-bar {
+    background: var(--fsd-gradient-accent) !important;
+    height: 2px !important;
+    border-radius: 2px;
+  }
+
+  .ant-tabs-nav::before {
+    border-bottom-color: var(--fsd-border-split) !important;
+  }
+}
+
+.ant-segmented {
+  background: rgba(9, 18, 36, 0.72) !important;
+  border: 1px solid var(--fsd-border);
+  border-radius: var(--fsd-radius-sm) !important;
+  color: var(--fsd-text-secondary);
+  padding: 2px;
+
+  .ant-segmented-item-selected {
+    background: var(--fsd-accent-selected) !important;
+    color: var(--fsd-accent-strong) !important;
+    box-shadow: 0 0 0 1px var(--fsd-accent-border);
+  }
+}
+
+.ant-descriptions {
+  .ant-descriptions-item-label {
+    color: var(--fsd-text-tertiary) !important;
+    background: transparent !important;
+    font-size: 12px;
+  }
+
+  .ant-descriptions-item-content {
+    color: var(--fsd-text-primary) !important;
+    background: transparent !important;
+  }
+
+  .ant-descriptions-view {
+    border-color: var(--fsd-border) !important;
+    border-radius: var(--fsd-radius-md) !important;
+  }
+
+  .ant-descriptions-row > th,
+  .ant-descriptions-row > td {
+    border-color: var(--fsd-border-split) !important;
+    padding-bottom: 10px;
+  }
+}
+
+.ant-alert {
+  border-radius: var(--fsd-radius-md) !important;
+  border: 1px solid var(--fsd-border) !important;
+  background: rgba(15, 26, 48, 0.8) !important;
+}
+
+.ant-alert-error {
+  border-color: rgba(251, 113, 133, 0.3) !important;
+  background: var(--fsd-error-bg) !important;
+}
+
+.ant-alert-warning {
+  border-color: rgba(251, 191, 36, 0.3) !important;
+  background: var(--fsd-warning-bg) !important;
+}
+
+.ant-alert-success {
+  border-color: rgba(52, 211, 153, 0.3) !important;
+  background: var(--fsd-success-bg) !important;
+}
+
+.ant-alert-info {
+  border-color: var(--fsd-accent-border) !important;
+  background: var(--fsd-accent-selected) !important;
+}
+
+.ant-switch.ant-switch-checked {
+  background: var(--fsd-gradient-action) !important;
+}
+
+.ant-checkbox-checked .ant-checkbox-inner,
+.ant-radio-checked .ant-radio-inner {
+  background: var(--fsd-action-primary) !important;
+  border-color: var(--fsd-action-primary) !important;
+}
+
+.ant-progress-bg {
+  background: var(--fsd-gradient-accent) !important;
+}
+
+.ant-empty {
+  .ant-empty-description {
+    color: var(--fsd-text-tertiary);
+  }
+
+  .ant-empty-image svg {
+    opacity: 0.75;
+  }
+}
+
+.ant-spin-dot-item {
+  background: var(--fsd-accent) !important;
+}
+
+.ant-statistic {
+  .ant-statistic-title {
+    color: var(--fsd-text-secondary);
+  }
+
+  .ant-statistic-content {
+    color: var(--fsd-text-heading);
+    font-family: var(--fsd-font-display);
+  }
+}
+
+.ant-notification-notice,
+.ant-message-notice-content {
+  background: var(--fsd-surface-glass-strong) !important;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--fsd-border-active) !important;
+  border-radius: var(--fsd-radius-md) !important;
+  box-shadow: var(--fsd-shadow-popover) !important;
+  color: var(--fsd-text-primary) !important;
+}
+
+.ant-notification-notice-message {
+  color: var(--fsd-text-heading) !important;
+}
+
+.ant-notification-notice-description {
+  color: var(--fsd-text-secondary) !important;
+}
+
+.ant-popconfirm .ant-popover-inner-content {
+  color: var(--fsd-text-primary);
+}
+
+.ant-picker-dropdown .ant-picker-cell-in-view.ant-picker-cell-selected .ant-picker-cell-inner {
+  background: var(--fsd-action-primary) !important;
+}
+
+// One-time entrance animation.
 @keyframes fade-in-up {
   from {
     opacity: 0;
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
+    transform: translateY(0);
   }
 }
 
 .animate-fade-in-up {
-  animation: fade-in-up var(--fsd-duration-base) var(--fsd-ease) both;
+  animation: fade-in-up var(--fsd-duration-slow) var(--fsd-ease) both;
 }
 
-.stagger-1,
-.stagger-2,
-.stagger-3,
+.stagger-1 {
+  animation-delay: 40ms;
+}
+.stagger-2 {
+  animation-delay: 80ms;
+}
+.stagger-3 {
+  animation-delay: 120ms;
+}
 .stagger-4 {
-  animation-delay: 0ms;
+  animation-delay: 160ms;
 }
 
 // ── Accessibility: reduced motion ─────────────────────────
@@ -451,19 +925,24 @@ body {
   outline-offset: 2px;
 }
 
-// ── Guard mode: low-contrast shift duty ───────────────────────
-
+// ── Guard mode: low-glare shift duty ───────────────────────
 html.fsd-guard-mode {
-  --fsd-accent: #5e9bab;
-  --fsd-accent-strong: #79b2bf;
-  --fsd-accent-selected: rgba(94, 155, 171, 0.1);
-  --fsd-action-primary: #79b2bf;
-  --fsd-action-primary-hover: #8abec8;
-  --fsd-action-primary-active: #679faa;
-  --fsd-success: #4a9a75;
-  --fsd-warning: #c29440;
-  --fsd-error: #c45868;
-  --fsd-info: #8b98a6;
+  --fsd-accent: #5e7fb8;
+  --fsd-accent-strong: #86a6d9;
+  --fsd-accent-selected: rgba(94, 127, 184, 0.12);
+  --fsd-action-primary: #4a6fae;
+  --fsd-action-primary-hover: #5a7fbe;
+  --fsd-action-primary-active: #3f5f96;
+  --fsd-success: #3f9e86;
+  --fsd-warning: #c79a3e;
+  --fsd-error: #c4606f;
+  --fsd-info: #8395b5;
+
+  body {
+    background-image:
+      radial-gradient(1000px 580px at 6% -10%, rgba(56, 104, 255, 0.1), transparent 62%),
+      linear-gradient(180deg, #070d1a 0%, #050a15 100%);
+  }
 
   .ant-table-thead > tr > th {
     text-transform: none !important;
@@ -485,7 +964,6 @@ html.fsd-guard-mode {
 }
 
 // ── Responsive breakpoints ────────────────────────────────────
-// Aligned with Ant Design Vue 4 grid breakpoints
 @fsd-break-xs: 575px; // phone
 @fsd-break-sm: 576px; // large phone / small tablet
 @fsd-break-md: 768px; // tablet portrait
@@ -495,7 +973,6 @@ html.fsd-guard-mode {
 
 // ── Responsive: Phone (< 576px) ──────────────────────────────
 @media (max-width: @fsd-break-xs) {
-  // Typography
   h1,
   .page-title {
     font-size: 20px;
@@ -512,7 +989,6 @@ html.fsd-guard-mode {
     font-size: 14px;
   }
 
-  // Tables: compact on mobile
   .ant-table {
     font-size: var(--fsd-text-xs);
 
@@ -526,13 +1002,11 @@ html.fsd-guard-mode {
     }
   }
 
-  // Tables: horizontal scroll wrapper
   .table-responsive {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
 
-  // Cards: reduced padding
   .ant-card {
     border-radius: var(--fsd-radius-md);
 
@@ -551,7 +1025,6 @@ html.fsd-guard-mode {
     }
   }
 
-  // Modals: full-width on mobile
   .ant-modal {
     max-width: calc(100vw - 32px) !important;
     margin: 16px;
@@ -567,12 +1040,10 @@ html.fsd-guard-mode {
     }
   }
 
-  // Drawers: bottom sheet style
   .ant-drawer-content-wrapper {
     max-width: 100vw !important;
   }
 
-  // Page containers
   .page-container .page-header {
     flex-direction: column;
     align-items: flex-start;
@@ -593,7 +1064,6 @@ html.fsd-guard-mode {
     }
   }
 
-  // Buttons: full-width in toolbars
   .page-toolbar {
     flex-wrap: wrap;
     gap: var(--fsd-space-2);
@@ -603,7 +1073,6 @@ html.fsd-guard-mode {
     }
   }
 
-  // Pagination: compact
   .ant-pagination {
     font-size: var(--fsd-text-xs);
 
@@ -620,12 +1089,10 @@ html.fsd-guard-mode {
     }
   }
 
-  // Form controls: full-width
   .ant-form-item {
     margin-bottom: var(--fsd-space-4);
   }
 
-  // Tabs: scrollable
   .ant-tabs-nav {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -635,13 +1102,11 @@ html.fsd-guard-mode {
     }
   }
 
-  // Dropdowns: full-width
   .ant-select-dropdown,
   .ant-picker-dropdown {
     min-width: auto !important;
   }
 
-  // Descriptions: stacked
   .ant-descriptions {
     .ant-descriptions-row > td {
       display: block;
@@ -651,6 +1116,11 @@ html.fsd-guard-mode {
     .ant-descriptions-item-label {
       font-size: var(--fsd-text-xs);
     }
+  }
+
+  .ant-modal .ant-modal-content,
+  .ant-drawer .ant-drawer-content-wrapper {
+    max-width: 100vw;
   }
 }
 
@@ -674,9 +1144,8 @@ html.fsd-guard-mode {
 
 // ── Touch-friendly adjustments ────────────────────────────────
 @media (pointer: coarse) {
-  // Larger touch targets
   .ant-btn-sm {
-    min-height: 32px;
+    min-height: 34px;
     padding-inline: 12px;
   }
 
@@ -685,16 +1154,14 @@ html.fsd-guard-mode {
     padding-block: 4px;
   }
 
-  // Remove hover states that stick on touch
   .ant-btn:hover {
     filter: none;
   }
 
-  // Larger dropdown items
   .ant-select-item,
   .ant-dropdown-menu-item {
-    min-height: 36px;
-    line-height: 36px;
+    min-height: 38px;
+    line-height: 38px;
   }
 }
 
@@ -705,6 +1172,10 @@ html.fsd-guard-mode {
   .fsd-bottom-nav,
   .btt-btn {
     display: none !important;
+  }
+
+  body {
+    background: #fff !important;
   }
 
   .fsd-content {

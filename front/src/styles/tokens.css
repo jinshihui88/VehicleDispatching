@@ -1,28 +1,31 @@
 /* ==========================================================================
-   VehicleDispatching Design Tokens - Operational Clarity
+   VehicleDispatching Design Tokens — Aurora Command（极光指挥中枢）
    ==========================================================================
-   高密度运营界面的视觉单一来源。组件应使用语义令牌，不直接创造色值、阴影或动效。
+   全新一代无人车调度平台视觉语言：深邃太空蓝底 + 极光蓝主色 + 青色实时数据。
+   所有组件只消费语义令牌，不直接创造色值、圆角、阴影或动效。
 
-   DESIGN_VARIANCE 3 / MOTION_INTENSITY 2 / VISUAL_DENSITY 8
-   暗色优先 / 4px 基线 / WCAG AA / 低反光 / 低噪声
+   DESIGN_VARIANCE 6 / MOTION_INTENSITY 4 / VISUAL_DENSITY 7
+   暗色优先 / 4px 基线 / WCAG AA / 克制的极光渐变与玻璃层次
    ========================================================================== */
 
 :root {
   color-scheme: dark;
 
   /* Design controls: runtime-inspectable policy values. */
-  --fsd-design-variance: 3;
-  --fsd-motion-intensity: 2;
-  --fsd-visual-density: 8;
+  --fsd-design-variance: 6;
+  --fsd-motion-intensity: 4;
+  --fsd-visual-density: 7;
 
-  /* Surface hierarchy: page -> workspace -> raised/overlay -> status. */
-  --fsd-surface-page: #08090c;
-  --fsd-surface-workspace: #0e1116;
-  --fsd-surface-raised: #151a21;
-  --fsd-surface-overlay: #151a21;
-  --fsd-surface-status: #11161c;
-  --fsd-surface-hover: #1a2028;
-  --fsd-surface-active: #202833;
+  /* ── Surface hierarchy: page -> workspace -> raised/overlay -> status ── */
+  --fsd-surface-page: #050914;
+  --fsd-surface-workspace: #0a1120;
+  --fsd-surface-raised: #0f1a30;
+  --fsd-surface-overlay: #101d36;
+  --fsd-surface-status: #0b1528;
+  --fsd-surface-hover: #152441;
+  --fsd-surface-active: #1b2e52;
+  --fsd-surface-glass: rgba(10, 19, 38, 0.72);
+  --fsd-surface-glass-strong: rgba(12, 22, 44, 0.88);
 
   /* Compatibility aliases. Prefer the surface names above in new code. */
   --fsd-bg-deep: var(--fsd-surface-page);
@@ -31,64 +34,74 @@
   --fsd-bg-hover: var(--fsd-surface-hover);
   --fsd-bg-active: var(--fsd-surface-active);
   --fsd-bg-spotlight: var(--fsd-surface-status);
+  --fsd-bg-secondary: var(--fsd-surface-raised);
+  --fsd-bg-container: var(--fsd-surface-workspace);
 
-  /* Text. Tertiary text remains readable on every dark surface. */
-  --fsd-text-primary: #eef2f6;
-  /* ── on-overlay 文字组 ────────────────────────────────────────────
-     上面四个 text token 会被局部重定主题：移动端亮色页在 `ParkOrder.vue` 里把
-     primary/secondary/tertiary/muted 全部改成深色值（#1a1a1a/#666/#999/#ccc）。
-     而地图这类组件的底色始终是深色浮层，两者一配就出现"深字压深底"的隐形文字
-     ——marker 标签实测 38 个全瞎，L0/L1/L2 与图层面板同样只剩 ~2.9:1 对比。
-     需要"永远落在深色浮层上"的文字，用下面这组，不要用会被外层改写的通用名。 */
-  --fsd-text-on-overlay: #eef2f6;
-  --fsd-text-on-overlay-secondary: #a3adba;
-  --fsd-text-on-overlay-tertiary: #7f8a98;
-  --fsd-text-on-overlay-muted: #687482;
-  /* 同一条规则也罩强调色与语义色：ParkOrder.vue 把 accent/accent-strong/error 改成了
-     深色调（#438f9b/#326f78/#c45868），落在深色浮层上分别只剩 4.69 / 2.30 / 4.11:1。
-     下面三个是深色档的原值，给"永远落在深色浮层上"的元素用。 */
-  --fsd-accent-on-overlay: #56b9c8;
-  --fsd-accent-strong-on-overlay: #7fd1dd;
-  --fsd-error-on-overlay: #eb7474;
-  --fsd-text-secondary: #a3adba;
-  --fsd-text-tertiary: #7f8a98;
-  --fsd-text-heading: #f5f7fa;
-  --fsd-text-muted: #687482;
-  --fsd-text-on-action: #071014;
+  /* ── Text ─────────────────────────────────────────────────────────── */
+  --fsd-text-primary: #e8eefb;
+  --fsd-text-heading: #f6f9ff;
+  --fsd-text-secondary: #a3b4d4;
+  --fsd-text-tertiary: #7c90b4;
+  --fsd-text-muted: #5e7396;
+  --fsd-text-on-action: #ffffff;
 
-  /* Quiet separators; borders organize, they do not decorate. */
-  --fsd-border: rgba(238, 242, 246, 0.1);
-  --fsd-border-active: rgba(238, 242, 246, 0.18);
-  --fsd-border-split: rgba(238, 242, 246, 0.07);
-  --fsd-border-strong: rgba(238, 242, 246, 0.26);
+  /* ── on-overlay 文字组 ────────────────────────────────────────────────
+     浮层（地图芯片 / HUD / 弹窗）永远落在深色玻璃上。移动端亮色页会局部重定
+     通用 text/accent 令牌，落在深色浮层上的元素请用下面这组固定值。 */
+  --fsd-text-on-overlay: #e8eefb;
+  --fsd-text-on-overlay-secondary: #a3b4d4;
+  --fsd-text-on-overlay-tertiary: #7c90b4;
+  --fsd-text-on-overlay-muted: #5e7396;
+  --fsd-accent-on-overlay: #6fa7ff;
+  --fsd-accent-strong-on-overlay: #94beff;
+  --fsd-error-on-overlay: #fb7185;
 
-  /* Cyan budget: selected state, executable action, realtime connection only. */
-  --fsd-accent: #56b9c8;
-  --fsd-accent-strong: #7fd1dd;
-  --fsd-accent-muted: #438f9b;
-  --fsd-accent-deep: #326f78;
-  --fsd-accent-selected: rgba(86, 185, 200, 0.12);
-  --fsd-accent-subtle: rgba(86, 185, 200, 0.06);
-  --fsd-accent-border: rgba(86, 185, 200, 0.38);
-  --fsd-action-primary: #7fd1dd;
-  --fsd-action-primary-hover: #91d9e2;
-  --fsd-action-primary-active: #68c4d1;
+  /* ── Borders: 蓝调描边，用于构建科技感层次而非装饰 ─────────────────── */
+  --fsd-border: rgba(126, 166, 255, 0.14);
+  --fsd-border-active: rgba(126, 166, 255, 0.3);
+  --fsd-border-split: rgba(126, 166, 255, 0.08);
+  --fsd-border-strong: rgba(126, 166, 255, 0.44);
+  --fsd-border-glow: rgba(77, 141, 255, 0.5);
 
-  /* Deprecated naming aliases: flat state fills, never visual glow. */
+  /* ── Accent: 极光蓝（操作/选中）+ 实时青（遥测/在线/AI 洞察） ───────── */
+  --fsd-accent: #4d8dff;
+  --fsd-accent-strong: #7fb0ff;
+  --fsd-accent-muted: #3d6fd1;
+  --fsd-accent-deep: #2b55a6;
+  --fsd-accent-selected: rgba(77, 141, 255, 0.14);
+  --fsd-accent-subtle: rgba(77, 141, 255, 0.07);
+  --fsd-accent-border: rgba(77, 141, 255, 0.42);
+  --fsd-action-primary: #2f6feb;
+  --fsd-action-primary-hover: #3d7cf4;
+  --fsd-action-primary-active: #2860d2;
+
+  /* Realtime / telemetry cyan */
+  --fsd-cyan: #38e1e8;
+  --fsd-cyan-strong: #7bf0f4;
+  --fsd-cyan-soft: rgba(56, 225, 232, 0.12);
+  --fsd-cyan-border: rgba(56, 225, 232, 0.4);
+  --fsd-live: #38e1e8;
+  --fsd-live-soft: rgba(56, 225, 232, 0.14);
+
+  /* Insight violet（分析/助手点缀，克制使用） */
+  --fsd-violet: #8b7cff;
+  --fsd-violet-soft: rgba(139, 124, 255, 0.14);
+
+  /* Deprecated naming aliases kept for compatibility. */
   --fsd-accent-glow: var(--fsd-accent-selected);
   --fsd-accent-bg: var(--fsd-accent-selected);
   --fsd-accent-glow-bg: var(--fsd-accent-selected);
   --fsd-accent-glow-border: var(--fsd-accent-border);
 
-  /* Semantic budget: red=risk, amber=attention, green=healthy. */
-  --fsd-success: #67c587;
-  --fsd-warning: #e3b65b;
-  --fsd-error: #eb7474;
-  --fsd-info: var(--fsd-text-secondary);
-  --fsd-success-bg: rgba(103, 197, 135, 0.12);
-  --fsd-warning-bg: rgba(227, 182, 91, 0.12);
-  --fsd-error-bg: rgba(235, 116, 116, 0.12);
-  --fsd-neutral-bg: rgba(163, 173, 186, 0.08);
+  /* ── Semantic: 绿=健康/完成，琥珀=注意/待处理，玫红=风险/失败 ───────── */
+  --fsd-success: #34d399;
+  --fsd-warning: #fbbf24;
+  --fsd-error: #fb7185;
+  --fsd-info: #6fa7ff;
+  --fsd-success-bg: rgba(52, 211, 153, 0.12);
+  --fsd-warning-bg: rgba(251, 191, 36, 0.12);
+  --fsd-error-bg: rgba(251, 113, 133, 0.12);
+  --fsd-neutral-bg: rgba(163, 180, 212, 0.08);
 
   --fsd-risk-critical: var(--fsd-error);
   --fsd-risk-warning: var(--fsd-warning);
@@ -96,26 +109,27 @@
   --fsd-risk-normal: var(--fsd-success);
   --fsd-risk-muted: var(--fsd-text-muted);
 
-  /* Typography: neutral UI face plus monospace for operational data. */
+  /* ── Typography: Plus Jakarta 标题 + Geist 正文 + Geist Mono 数据 ───── */
   --fsd-font-sans:
     'Geist', 'Plus Jakarta Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', -apple-system,
     BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --fsd-font-mono:
     'Geist Mono', 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
-  --fsd-font-display: 'Geist', 'Plus Jakarta Sans', 'PingFang SC', sans-serif;
+  --fsd-font-display:
+    'Plus Jakarta Sans', 'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
 
   --fsd-text-xs: 12px;
   --fsd-text-sm: 13px;
   --fsd-text-base: 14px;
   --fsd-text-md: 15px;
   --fsd-text-lg: 18px;
-  --fsd-text-xl: 20px;
-  --fsd-text-2xl: 24px;
+  --fsd-text-xl: 22px;
+  --fsd-text-2xl: 28px;
 
   --fsd-leading-tight: 1.2;
   --fsd-leading-snug: 1.35;
   --fsd-leading-normal: 1.5;
-  --fsd-leading-relaxed: 1.6;
+  --fsd-leading-relaxed: 1.65;
 
   --fsd-font-regular: 400;
   --fsd-font-medium: 500;
@@ -124,12 +138,12 @@
   --fsd-font-extrabold: 800;
 
   --fsd-tracking-tight: -0.02em;
-  --fsd-tracking-tighter: -0.03em;
+  --fsd-tracking-tighter: -0.035em;
   --fsd-tracking-normal: 0;
   --fsd-tracking-wide: 0.04em;
-  --fsd-tracking-wider: 0.08em;
+  --fsd-tracking-wider: 0.1em;
 
-  /* 4px spacing grid. */
+  /* ── 4px spacing grid ─────────────────────────────────────────────── */
   --fsd-space-1: 4px;
   --fsd-space-2: 8px;
   --fsd-space-3: 12px;
@@ -141,46 +155,47 @@
   --fsd-space-12: 48px;
   --fsd-space-16: 64px;
 
-  /* Shape contract: fields/tags 6, panels/tables 8, overlays 10, avatars round. */
+  /* ── Shape contract: 控件 8，普通面板 12，卡片 16，浮层 20，头像全圆 ── */
   --fsd-radius-xs: 6px;
-  --fsd-radius-sm: 6px;
-  --fsd-radius: 8px;
-  --fsd-radius-md: 8px;
-  --fsd-radius-lg: 10px;
-  --fsd-radius-xl: 10px;
-  --fsd-radius-2xl: 10px;
+  --fsd-radius-sm: 8px;
+  --fsd-radius: 12px;
+  --fsd-radius-md: 12px;
+  --fsd-radius-lg: 16px;
+  --fsd-radius-xl: 20px;
+  --fsd-radius-2xl: 24px;
   --fsd-radius-full: 9999px;
 
-  /* Elevation contract: ordinary content is flat; only overlays cast a shadow. */
-  --fsd-shadow-card: none;
-  --fsd-shadow-soft: none;
-  --fsd-shadow-glow: none;
-  --fsd-shadow-elevated: 0 16px 36px rgba(0, 0, 0, 0.28);
-  --fsd-shadow-popover: 0 16px 36px rgba(0, 0, 0, 0.28);
-  --fsd-focus-ring: 0 0 0 2px rgba(127, 209, 221, 0.34);
+  /* ── Elevation contract: 卡片有柔和浮起感，浮层带蓝调投影 ────────── */
+  --fsd-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -26px rgba(0, 0, 0, 0.85);
+  --fsd-shadow-soft: 0 8px 24px -14px rgba(0, 0, 0, 0.6);
+  --fsd-shadow-glow: 0 0 0 1px rgba(77, 141, 255, 0.28), 0 10px 36px -10px rgba(47, 111, 235, 0.42);
+  --fsd-shadow-elevated: 0 28px 70px -18px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(126, 166, 255, 0.08);
+  --fsd-shadow-popover: 0 24px 60px -16px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(126, 166, 255, 0.1);
+  --fsd-focus-ring: 0 0 0 3px rgba(77, 141, 255, 0.35);
 
-  /* Motion contract: state feedback and loading fade only, 120-180ms. */
-  --fsd-ease: cubic-bezier(0.2, 0, 0, 1);
+  /* ── Motion contract: 利落的状态反馈，180-240ms 标准曲线 ──────────── */
+  --fsd-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --fsd-ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --fsd-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-  --fsd-ease-bounce: var(--fsd-ease);
-  --fsd-ease-spring: var(--fsd-ease);
+  --fsd-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --fsd-ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --fsd-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
 
-  --fsd-duration-fast: 120ms;
-  --fsd-duration-base: 150ms;
-  --fsd-duration-normal: 180ms;
-  --fsd-duration-slow: 180ms;
-  --fsd-transition-fast: 120ms var(--fsd-ease);
-  --fsd-transition-base: 150ms var(--fsd-ease);
-  --fsd-transition-slow: 180ms var(--fsd-ease);
-  --fsd-transition-spring: 180ms var(--fsd-ease);
+  --fsd-duration-fast: 140ms;
+  --fsd-duration-base: 200ms;
+  --fsd-duration-normal: 240ms;
+  --fsd-duration-slow: 320ms;
+  --fsd-transition-fast: 140ms var(--fsd-ease);
+  --fsd-transition-base: 200ms var(--fsd-ease);
+  --fsd-transition-slow: 240ms var(--fsd-ease);
+  --fsd-transition-spring: 320ms var(--fsd-ease-spring);
 
-  --fsd-control-height-sm: 32px;
-  --fsd-control-height: 40px;
+  --fsd-control-height-sm: 34px;
+  --fsd-control-height: 42px;
   --fsd-control-height-lg: 48px;
   --fsd-touch-target-min: 44px;
-  --fsd-sidebar-collapsed: 64px;
-  --fsd-sidebar-expanded: 208px;
+  --fsd-sidebar-collapsed: 68px;
+  --fsd-sidebar-expanded: 236px;
+  --fsd-header-height: 64px;
   --fsd-mobile-max-width: 560px;
 
   --fsd-z-dropdown: 1050;
@@ -193,20 +208,26 @@
   --fsd-z-header: 100;
   --fsd-z-fab: 90;
 
-  /* Compatibility presets are intentionally solid. Do not add generic gradients. */
-  --fsd-gradient-card: var(--fsd-surface-workspace);
-  --fsd-gradient-accent: var(--fsd-action-primary);
-  --fsd-gradient-accent-deep: var(--fsd-action-primary-active);
-  --fsd-gradient-danger: var(--fsd-error);
-  --fsd-gradient-success: var(--fsd-success);
-  --fsd-gradient-warning: var(--fsd-warning);
-  --fsd-gradient-hero: none;
+  /* ── Atmosphere: 极光渐变与网格，仅用于画布/主操作/强调条 ─────────── */
+  --fsd-gradient-card: linear-gradient(160deg, rgba(25, 44, 84, 0.62) 0%, rgba(11, 21, 42, 0.92) 100%);
+  --fsd-gradient-panel: linear-gradient(155deg, rgba(30, 52, 98, 0.5) 0%, rgba(12, 23, 46, 0.6) 60%, rgba(9, 17, 36, 0.85) 100%);
+  --fsd-gradient-accent: linear-gradient(135deg, #4d8dff 0%, #38bdf8 100%);
+  --fsd-gradient-accent-deep: linear-gradient(135deg, #2f6feb 0%, #1d9bd8 100%);
+  --fsd-gradient-action: linear-gradient(135deg, #3b82f6 0%, #2f6feb 58%, #2861d8 100%);
+  --fsd-gradient-danger: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+  --fsd-gradient-success: linear-gradient(135deg, #34d399 0%, #059669 100%);
+  --fsd-gradient-warning: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  --fsd-gradient-hero: #050914;
+  --fsd-gradient-sidebar: linear-gradient(180deg, #091124 0%, #060c1b 56%, #050a15 100%);
+  --fsd-gradient-text: linear-gradient(120deg, #f6f9ff 0%, #a9c7ff 60%, #7bf0f4 100%);
+  --fsd-gradient-glow: radial-gradient(circle at 50% 0%, rgba(77, 141, 255, 0.22), transparent 68%);
+  --fsd-grid-line: rgba(126, 166, 255, 0.055);
 
-  --fsd-anim-fade-in: fsd-fade-in 150ms var(--fsd-ease);
-  --fsd-anim-fade-in-up: fsd-fade-in 150ms var(--fsd-ease);
-  --fsd-anim-scale-in: fsd-fade-in 150ms var(--fsd-ease);
-  --fsd-anim-shimmer: none;
-  --fsd-anim-pulse-glow: none;
+  --fsd-anim-fade-in: fsd-fade-in 200ms var(--fsd-ease);
+  --fsd-anim-fade-in-up: fsd-fade-in-up 320ms var(--fsd-ease);
+  --fsd-anim-scale-in: fsd-scale-in 240ms var(--fsd-ease);
+  --fsd-anim-shimmer: fsd-shimmer 1.6s linear infinite;
+  --fsd-anim-pulse-glow: fsd-pulse-glow 2.4s ease-in-out infinite;
 }
 
 @keyframes fsd-fade-in {
@@ -215,5 +236,48 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes fsd-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fsd-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fsd-shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes fsd-pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 225, 232, 0.5);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(56, 225, 232, 0);
+    opacity: 0.82;
   }
 }

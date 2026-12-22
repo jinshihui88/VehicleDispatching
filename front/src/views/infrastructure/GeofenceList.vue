@@ -233,8 +233,8 @@ const previewPolygons = computed<GeoMapPolygon[]>(() => {
     return [{
       id: 'preview',
       path: parsed.map((p: number[]) => [Number(p[0]), Number(p[1])] as [number, number]),
-      strokeColor: form.fenceType === 'RESTRICTED' ? '#FF5C7C' : '#1677ff',
-      fillColor: form.fenceType === 'RESTRICTED' ? 'rgba(255, 92, 124, 0.15)' : 'rgba(22, 119, 255, 0.12)',
+      strokeColor: form.fenceType === 'RESTRICTED' ? '#FB7185' : '#1677ff',
+      fillColor: form.fenceType === 'RESTRICTED' ? 'rgba(251, 113, 133, 0.15)' : 'rgba(22, 119, 255, 0.12)',
     }]
   } catch {
     return []

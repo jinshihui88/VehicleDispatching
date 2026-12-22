@@ -69,8 +69,8 @@
           <a-timeline v-if="smsHistory.length > 0">
             <a-timeline-item v-for="item in smsHistory" :key="item.id" :color="item.status === 'success' ? 'green' : 'red'">
               <template #dot>
-                <CheckCircleOutlined v-if="item.status === 'success'" style="color: #2DE08A" />
-                <CloseCircleOutlined v-else style="color: #FF5C7C" />
+                <CheckCircleOutlined v-if="item.status === 'success'" style="color: #34D399" />
+                <CloseCircleOutlined v-else style="color: #FB7185" />
               </template>
               <div class="sms-history-item">
                 <span class="sms-history-phone">{{ item.phone }}</span>
@@ -659,7 +659,7 @@ function testSound() {
 }
 
 .sms-history-phone {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-weight: 600;
 }
 

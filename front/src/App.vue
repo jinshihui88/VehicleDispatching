@@ -90,9 +90,11 @@ async function handleInstall() {
   align-items: center;
   gap: 12px;
   padding: 10px 20px;
-  background: var(--fsd-surface-overlay);
-  border: 1px solid var(--fsd-border);
-  border-radius: var(--fsd-radius-lg);
+  background: var(--fsd-surface-glass-strong);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--fsd-border-active);
+  border-radius: var(--fsd-radius-full);
   box-shadow: var(--fsd-shadow-popover);
   white-space: nowrap;
 }

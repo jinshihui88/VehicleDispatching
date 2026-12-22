@@ -1299,7 +1299,7 @@ onUnmounted(() => {
 
 .screen-mode-incident {
   .side-panel .panel-content {
-    border-left-color: rgba(255, 92, 124, 0.35);
+    border-left-color: rgba(251, 113, 133, 0.35);
   }
 
   .stat-item.low-battery .stat-value,
@@ -1312,8 +1312,8 @@ onUnmounted(() => {
   padding: 10px 14px;
   margin: 0 12px 8px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 92, 124, 0.25);
-  background: rgba(255, 92, 124, 0.08);
+  border: 1px solid rgba(251, 113, 133, 0.25);
+  background: rgba(251, 113, 133, 0.08);
 }
 
 .incident-toolbar-head {
@@ -1341,8 +1341,8 @@ onUnmounted(() => {
 }
 
 .ops-panel-incident {
-  border: 1px solid rgba(255, 92, 124, 0.2);
-  background: rgba(255, 92, 124, 0.05);
+  border: 1px solid rgba(251, 113, 133, 0.2);
+  background: rgba(251, 113, 133, 0.05);
 }
 
 .map-container {
@@ -1615,8 +1615,8 @@ onUnmounted(() => {
   font-size: 11px;
   font-weight: 600;
   color: var(--fsd-success);
-  background: rgba(45, 224, 138, 0.12);
-  border: 1px solid rgba(45, 224, 138, 0.35);
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
 }
 
 .map-scope-hint.geo {
@@ -1638,8 +1638,8 @@ onUnmounted(() => {
   gap: 6px;
   padding: 3px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 92, 124, 0.28);
-  background: rgba(255, 92, 124, 0.08);
+  border: 1px solid rgba(251, 113, 133, 0.28);
+  background: rgba(251, 113, 133, 0.08);
   color: var(--fsd-error);
   font-size: 10px;
   font-weight: 700;
@@ -1647,14 +1647,14 @@ onUnmounted(() => {
 }
 
 .live-badge.live {
-  border-color: rgba(45, 224, 138, 0.3);
-  background: rgba(45, 224, 138, 0.08);
+  border-color: rgba(52, 211, 153, 0.3);
+  background: rgba(52, 211, 153, 0.08);
   color: var(--fsd-success);
 }
 
 .live-badge.stream {
-  border-color: rgba(34, 199, 230, 0.4);
-  background: rgba(34, 199, 230, 0.12);
+  border-color: rgba(77, 141, 255, 0.4);
+  background: rgba(77, 141, 255, 0.12);
   color: var(--fsd-accent);
 }
 
@@ -1704,7 +1704,7 @@ onUnmounted(() => {
     border-color var(--fsd-transition-base);
 
   &:hover {
-    background: rgba(34, 199, 230, 0.16);
+    background: rgba(77, 141, 255, 0.16);
     color: var(--fsd-accent);
   }
 }
@@ -1715,7 +1715,7 @@ onUnmounted(() => {
   height: 34px;
   border: 1px solid var(--fsd-border);
   border-radius: 8px;
-  background: rgba(11, 16, 24, 0.6);
+  background: rgba(9, 18, 36, 0.6);
   color: var(--fsd-text-secondary);
   cursor: pointer;
   transition:
@@ -1748,7 +1748,7 @@ onUnmounted(() => {
   padding: 8px 4px;
   border: 1px solid var(--fsd-border);
   border-radius: 10px;
-  background: rgba(11, 16, 24, 0.45);
+  background: rgba(9, 18, 36, 0.45);
   color: var(--fsd-text-primary);
   cursor: pointer;
   transition:
@@ -1759,7 +1759,7 @@ onUnmounted(() => {
 
 .stat-item:hover {
   border-color: var(--fsd-border);
-  background: rgba(28, 33, 40, 0.7);
+  background: rgba(21, 36, 65, 0.7);
 }
 
 .stat-item.active {
@@ -1768,29 +1768,29 @@ onUnmounted(() => {
 }
 
 .stat-item.online.active {
-  border-color: rgba(45, 224, 138, 0.35);
-  background: rgba(45, 224, 138, 0.08);
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.08);
 }
 
 .stat-item.busy.active {
-  border-color: rgba(34, 199, 230, 0.35);
-  background: rgba(34, 199, 230, 0.08);
+  border-color: rgba(77, 141, 255, 0.35);
+  background: rgba(77, 141, 255, 0.08);
 }
 
 .stat-item.charging.active {
-  border-color: rgba(255, 192, 77, 0.35);
-  background: rgba(255, 192, 77, 0.08);
+  border-color: rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.08);
 }
 
 .stat-item.low-battery.active {
-  border-color: rgba(255, 92, 124, 0.4);
-  background: rgba(255, 92, 124, 0.08);
+  border-color: rgba(251, 113, 133, 0.4);
+  background: rgba(251, 113, 133, 0.08);
 }
 
 .stat-item .stat-value {
   font-size: 18px;
   font-weight: 700;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   line-height: 1.2;
 }
 
@@ -1901,11 +1901,11 @@ onUnmounted(() => {
   height: 20px;
   padding: 0 6px;
   border-radius: 999px;
-  background: rgba(11, 16, 24, 0.8);
+  background: rgba(9, 18, 36, 0.8);
   border: 1px solid var(--fsd-border);
   color: var(--fsd-text-tertiary);
   font-size: 11px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-weight: 600;
 }
 
@@ -1924,7 +1924,7 @@ onUnmounted(() => {
   padding: 10px 12px;
   border: 1px solid var(--fsd-border);
   border-radius: 10px;
-  background: rgba(11, 16, 24, 0.45);
+  background: rgba(9, 18, 36, 0.45);
   text-align: left;
   color: var(--fsd-text-primary);
   transition:
@@ -1937,7 +1937,7 @@ onUnmounted(() => {
 
   &:hover {
     border-color: var(--fsd-border);
-    background: rgba(28, 33, 40, 0.65);
+    background: rgba(21, 36, 65, 0.65);
   }
 }
 
@@ -1958,7 +1958,7 @@ onUnmounted(() => {
   min-width: 0;
 
   strong {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--fsd-font-mono);
     font-size: 13px;
     color: var(--fsd-text-primary);
   }
@@ -1986,7 +1986,7 @@ onUnmounted(() => {
 
 .meta-battery {
   margin-left: auto;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 11px;
   color: var(--fsd-text-secondary);
 }
@@ -2001,7 +2001,7 @@ onUnmounted(() => {
   justify-content: flex-start;
   color: var(--fsd-text-secondary);
   font-size: 12px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
 }
 
 .order-card-foot {
@@ -2032,19 +2032,19 @@ onUnmounted(() => {
 }
 
 .target-tag {
-  background: rgba(34, 199, 230, 0.1);
+  background: rgba(77, 141, 255, 0.1);
   color: var(--fsd-accent);
 }
 
 .charging-tag,
 .detail-flag.active {
-  background: rgba(255, 192, 77, 0.12);
+  background: rgba(251, 191, 36, 0.12);
   color: var(--fsd-warning);
 }
 
 .risk-tag,
 .detail-flag.danger {
-  background: rgba(255, 92, 124, 0.14);
+  background: rgba(251, 113, 133, 0.14);
   color: var(--fsd-error);
 }
 
@@ -2072,17 +2072,17 @@ onUnmounted(() => {
 }
 
 .link-sim {
-  background: rgba(34, 199, 230, 0.14);
+  background: rgba(77, 141, 255, 0.14);
   color: var(--fsd-accent);
 }
 
 .link-real {
-  background: rgba(255, 192, 77, 0.16);
+  background: rgba(251, 191, 36, 0.16);
   color: var(--fsd-warning);
 }
 
 .link-vda5050 {
-  background: rgba(34, 199, 230, 0.16);
+  background: rgba(77, 141, 255, 0.16);
   color: var(--fsd-accent);
 }
 
@@ -2094,27 +2094,27 @@ onUnmounted(() => {
 }
 
 .stage-idle {
-  background: rgba(45, 224, 138, 0.12);
+  background: rgba(52, 211, 153, 0.12);
   color: var(--fsd-success);
 }
 
 .stage-moving {
-  background: rgba(34, 199, 230, 0.12);
+  background: rgba(77, 141, 255, 0.12);
   color: var(--fsd-info);
 }
 
 .stage-loading {
-  background: rgba(255, 192, 77, 0.12);
+  background: rgba(251, 191, 36, 0.12);
   color: var(--fsd-warning);
 }
 
 .stage-charging {
-  background: rgba(255, 192, 77, 0.1);
+  background: rgba(251, 191, 36, 0.1);
   color: var(--fsd-warning);
 }
 
 .stage-risk {
-  background: rgba(255, 92, 124, 0.12);
+  background: rgba(251, 113, 133, 0.12);
   color: var(--fsd-error);
 }
 
@@ -2137,7 +2137,7 @@ onUnmounted(() => {
   white-space: nowrap;
   color: var(--fsd-text-primary);
   text-decoration: none;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 12px;
 }
 
@@ -2164,7 +2164,7 @@ onUnmounted(() => {
 }
 
 .footer-time {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   color: var(--fsd-text-secondary);
 }
 
@@ -2244,7 +2244,7 @@ onUnmounted(() => {
 
 .detail-code {
   color: var(--fsd-text-primary);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 16px;
   font-weight: 700;
 }
@@ -2393,14 +2393,14 @@ onUnmounted(() => {
   margin-bottom: 6px;
 
   strong {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--fsd-font-mono);
     font-size: 14px;
     color: var(--fsd-text-primary);
   }
 }
 
 .predictive-soc {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 16px;
   font-weight: 700;
   color: var(--fsd-warning);
@@ -2430,7 +2430,7 @@ onUnmounted(() => {
 .trend-detail {
   padding: 12px;
   border-radius: 8px;
-  background: rgba(11, 16, 24, 0.45);
+  background: rgba(9, 18, 36, 0.45);
   font-size: 13px;
   color: var(--fsd-text-secondary);
 
@@ -2438,4 +2438,126 @@ onUnmounted(() => {
     margin: 4px 0;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   Aurora Command —— 车辆监控大屏视觉覆盖层
+   ═══════════════════════════════════════════════════════════ */
+.panel-content {
+  border: 1px solid var(--fsd-border-active);
+  border-radius: var(--fsd-radius-xl);
+  background: var(--fsd-surface-glass-strong);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: var(--fsd-shadow-elevated);
+}
+.panel-toggle {
+  border-radius: 0 var(--fsd-radius-md) var(--fsd-radius-md) 0;
+  background: var(--fsd-surface-glass-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--fsd-shadow-popover);
+}
+.header-title {
+  font-family: var(--fsd-font-display);
+  font-weight: 700;
+  letter-spacing: var(--fsd-tracking-tight);
+}
+.live-badge {
+  font-family: var(--fsd-font-mono);
+  letter-spacing: 0.08em;
+  border: 1px solid currentColor;
+}
+.live-badge.stream {
+  color: var(--fsd-cyan-strong);
+  background: var(--fsd-cyan-soft);
+  border-color: var(--fsd-cyan-border);
+}
+.live-badge.live {
+  color: var(--fsd-success);
+  background: var(--fsd-success-bg);
+  border-color: rgba(52, 211, 153, 0.4);
+}
+.live-pulse {
+  animation: var(--fsd-anim-pulse-glow);
+}
+.stat-strip {
+  gap: 8px;
+}
+.stat-item {
+  border: 1px solid var(--fsd-border);
+  border-radius: var(--fsd-radius-md);
+  background: rgba(9, 18, 36, 0.5);
+  transition:
+    border-color var(--fsd-transition-base),
+    background-color var(--fsd-transition-base),
+    transform var(--fsd-transition-base);
+}
+.stat-item:hover {
+  border-color: var(--fsd-border-active);
+  background: var(--fsd-bg-hover);
+  transform: translateY(-1px);
+}
+.stat-item.active {
+  border-color: var(--fsd-accent-border);
+  background: var(--fsd-accent-selected);
+  box-shadow: 0 0 0 3px rgba(77, 141, 255, 0.08);
+}
+.stat-item .stat-value {
+  font-family: var(--fsd-font-display);
+  font-weight: 800;
+  letter-spacing: var(--fsd-tracking-tight);
+}
+.info-card,
+.vehicle-card,
+.order-card {
+  border: 1px solid var(--fsd-border);
+  border-radius: var(--fsd-radius-md);
+  background: rgba(9, 18, 36, 0.46);
+  transition:
+    border-color var(--fsd-transition-base),
+    background-color var(--fsd-transition-base);
+}
+.vehicle-card:hover,
+.order-card:hover {
+  border-color: var(--fsd-border-active);
+  background: var(--fsd-bg-hover);
+}
+.vehicle-card.selected {
+  border-color: var(--fsd-accent-border);
+  background: var(--fsd-accent-selected);
+}
+.filter-chip {
+  border: 1px solid var(--fsd-border);
+  border-radius: var(--fsd-radius-full);
+  background: rgba(9, 18, 36, 0.55);
+}
+.filter-chip.active {
+  border-color: var(--fsd-accent-border);
+  background: var(--fsd-accent-selected);
+  color: var(--fsd-accent-strong);
+}
+.mobile-entry,
+.refresh-btn,
+.detail-close {
+  border: 1px solid var(--fsd-border);
+  border-radius: var(--fsd-radius-sm);
+  background: rgba(9, 18, 36, 0.6);
+}
+.mode-toggle :deep(.ant-segmented) {
+  border-radius: var(--fsd-radius-full);
+}
+.sse-status-bar {
+  border-radius: var(--fsd-radius-full);
+  background: var(--fsd-surface-glass-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--fsd-border-active);
+  box-shadow: var(--fsd-shadow-popover);
+}
+.toolbar-field {
+  border-radius: var(--fsd-radius-full);
+  background: rgba(9, 18, 36, 0.55);
+  border: 1px solid var(--fsd-border);
+}
+
 </style>

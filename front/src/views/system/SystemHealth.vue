@@ -562,7 +562,7 @@ onUnmounted(() => {
   font-weight: 700;
   color: var(--fsd-text-primary);
   margin-bottom: 8px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
 }
 
 .metric-detail {

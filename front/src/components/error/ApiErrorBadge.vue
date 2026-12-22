@@ -121,10 +121,10 @@ function formatRaw(record: { code: string; rawMessage: string; status: number; u
 
 .error-card {
   border: 1px solid var(--fsd-border);
-  border-radius: 8px;
+  border-radius: var(--fsd-radius-md);
   padding: 12px;
   margin-bottom: 8px;
-  background: rgba(22, 27, 34, 0.5);
+  background: var(--fsd-gradient-card);
 }
 
 .error-card-header {
@@ -198,7 +198,7 @@ function formatRaw(record: { code: string; rawMessage: string; status: number; u
 .error-raw {
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  border-top: 1px dashed var(--fsd-border);
 }
 
 .raw-label {
@@ -210,7 +210,7 @@ function formatRaw(record: { code: string; rawMessage: string; status: number; u
 .raw-json {
   font-size: 11px;
   line-height: 1.6;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(5, 10, 20, 0.6);
   border-radius: 6px;
   padding: 10px;
   overflow-x: auto;

@@ -100,7 +100,7 @@ onMounted(loadHistory)
 
 <style scoped lang="less">
 .mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 13px;
 }
 </style>

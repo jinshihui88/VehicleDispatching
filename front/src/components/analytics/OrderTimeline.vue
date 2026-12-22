@@ -6,10 +6,10 @@
       :color="timelineColor(event.status)"
     >
       <template #dot v-if="event.status === 'error'">
-        <WarningFilled style="color: #FF5C7C" />
+        <WarningFilled style="color: #FB7185" />
       </template>
       <template #dot v-else-if="event.status === 'active'">
-        <SyncOutlined spin style="color: #22C7E6" />
+        <SyncOutlined spin style="color: #38E1E8" />
       </template>
       <div class="timeline-event">
         <div class="event-header">
@@ -67,7 +67,7 @@ function durationText(event: TimelineEvent): string {
     color: var(--fsd-text-primary);
   }
   .event-time {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--fsd-font-mono);
     font-size: 12px;
     color: var(--fsd-text-tertiary);
     white-space: nowrap;

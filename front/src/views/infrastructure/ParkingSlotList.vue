@@ -150,7 +150,7 @@ const mapPoints = computed(() =>
       label: s.slotCode,
       x: Number(s.coordX),
       y: Number(s.coordY),
-      color: s.status === 'FREE' ? '#2DE08A' : '#FFC04D',
+      color: s.status === 'FREE' ? '#34D399' : '#FBBF24',
     }))
 )
 
@@ -287,7 +287,7 @@ onMounted(loadData)
 }
 
 .mono-text {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 12px;
   color: var(--fsd-text-secondary);
 }

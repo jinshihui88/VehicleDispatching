@@ -168,32 +168,51 @@ function handleClick() {
 </script>
 
 <style scoped lang="less">
-// ── Base ──────────────────────────────────────────────
 .metric-card {
-  background: var(--fsd-bg-base);
-  border: 1px solid var(--fsd-border);
-  border-radius: var(--fsd-radius-md);
-  padding: 20px;
-  font-family: inherit;
-  text-align: left;
-  color: inherit;
-  width: 100%;
   position: relative;
+  width: 100%;
+  padding: 20px;
   overflow: hidden;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  background: var(--fsd-gradient-card);
+  border: 1px solid var(--fsd-border);
+  border-radius: var(--fsd-radius-lg);
+  box-shadow: var(--fsd-shadow-card);
   transition:
     border-color var(--fsd-transition-base),
-    background-color var(--fsd-transition-base);
+    box-shadow var(--fsd-transition-base),
+    transform var(--fsd-transition-base);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--fsd-gradient-accent);
+    opacity: 0.55;
+    transition: opacity var(--fsd-transition-base);
+  }
 
   &--clickable {
     cursor: pointer;
 
     &:hover:not(:disabled) {
-      background: var(--fsd-bg-hover);
-      border-color: var(--fsd-border-active);
+      transform: translateY(-2px);
+      border-color: var(--fsd-accent-border);
+      box-shadow: var(--fsd-shadow-glow);
+
+      &::before {
+        opacity: 1;
+      }
     }
 
     &:active:not(:disabled) {
-      background: var(--fsd-bg-active);
+      transform: translateY(0) scale(0.995);
+      background: var(--fsd-surface-hover);
     }
 
     &:disabled {
@@ -208,7 +227,12 @@ function handleClick() {
   }
 
   &--alert {
-    border-left: 3px solid var(--fsd-error);
+    border-color: rgba(251, 113, 133, 0.4);
+
+    &::before {
+      background: linear-gradient(90deg, #fb7185, #f43f5e);
+      opacity: 1;
+    }
   }
 
   &--loading {
@@ -216,75 +240,85 @@ function handleClick() {
   }
 }
 
-// ── Variant: stat (Dashboard) ─────────────────────────
+/* ── Variant: stat ───────────────────────────────────── */
 .metric-card--stat {
   display: flex;
   flex-direction: column;
-  min-height: 150px;
+  min-height: 154px;
+
+  .metric-value {
+    font-family: var(--fsd-font-display);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 .metric-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--fsd-radius-sm);
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 22px;
   margin-bottom: 16px;
   flex-shrink: 0;
-}
-
-.metric-card--stat .metric-value {
-  font-size: 32px;
-  font-weight: 800;
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  box-shadow: 0 0 0 1px rgba(126, 166, 255, 0.12) inset;
 }
 
 .metric-action {
   margin-top: auto;
   padding-top: 14px;
   font-size: 12px;
+  font-weight: 500;
   color: var(--fsd-text-tertiary);
   display: flex;
   align-items: center;
   gap: 4px;
-  transition: color var(--fsd-transition-fast);
+  transition:
+    color var(--fsd-transition-fast),
+    gap var(--fsd-transition-fast);
 
   .metric-card--clickable:hover & {
-    color: var(--fsd-accent);
+    color: var(--fsd-accent-strong);
+    gap: 8px;
   }
 }
 
-// ── Variant: compact (Analytics) ──────────────────────
+/* ── Variant: compact ────────────────────────────────── */
 .metric-card--compact {
-  padding: 16px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  border-radius: var(--fsd-radius);
+  gap: 6px;
+  border-radius: var(--fsd-radius-md);
+
+  .metric-value {
+    font-family: var(--fsd-font-display);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
-.metric-card--compact .metric-value {
-  font-size: 24px;
-  font-weight: 600;
-  font-family: 'JetBrains Mono', monospace;
-  line-height: 1.2;
-}
-
-// ── Variant: detail (SystemHealth) ────────────────────
+/* ── Variant: detail ─────────────────────────────────── */
 .metric-card--detail {
-  padding: 16px 20px;
-}
+  padding: 18px 20px;
 
-.metric-card--detail .metric-value {
-  font-size: 28px;
-  font-weight: 700;
-  font-family: 'JetBrains Mono', monospace;
-  line-height: 1.2;
-  margin-top: 4px;
+  .metric-value {
+    font-family: var(--fsd-font-display);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 .metric-detail {
@@ -293,10 +327,10 @@ function handleClick() {
   flex-direction: column;
   gap: 6px;
   padding-top: 12px;
-  border-top: 1px solid var(--fsd-border);
+  border-top: 1px solid var(--fsd-border-split);
 }
 
-// ── Shared ────────────────────────────────────────────
+/* ── Shared ──────────────────────────────────────────── */
 .metric-body {
   position: relative;
   z-index: 0;
@@ -305,8 +339,9 @@ function handleClick() {
 .metric-label {
   font-size: 13px;
   color: var(--fsd-text-secondary);
-  margin-bottom: 6px;
-  font-weight: 400;
+  margin-bottom: 8px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 .metric-value-row {
@@ -317,65 +352,78 @@ function handleClick() {
 }
 
 .metric-unit {
-  font-size: 0.5em;
+  font-size: 0.48em;
   font-weight: 500;
-  opacity: 0.7;
-  margin-left: 2px;
+  opacity: 0.72;
+  margin-left: 3px;
 }
 
-// ── Trend ─────────────────────────────────────────────
+/* ── Trend ───────────────────────────────────────────── */
 .metric-trend {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  font-size: 13px;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: var(--fsd-radius-full);
+  font-size: 12px;
   font-weight: 600;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
 
   &.trend-up {
     color: var(--fsd-success);
+    background: var(--fsd-success-bg);
   }
   &.trend-down {
     color: var(--fsd-error);
+    background: var(--fsd-error-bg);
   }
   &.trend-flat {
     color: var(--fsd-text-tertiary);
+    background: var(--fsd-neutral-bg);
   }
 }
 
 .trend-arrow {
-  font-size: 14px;
+  font-size: 12px;
 }
 
-// ── Skeleton ──────────────────────────────────────────
+/* ── Skeleton ────────────────────────────────────────── */
 .metric-card-skeleton {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
+.skel-icon,
+.skel-label,
+.skel-value,
+.skel-action {
+  background: linear-gradient(
+    90deg,
+    rgba(126, 166, 255, 0.06) 25%,
+    rgba(126, 166, 255, 0.14) 37%,
+    rgba(126, 166, 255, 0.06) 63%
+  );
+  background-size: 300% 100%;
+  animation: fsd-shimmer 1.6s linear infinite;
+}
+
 .skel-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--fsd-radius-sm);
-  background: var(--fsd-bg-elevated);
-  animation: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
 }
 
 .skel-label {
   height: 14px;
   width: 60%;
   border-radius: 4px;
-  background: var(--fsd-bg-elevated);
-  animation: none;
 }
 
 .skel-value {
   height: 36px;
   width: 45%;
-  border-radius: 6px;
-  background: var(--fsd-bg-elevated);
-  animation: none;
+  border-radius: 8px;
 }
 
 .skel-action {
@@ -383,7 +431,5 @@ function handleClick() {
   width: 35%;
   margin-top: 12px;
   border-radius: 4px;
-  background: var(--fsd-bg-elevated);
-  animation: none;
 }
 </style>

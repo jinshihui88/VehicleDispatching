@@ -355,7 +355,7 @@ onMounted(loadData)
 .pile-summary-value {
   font-size: 20px;
   font-weight: 700;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
 
   &.total {
     color: var(--fsd-accent);
@@ -385,7 +385,7 @@ onMounted(loadData)
 }
 
 .mono-text {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--fsd-font-mono);
   font-size: 12px;
   color: var(--fsd-text-secondary);
 }
