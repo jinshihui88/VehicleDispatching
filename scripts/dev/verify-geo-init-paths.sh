@@ -18,7 +18,7 @@ set -uo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 PROBE="${GEO_PROBE_CONTAINER:-fsd-geo-probe}"
 LIVE="${GEO_LIVE_CONTAINER:-fsd-mysql}"
-NET="${GEO_PROBE_NETWORK:-dispatchflow_default}"
+NET="${GEO_PROBE_NETWORK:-vehicledispatching_default}"
 FLYWAY_IMAGE="${FLYWAY_IMAGE:-flyway/flyway:10.10-alpine}"
 FP_SQL="$(mktemp)"
 # 定义"地图当前态"的全部 seed（顺序即应用顺序）

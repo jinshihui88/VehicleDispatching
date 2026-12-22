@@ -163,7 +163,7 @@ public class AdminAuthServiceImpl implements AdminAuthService {
         // B010: do not return the raw secret as a separate field (avoids plaintext logging);
         // clients scan the otpauth URL via QR code to obtain it.
         Map<String, String> result = new LinkedHashMap<>();
-        result.put("otpauthUrl", "otpauth://totp/DispatchFlow:" + user.getUsername() + "?secret=" + secret + "&issuer=DispatchFlow");
+        result.put("otpauthUrl", "otpauth://totp/VehicleDispatching:" + user.getUsername() + "?secret=" + secret + "&issuer=VehicleDispatching");
         return result;
     }
 

@@ -57,7 +57,7 @@ class FleetTelemetryStreamServiceImplTest {
 
         BusinessException ex = assertThrows(BusinessException.class, () -> service.createStream(1L));
         assertEquals("SSE_CONNECTION_LIMIT_EXCEEDED", ex.getCode());
-        assertEquals(1.0, registry.get("dispatchflow.sse.telemetry.connections.rejected").counter().count());
+        assertEquals(1.0, registry.get("vehicledispatching.sse.telemetry.connections.rejected").counter().count());
     }
 
     @Test
@@ -93,7 +93,7 @@ class FleetTelemetryStreamServiceImplTest {
 
         // 断连发射器被移除并计入 closed；健康发射器保留且收到 ping 帧
         assertEquals(1, service.getActiveConnectionCount());
-        assertEquals(1.0, registry.get("dispatchflow.sse.telemetry.connections.closed").counter().count());
+        assertEquals(1.0, registry.get("vehicledispatching.sse.telemetry.connections.closed").counter().count());
         assertEquals(1, healthy.sendCount);
     }
 }

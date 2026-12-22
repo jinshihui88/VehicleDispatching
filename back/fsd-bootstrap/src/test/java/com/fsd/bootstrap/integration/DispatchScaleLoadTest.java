@@ -65,7 +65,7 @@ import org.springframework.test.context.TestPropertySource;
 /**
  * 规模承载压测：100 台车 / 500 笔订单 / 1000 节点路网（可缩放）。
  *
- * <p>与 {@link DispatchFlowIntegrationTest} 使用同一套真 Spring 上下文 + H2 内存库，
+ * <p>与 {@link VehicleDispatchingIntegrationTest} 使用同一套真 Spring 上下文 + H2 内存库，
  * 走真实链路：下单 → 建任务 → 多目标选车（含全链路 SOC 校验 + A* 路网可达性 + MAPF 预约）→
  * 执行上报 → 任务完成 → 车辆释放。因此压测数字可直接引用。
  *

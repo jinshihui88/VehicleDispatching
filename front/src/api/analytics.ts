@@ -117,7 +117,7 @@ export async function downloadAnalyticsFile(url: string, filename?: string) {
   const blobUrl = URL.createObjectURL(response)
   const link = document.createElement('a')
   link.href = blobUrl
-  link.download = filename || 'dispatchflow-export'
+  link.download = filename || 'vehicledispatching-export'
   document.body.appendChild(link)
   link.click()
   document.body.removeChild(link)

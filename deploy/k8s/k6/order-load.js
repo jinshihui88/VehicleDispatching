@@ -1,4 +1,4 @@
-// DispatchFlow 压测场景（k6 v1）——移动端真实用户旅程，匿名路径（与线上服务器 .env 同配置）。
+// VehicleDispatching 压测场景（k6 v1）——移动端真实用户旅程，匿名路径（与线上服务器 .env 同配置）。
 //
 // 打哪些接口（全部是 AdminAuthInterceptor 的"可选鉴权"路径，且 Controller 里那两把匿名开关
 // 已关，所以不带任何凭证；带 X-Mobile-Api-Key 会被 MobileOrderAuthServiceImpl 硬顶在

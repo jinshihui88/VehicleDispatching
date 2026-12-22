@@ -1,6 +1,6 @@
-# DispatchFlow
+# VehicleDispatching
 
-[![CI](https://github.com/1634594707/DispatchFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/1634594707/DispatchFlow/actions/workflows/ci.yml)
+[![CI](https://github.com/1634594707/VehicleDispatching/actions/workflows/ci.yml/badge.svg)](https://github.com/1634594707/VehicleDispatching/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Java](https://img.shields.io/badge/Java-21-orange.svg)](back/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.12-6DB33F.svg)](back/pom.xml)
@@ -8,17 +8,17 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6.svg)](front/package.json)
 [![version](https://img.shields.io/badge/version-0.6.0-blue.svg)](CHANGELOG.md)
 
-DispatchFlow 是面向园区短驳配送场景的无人车调度平台。前端提供调度工作台、车辆监控、移动下单与运营分析界面；后端基于 Spring Boot 多模块组织订单、车辆、调度与园区设施。
+VehicleDispatching 是面向园区短驳配送场景的无人车调度平台。前端提供调度工作台、车辆监控、移动下单与运营分析界面；后端基于 Spring Boot 多模块组织订单、车辆、调度与园区设施。
 
 在线演示：[aplicity.online](https://www.aplicity.online)
 
 <p align="center">
-  <a href="docs/DispatchFlow_演示与配置优化任务路线图_2026-09-25.md">
+  <a href="docs/VehicleDispatching_演示与配置优化任务路线图_2026-09-25.md">
     <img src="https://img.shields.io/badge/Project%20Summary-Read%20Docs-22D3EE?style=for-the-badge&logo=readthedocs&logoColor=white" alt="项目文档"/>
   </a>
 </p>
 
-> 📘 **`docs/` 下的活文档**：[演示与配置优化任务路线图](docs/DispatchFlow_演示与配置优化任务路线图_2026-09-25.md)（演示侧**还做什么**，每项带证据出处、改动点、可执行验收闸门）与 [面试就绪任务路线图](docs/DispatchFlow_面试就绪任务路线图_2026-09-27.md)（面试侧任务拆解：replay/A-B 闭环、引力策略、规模压测、只读助手，勾选纪律同前），配套[面试讲解图](docs/DispatchFlow_面试讲解图_2026-09-27.md)（决策解释图 + 可靠投递图）。
+> 📘 **`docs/` 下的活文档**：[演示与配置优化任务路线图](docs/VehicleDispatching_演示与配置优化任务路线图_2026-09-25.md)（演示侧**还做什么**，每项带证据出处、改动点、可执行验收闸门）与 [面试就绪任务路线图](docs/VehicleDispatching_面试就绪任务路线图_2026-09-27.md)（面试侧任务拆解：replay/A-B 闭环、引力策略、规模压测、只读助手，勾选纪律同前），配套[面试讲解图](docs/VehicleDispatching_面试讲解图_2026-09-27.md)（决策解释图 + 可靠投递图）。
 > 早期的《项目全面总结》《运维手册》×2《坐标基准》《视觉规范》已在 2026-09-22 的文档收敛中删除；《调度算法与地理收敛任务路线图》《部署整改任务路线图》《已完成工作记录》三份已于 2026-09-25 一并退场，**其结论仍可在 git 历史里按文件路径查到**（`git log --diff-filter=D -- docs/`）。部署与运维口径以 `scripts/deploy.sh` 为准。引用上述已删文件的注释与脚本由守卫 `node scripts/check-doc-links.mjs` 兜住。实验与压测产物：`reports/experiments/dispatch-policy-2026-09.md`、`reports/scale/2026-09-28-k8s-single-node.md`。
 
 ## 目录
@@ -121,7 +121,7 @@ MySQL 是真相。唯一例外是车辆运行态里的**实时轨迹与规划线
 ## 项目结构
 
 ```text
-DispatchFlow/
+VehicleDispatching/
 ├── back/                         后端 Maven 多模块工程
 │   ├── fsd-common/               公共枚举、异常、响应模型、安全配置
 │   ├── fsd-order/                订单域
@@ -213,7 +213,7 @@ npm run dev
 完整流程以 `scripts/deploy.sh` 为准（上线前置、Flyway 校验、RabbitMQ 变量名等阻断项都在脚本里逐段注释）；发布产物由 `.github/workflows/release.yml` 打包（会把本 `docs/` 整个带进 zip）。核心步骤：
 
 ```bash
-cd /opt/dispatchflow
+cd /opt/vehicledispatching
 cp .env.production .env
 chmod 600 .env
 bash scripts/deploy.sh
@@ -322,13 +322,13 @@ mvn -pl fsd-bootstrap -am test
 | --- | --- |
 | [back/README.md](back/README.md) | 后端模块、启动、测试与 Docker 说明 |
 | [front/README.md](front/README.md) | 前端页面、开发、构建与环境说明 |
-| [docs/DispatchFlow_演示与配置优化任务路线图_2026-09-25.md](docs/DispatchFlow_演示与配置优化任务路线图_2026-09-25.md) | 演示侧活任务清单：每项带证据出处、改动点与可执行验收闸门 |
-| [docs/DispatchFlow_面试就绪任务路线图_2026-09-27.md](docs/DispatchFlow_面试就绪任务路线图_2026-09-27.md) | 面试侧任务路线图：replay/A-B 闭环、引力策略、规模压测、只读助手（勾选纪律同前） |
-| [docs/DispatchFlow_面试讲解图_2026-09-27.md](docs/DispatchFlow_面试讲解图_2026-09-27.md) | 决策解释图与可靠投递图（Mermaid）+ 三分钟讲法 |
+| [docs/VehicleDispatching_演示与配置优化任务路线图_2026-09-25.md](docs/VehicleDispatching_演示与配置优化任务路线图_2026-09-25.md) | 演示侧活任务清单：每项带证据出处、改动点与可执行验收闸门 |
+| [docs/VehicleDispatching_面试就绪任务路线图_2026-09-27.md](docs/VehicleDispatching_面试就绪任务路线图_2026-09-27.md) | 面试侧任务路线图：replay/A-B 闭环、引力策略、规模压测、只读助手（勾选纪律同前） |
+| [docs/VehicleDispatching_面试讲解图_2026-09-27.md](docs/VehicleDispatching_面试讲解图_2026-09-27.md) | 决策解释图与可靠投递图（Mermaid）+ 三分钟讲法 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本变更记录 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献流程 |
 | [SECURITY.md](SECURITY.md) | 安全问题报告方式 |
 
 ## License
 
-[MIT License](LICENSE) © 2026 DispatchFlow Contributors
+[MIT License](LICENSE) © 2026 VehicleDispatching Contributors

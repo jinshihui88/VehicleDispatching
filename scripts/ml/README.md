@@ -60,8 +60,8 @@ FSD_PROD_HOST=<host> FSD_PROD_PASS=<pwd> \
 
 | 出口 | 内容 |
 | --- | --- |
-| 计数器 `dispatchflow.energy_forecast.availability{park,state}` | `state ∈ {DISABLED, NO_ROWS, NOT_THIS_HOUR, STALE, FRESH}`，每次解析 +1。持续非 `FRESH` ⇒ 日作业没跑 |
-| 计数器 `dispatchflow.energy_forecast.flat_profile{park}` | 绝对阈值过了、但当日剖面太平（见下），单独一档，不与 `FRESH` 混 |
+| 计数器 `vehicledispatching.energy_forecast.availability{park,state}` | `state ∈ {DISABLED, NO_ROWS, NOT_THIS_HOUR, STALE, FRESH}`，每次解析 +1。持续非 `FRESH` ⇒ 日作业没跑 |
+| 计数器 `vehicledispatching.energy_forecast.flat_profile{park}` | 绝对阈值过了、但当日剖面太平（见下），单独一档，不与 `FRESH` 混 |
 | WARN 日志（同一 park+state 限速 2 分钟） | 内容即 `ForecastStatus.explain()`，直接写明根因与最新 `generated_at` |
 | `refresh_energy_forecast.py` 退出码 | `0` 成功 / `2` 当前小时没有可见预测（`REFRESH_WARN`）；cron 里 `|| ` 即可告警 |
 

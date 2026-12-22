@@ -27,7 +27,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 CONTAINER = "fsd-mysql"
 BASE_URL = "https://restapi.amap.com/v3/direction/driving"
-UA = "DispatchFlow-geo-link/1.0"
+UA = "VehicleDispatching-geo-link/1.0"
 OFF_GRAPH_M = 300.0     # 路径顶点离图超过这个距离，才算「缺的那一段」
 MIN_SEG_M = 15.0        # 相邻顶点小于这个距离就合并，避免零长边
 SPEED_KMH = 20          # 末端接入道按园区内部路保守取值；不作任何对外口径

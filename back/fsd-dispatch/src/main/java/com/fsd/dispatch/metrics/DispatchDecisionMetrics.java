@@ -22,23 +22,23 @@ import org.springframework.stereotype.Component;
 public class DispatchDecisionMetrics {
 
     /** 派单结果计数：{@code outcome=success|failure} + {@code failReason}。成功率与失败分布同一条指标。 */
-    static final String ASSIGN_RESULT = "dispatchflow.dispatch.assign.result";
+    static final String ASSIGN_RESULT = "vehicledispatching.dispatch.assign.result";
     /** 选车决策耗时（含漏斗过滤与打分，不含任务锁等待）。 */
-    static final String ASSIGN_DURATION = "dispatchflow.dispatch.assign.duration";
+    static final String ASSIGN_DURATION = "vehicledispatching.dispatch.assign.duration";
     /** 三阶段晋级路由：每次派单实际由哪个策略产出结果。 */
-    static final String POLICY_ROUTE = "dispatchflow.dispatch.policy.route";
+    static final String POLICY_ROUTE = "vehicledispatching.dispatch.policy.route";
     /** 策略降级：挑战者策略抛错被回退到在位策略的次数（§2.2 回退必须可见）。 */
-    static final String POLICY_FALLBACK = "dispatchflow.dispatch.policy.fallback";
+    static final String POLICY_FALLBACK = "vehicledispatching.dispatch.policy.fallback";
     /** 影子对照 top-1 一致率。 */
-    static final String SHADOW_COMPARE = "dispatchflow.dispatch.shadow.compare";
+    static final String SHADOW_COMPARE = "vehicledispatching.dispatch.shadow.compare";
     /** 影子 regret：按在位策略的标尺，影子选择比实际选择差多少分。 */
-    static final String SHADOW_REGRET = "dispatchflow.dispatch.shadow.regret";
+    static final String SHADOW_REGRET = "vehicledispatching.dispatch.shadow.regret";
     /** 批量撮合每 tick 结果计数。 */
-    static final String BATCH_RESULT = "dispatchflow.dispatch.batch.result";
+    static final String BATCH_RESULT = "vehicledispatching.dispatch.batch.result";
     /** 批量撮合单 tick 耗时（撮合自身耗时，§2.3 收益指标之一）。 */
-    static final String BATCH_DURATION = "dispatchflow.dispatch.batch.duration";
+    static final String BATCH_DURATION = "vehicledispatching.dispatch.batch.duration";
     /** 批量撮合相对贪心的分数节省量（越大越省）。 */
-    static final String BATCH_SAVINGS = "dispatchflow.dispatch.batch.savings";
+    static final String BATCH_SAVINGS = "vehicledispatching.dispatch.batch.savings";
 
     private final MeterRegistry registry;
     private final Timer assignDuration;

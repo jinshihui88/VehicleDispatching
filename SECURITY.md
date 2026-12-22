@@ -22,4 +22,4 @@ We aim to acknowledge reports within 7 days and provide a remediation plan where
 
 ## Scope notes
 
-DispatchFlow is intended for development, demonstration, and learning environments. The default deployment does **not** include authentication or authorization. Do not expose an unmodified instance to the public internet without adding appropriate access controls.
+VehicleDispatching is intended for development, demonstration, and learning environments. The default deployment does **not** include authentication or authorization. Do not expose an unmodified instance to the public internet without adding appropriate access controls.

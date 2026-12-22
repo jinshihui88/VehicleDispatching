@@ -167,7 +167,7 @@
         </a-form-item>
         <template v-if="form.linkMode === 'VDA5050'">
           <a-form-item label="Manufacturer" required>
-            <a-input v-model:value="form.vdaManufacturer" placeholder="如 DispatchFlow" />
+            <a-input v-model:value="form.vdaManufacturer" placeholder="如 VehicleDispatching" />
           </a-form-item>
           <a-form-item label="Serial Number" required>
             <a-input v-model:value="form.vdaSerialNumber" placeholder="如 AGV-001" />

@@ -475,18 +475,18 @@ public class AnalyticsAdminServiceImpl implements AnalyticsAdminService {
         try {
             return doExportCsv(dataset, normalized, parkId, rows, datasetTag);
         } catch (BusinessException ex) {
-            meterRegistry.counter("dispatchflow.export.requests",
+            meterRegistry.counter("vehicledispatching.export.requests",
                     "dataset", datasetTag, "result", ex.getCode()).increment();
             throw ex;
         } catch (Exception ex) {
-            meterRegistry.counter("dispatchflow.export.requests",
+            meterRegistry.counter("vehicledispatching.export.requests",
                     "dataset", datasetTag, "result", "error").increment();
             throw ex;
         } finally {
             if (rows.get() > 0) {
-                meterRegistry.counter("dispatchflow.export.rows", "dataset", datasetTag).increment(rows.get());
+                meterRegistry.counter("vehicledispatching.export.rows", "dataset", datasetTag).increment(rows.get());
             }
-            meterRegistry.counter("dispatchflow.export.requests",
+            meterRegistry.counter("vehicledispatching.export.requests",
                     "dataset", datasetTag, "result", "completed").increment();
         }
     }
@@ -1013,7 +1013,7 @@ public class AnalyticsAdminServiceImpl implements AnalyticsAdminService {
             document.open();
             Font titleFont = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 16);
             Font bodyFont = FontFactory.getFont(FontFactory.HELVETICA, 11);
-            document.add(new Paragraph("DispatchFlow 运营日报", titleFont));
+            document.add(new Paragraph("VehicleDispatching 运营日报", titleFont));
             document.add(new Paragraph("日期: " + summary.getDate(), bodyFont));
             document.add(new Paragraph("订单完成: " + summary.getOrderCompleted() + "/" + summary.getOrderTotal()
                     + " (" + summary.getOrderCompletionRate() + "%)", bodyFont));

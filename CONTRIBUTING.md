@@ -1,6 +1,6 @@
-# Contributing to DispatchFlow
+# Contributing to VehicleDispatching
 
-Thank you for your interest in contributing to DispatchFlow.
+Thank you for your interest in contributing to VehicleDispatching.
 
 ## Development setup
 

@@ -19,10 +19,10 @@ class DispatchOutboxMetricsTest {
         var sample = metrics.startPublishTimer();
         metrics.recordPublishLatency(sample);
 
-        assertEquals(2.0, registry.get("dispatchflow.outbox.events.claimed").counter().count());
-        assertEquals(1.0, registry.get("dispatchflow.outbox.events.published").counter().count());
-        assertEquals(1.0, registry.get("dispatchflow.outbox.events.failed").counter().count());
-        assertEquals(1.0, registry.get("dispatchflow.outbox.events.dead_lettered").counter().count());
-        assertEquals(1L, registry.get("dispatchflow.outbox.publish.latency").timer().count());
+        assertEquals(2.0, registry.get("vehicledispatching.outbox.events.claimed").counter().count());
+        assertEquals(1.0, registry.get("vehicledispatching.outbox.events.published").counter().count());
+        assertEquals(1.0, registry.get("vehicledispatching.outbox.events.failed").counter().count());
+        assertEquals(1.0, registry.get("vehicledispatching.outbox.events.dead_lettered").counter().count());
+        assertEquals(1L, registry.get("vehicledispatching.outbox.publish.latency").timer().count());
     }
 }

@@ -58,7 +58,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.5.0] - 2026-07-18
 
-按 `docs/DispatchFlow_最终更新路线图_2026-07-18.md` 的 P0/P1 优先级与 `docs/真实配送范围与地图视觉规范_2026-07-18.md` 视觉规范，本轮迭代完成路线安全闭环、建筑 Polygon 数据补齐、车辆 8 状态视觉与订单目标点三层结构。
+按 `docs/VehicleDispatching_最终更新路线图_2026-07-18.md` 的 P0/P1 优先级与 `docs/真实配送范围与地图视觉规范_2026-07-18.md` 视觉规范，本轮迭代完成路线安全闭环、建筑 Polygon 数据补齐、车辆 8 状态视觉与订单目标点三层结构。
 
 ### Added
 
@@ -109,7 +109,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Deploy Notes
 
-- 已部署到生产服务器 64.90.12.129，`/opt/dispatchflow`
+- 已部署到生产服务器 64.90.12.129，`/opt/vehicledispatching`
 - 4 个新表创建：`t_building_block / t_dispatch_pause_state / t_route_audit / t_route_health_metric`
 - 7 个建筑块初始化：ZJF-BLD-001~007
 - V43 迁移成功（success=1, execution_time=546ms）
@@ -237,7 +237,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Vehicle monitoring reads fleet runtime from Redis instead of in-memory simulation map
 - Full-charge plugged-in vehicles enter STANDBY (assignable, no drain)
 - README rewritten as formal project documentation
-- Branding unified to **DispatchFlow** across frontend and backend metadata
+- Branding unified to **VehicleDispatching** across frontend and backend metadata
 
 ### Fixed
 
@@ -258,8 +258,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - RabbitMQ event publishing with Outbox pattern
 - Docker Compose for MySQL, Redis, RabbitMQ, and backend
 
-[0.5.0]: https://github.com/1634594707/DispatchFlow/compare/v0.4.0...v0.5.0
-[0.4.0]: https://github.com/1634594707/DispatchFlow/compare/v0.3.1...v0.4.0
-[0.3.0]: https://github.com/1634594707/DispatchFlow/compare/v2.0.0...v3.0.0
-[0.2.0]: https://github.com/1634594707/DispatchFlow/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/1634594707/DispatchFlow/releases/tag/v0.1.0
+[0.5.0]: https://github.com/1634594707/VehicleDispatching/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/1634594707/VehicleDispatching/compare/v0.3.1...v0.4.0
+[0.3.0]: https://github.com/1634594707/VehicleDispatching/compare/v2.0.0...v3.0.0
+[0.2.0]: https://github.com/1634594707/VehicleDispatching/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/1634594707/VehicleDispatching/releases/tag/v0.1.0

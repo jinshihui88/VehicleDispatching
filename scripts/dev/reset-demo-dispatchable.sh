@@ -4,7 +4,7 @@
 #
 # 一条命令把「本地」演示库重置到可派单状态。
 # 最早服务 §M0 第 3 项 与 §1.7（"车在动"是观感第一优先级）；那份路线图已退场，
-# 口径以 docs/DispatchFlow_演示与配置优化任务路线图_2026-09-25.md §0.2 现值表为准。
+# 口径以 docs/VehicleDispatching_演示与配置优化任务路线图_2026-09-25.md §0.2 现值表为准。
 #
 # 用法（在仓库根目录；Windows Git Bash / Linux / macOS 通用）：
 #   bash scripts/dev/reset-demo-dispatchable.sh            # 重置 + 自动验证

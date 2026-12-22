@@ -1,5 +1,5 @@
 /**
- * DispatchFlow operational design tokens.
+ * VehicleDispatching operational design tokens.
  * Keep values synchronized with src/styles/tokens.css.
  */
 

@@ -1,5 +1,5 @@
 /**
- * DispatchFlow Design System - Ant Design Vue Theme Tokens
+ * VehicleDispatching Design System - Ant Design Vue Theme Tokens
  *
  * CSS 视觉源：src/styles/tokens.css
  * TypeScript 同步源：src/config/tokens.ts

@@ -6,7 +6,7 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: db-baseline
-  namespace: dispatchflow-perf
+  namespace: vehicledispatching-perf
 spec:
   # 失败不无限重试：基线跑歪了多半是脚本或镜像内容不对，重试只会把日志刷成一堵墙
   backoffLimit: 1
@@ -18,7 +18,7 @@ spec:
       restartPolicy: OnFailure
       containers:
         - name: baseline
-          image: dispatchflow-sql:perf
+          image: vehicledispatching-sql:perf
           imagePullPolicy: IfNotPresent
           # mysql 主机/端口的注入在脚本里做（见 run-baseline.sh 的 shim 一节）
           command: ["bash", "/scripts/run-baseline.sh"]
@@ -27,7 +27,7 @@ spec:
             - { name: DB_PORT, value: "3306" }
             - { name: MYSQL_DATABASE, value: fsd_core }
             - name: MYSQL_ROOT_PASSWORD
-              valueFrom: { secretKeyRef: { name: dispatchflow-perf, key: MYSQL_ROOT_PASSWORD } }
+              valueFrom: { secretKeyRef: { name: vehicledispatching-perf, key: MYSQL_ROOT_PASSWORD } }
           volumeMounts:
             - { name: scripts, mountPath: /scripts, readOnly: true }
           resources:

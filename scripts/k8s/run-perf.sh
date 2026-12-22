@@ -23,7 +23,7 @@
 #   pom 不动之后重跑加 `--skip-build` 直接沿用镜像。
 set -euo pipefail
 
-NS=dispatchflow-perf
+NS=vehicledispatching-perf
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && (pwd -W 2>/dev/null || pwd))"
 KDIR="$REPO_ROOT/deploy/k8s"
 TMP="$REPO_ROOT/tmp/perf"
@@ -121,7 +121,7 @@ load_image() {
         镜像送不进集群。先确认 docker desktop kubernetes status 是 running；
         节点名不一样就 KIND_NODE=<容器名> 重跑。这里不再假设「集群与 docker 共享镜像存储」。"
   fi
-  # `force=1` 给三个自建镜像：它们在集群里**永远叫同一个 tag**（dispatchflow-backend:perf），
+  # `force=1` 给三个自建镜像：它们在集群里**永远叫同一个 tag**（vehicledispatching-backend:perf），
   # 而 containerd 按名字判定"已在集群内" ⇒ 宿主机重 build 之后，旧镜像会原样留下并被用上。
   # 这个坑的形状是"改了代码、重跑了压测、数字一模一样"，读的人只会得出"修了没用"。
   # 拉来的基础设施镜像（mysql/k6/…）没有重 build 的问题，才允许按名字跳过。
@@ -147,8 +147,8 @@ pull_if_missing() {  # 宿主机没有才去拉；拉不到就明说，不静默
 load_all_images() {
   local img
   # 第二个参数 1 = 每次都重导入，见 load_image 里那段"同名 tag 换内容"的注释
-  for img in "dispatchflow-backend:$BUILD_TAG" "dispatchflow-frontend:$BUILD_TAG" \
-             "dispatchflow-sql:$BUILD_TAG"; do
+  for img in "vehicledispatching-backend:$BUILD_TAG" "vehicledispatching-frontend:$BUILD_TAG" \
+             "vehicledispatching-sql:$BUILD_TAG"; do
     pull_if_missing "$img"
     load_image "$img" 1
   done
@@ -164,9 +164,9 @@ build_images() {
     return 0
   fi
   log "  构建三个镜像（backend 是容器内冷缓存 mvn，本机实测约 35 分钟）"
-  docker build -q -t "dispatchflow-backend:$BUILD_TAG" -f "$REPO_ROOT/back/Dockerfile" "$REPO_ROOT/back"
-  docker build -q -t "dispatchflow-frontend:$BUILD_TAG" -f "$REPO_ROOT/front/Dockerfile" "$REPO_ROOT/front"
-  docker build -q -t "dispatchflow-sql:$BUILD_TAG" -f "$KDIR/Dockerfile.sql" "$REPO_ROOT/back/sql"
+  docker build -q -t "vehicledispatching-backend:$BUILD_TAG" -f "$REPO_ROOT/back/Dockerfile" "$REPO_ROOT/back"
+  docker build -q -t "vehicledispatching-frontend:$BUILD_TAG" -f "$REPO_ROOT/front/Dockerfile" "$REPO_ROOT/front"
+  docker build -q -t "vehicledispatching-sql:$BUILD_TAG" -f "$KDIR/Dockerfile.sql" "$REPO_ROOT/back/sql"
 }
 
 # ───────────────────────────── Secret / ConfigMap ─────────────────────────────
@@ -187,7 +187,7 @@ one_time_secret() {
 
 apply_infra_objects() {
   kubectl apply -f "$KDIR/00-namespace.yaml"
-  kne create secret generic dispatchflow-perf \
+  kne create secret generic vehicledispatching-perf \
     --from-literal=MYSQL_ROOT_PASSWORD="$(one_time_secret mysql)" \
     --from-literal=RABBITMQ_USERNAME=perf \
     --from-literal=RABBITMQ_PASSWORD="$(one_time_secret rabbit)" \
@@ -215,7 +215,7 @@ seed_order() {
 db_scalar() {  # 一条查询，返回一行一列
   local sql="$1"
   if [ -z "$MYSQL_PWD_CACHED" ]; then
-    MYSQL_PWD_CACHED=$(kne get secret dispatchflow-perf -o jsonpath='{.data.MYSQL_ROOT_PASSWORD}' | base64 -d)
+    MYSQL_PWD_CACHED=$(kne get secret vehicledispatching-perf -o jsonpath='{.data.MYSQL_ROOT_PASSWORD}' | base64 -d)
   fi
   # MYSQL_PWD 而不是 -p…：后者会把"Using a password"打到 stderr，而这里的输出是要进断言的。
   # stderr **不能丢**：本函数曾被写成 `2>/dev/null`，于是列名打错时表现为"返回空"，

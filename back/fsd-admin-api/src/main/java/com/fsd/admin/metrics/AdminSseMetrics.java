@@ -39,34 +39,34 @@ public class AdminSseMetrics {
     @org.springframework.beans.factory.annotation.Autowired
     public AdminSseMetrics(MeterRegistry registry, AdminSseProperties properties) {
         this.registry = registry;
-        Gauge.builder("dispatchflow.sse.connections.active", activeConnections, AtomicInteger::get)
+        Gauge.builder("vehicledispatching.sse.connections.active", activeConnections, AtomicInteger::get)
                 .description("Active admin SSE connections")
                 .register(registry);
-        Gauge.builder("dispatchflow.sse.connections.peak", peakConnections, AtomicInteger::get)
+        Gauge.builder("vehicledispatching.sse.connections.peak", peakConnections, AtomicInteger::get)
                 .description("Peak admin SSE connections since startup")
                 .register(registry);
-        Gauge.builder("dispatchflow.sse.connections.limit", properties.getMaxConnections(), value -> value)
+        Gauge.builder("vehicledispatching.sse.connections.limit", properties.getMaxConnections(), value -> value)
                 .description("Configured admin SSE connection limit")
                 .register(registry);
-        opened = Counter.builder("dispatchflow.sse.connections.opened")
+        opened = Counter.builder("vehicledispatching.sse.connections.opened")
                 .description("Admin SSE connections opened")
                 .register(registry);
-        closed = Counter.builder("dispatchflow.sse.connections.closed")
+        closed = Counter.builder("vehicledispatching.sse.connections.closed")
                 .description("Admin SSE connections closed (all reasons)")
                 .register(registry);
-        rejected = Counter.builder("dispatchflow.sse.connections.rejected")
+        rejected = Counter.builder("vehicledispatching.sse.connections.rejected")
                 .description("Admin SSE connection attempts rejected")
                 .register(registry);
-        reconnects = Counter.builder("dispatchflow.sse.connections.reconnects")
+        reconnects = Counter.builder("vehicledispatching.sse.connections.reconnects")
                 .description("Reconnects observed within the reconnect window")
                 .register(registry);
-        ticketsIssued = Counter.builder("dispatchflow.sse.tickets.issued")
+        ticketsIssued = Counter.builder("vehicledispatching.sse.tickets.issued")
                 .description("SSE tickets issued")
                 .register(registry);
-        ticketsConsumed = Counter.builder("dispatchflow.sse.tickets.consumed")
+        ticketsConsumed = Counter.builder("vehicledispatching.sse.tickets.consumed")
                 .description("SSE tickets consumed")
                 .register(registry);
-        ticketsInvalid = Counter.builder("dispatchflow.sse.tickets.invalid")
+        ticketsInvalid = Counter.builder("vehicledispatching.sse.tickets.invalid")
                 .description("Invalid or expired SSE tickets")
                 .register(registry);
     }
@@ -91,7 +91,7 @@ public class AdminSseMetrics {
     public void connectionClosed(String reason) {
         connectionClosed();
         closedByReason.computeIfAbsent(reason == null || reason.isBlank() ? "unknown" : reason,
-                key -> Counter.builder("dispatchflow.sse.connections.closed.by.reason")
+                key -> Counter.builder("vehicledispatching.sse.connections.closed.by.reason")
                         .description("Admin SSE connections closed grouped by reason")
                         .tag("reason", key)
                         .register(registry))

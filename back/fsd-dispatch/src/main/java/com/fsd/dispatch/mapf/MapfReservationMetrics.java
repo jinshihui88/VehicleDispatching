@@ -21,7 +21,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class MapfReservationMetrics {
 
-    static final String RESERVATION_METRIC = "dispatchflow.mapf.reservation";
+    static final String RESERVATION_METRIC = "vehicledispatching.mapf.reservation";
 
     private final MeterRegistry registry;
 

@@ -18,8 +18,8 @@ export default defineConfig(({ mode }) => {
       includeAssets: ['favicon.svg', 'icons/*.svg', 'badge-72x72.svg'],
       manifest: {
         id: '/?source=pwa',
-        name: 'DispatchFlow 无人车调度平台',
-        short_name: 'DispatchFlow',
+        name: 'VehicleDispatching 无人车调度平台',
+        short_name: 'VehicleDispatching',
         description: '无人车调度管理平台 — 调度工作台、车辆监控、运营分析',
         theme_color: '#0D1117',
         background_color: '#0D1117',

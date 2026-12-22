@@ -59,9 +59,9 @@ class InfraMetricsBinderTest {
 
         InfraMetricsBinder binder = binder();
 
-        assertEquals(7.0, registry.get("dispatchflow.rabbitmq.queue.backlog")
+        assertEquals(7.0, registry.get("vehicledispatching.rabbitmq.queue.backlog")
                 .tag("queue", "fsd.dispatch.audit.queue").gauge().value());
-        assertEquals(0.0, registry.get("dispatchflow.rabbitmq.queue.backlog")
+        assertEquals(0.0, registry.get("vehicledispatching.rabbitmq.queue.backlog")
                 .tag("queue", streamQueue.getName()).gauge().value());
     }
 
@@ -73,7 +73,7 @@ class InfraMetricsBinderTest {
                 .thenThrow(new RedisConnectionFailureException("down"));
         binder.probeRedis();
 
-        assertEquals(0.0, registry.get("dispatchflow.redis.available").gauge().value());
+        assertEquals(0.0, registry.get("vehicledispatching.redis.available").gauge().value());
     }
 
     @Test
@@ -84,7 +84,7 @@ class InfraMetricsBinderTest {
         when(redisConnectionFactory.getConnection()).thenReturn(connection);
         binder.probeRedis();
 
-        assertEquals(1.0, registry.get("dispatchflow.redis.available").gauge().value());
+        assertEquals(1.0, registry.get("vehicledispatching.redis.available").gauge().value());
     }
 
     @Test
@@ -92,7 +92,7 @@ class InfraMetricsBinderTest {
         when(rabbitAdminProvider.getIfAvailable()).thenReturn(null);
         when(rabbitAdmin.getQueueProperties(anyString())).thenReturn(propsWithCount(9));
         InfraMetricsBinder binder = binder();
-        assertEquals(0.0, registry.get("dispatchflow.rabbitmq.queue.backlog")
+        assertEquals(0.0, registry.get("vehicledispatching.rabbitmq.queue.backlog")
                 .tag("queue", "fsd.dispatch.audit.queue").gauge().value());
     }
 

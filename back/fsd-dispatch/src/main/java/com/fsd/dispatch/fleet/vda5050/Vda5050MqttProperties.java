@@ -9,7 +9,7 @@ public class Vda5050MqttProperties {
 
     private String brokerUrl = "tcp://127.0.0.1:1883";
 
-    private String clientId = "dispatchflow-fms";
+    private String clientId = "vehicledispatching-fms";
 
     private String interfaceName = "uagv/v2";
 

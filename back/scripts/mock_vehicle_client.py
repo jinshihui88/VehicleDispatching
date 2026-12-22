@@ -28,7 +28,7 @@ def request_json(method: str, url: str, headers: dict[str, str], payload: dict |
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="DispatchFlow mock real vehicle")
+    parser = argparse.ArgumentParser(description="VehicleDispatching mock real vehicle")
     parser.add_argument("--base-url", default="http://localhost:8080")
     parser.add_argument("--vehicle-code", default="REAL-001")
     parser.add_argument("--vehicle-token", default="real-demo-key-001")

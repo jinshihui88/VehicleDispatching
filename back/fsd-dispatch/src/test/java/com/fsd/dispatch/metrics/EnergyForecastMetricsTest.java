@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Test;
  */
 class EnergyForecastMetricsTest {
 
-    private static final String METRIC = "dispatchflow.energy_forecast.availability";
+    private static final String METRIC = "vehicledispatching.energy_forecast.availability";
 
     private SimpleMeterRegistry registry;
     private EnergyForecastMetrics metrics;

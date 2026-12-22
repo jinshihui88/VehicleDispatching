@@ -74,7 +74,7 @@ Redis 在派单热路径上承担的是暂停标志、`FleetChargePolicy` 热更
 
 ## MAPF 是否真的开始挡车 —— 第一次在真实进程里可读
 
-`dispatchflow.mapf.reservation{result=reserved|conflict|disabled}` 计数（每 JVM 自启动累计，含基准外的探测单）：
+`vehicledispatching.mapf.reservation{result=reserved|conflict|disabled}` 计数（每 JVM 自启动累计，含基准外的探测单）：
 
 | 口径 | reserved | conflict | 冲突率 |
 | --- | --- | --- | --- |

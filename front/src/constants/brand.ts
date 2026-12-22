@@ -1,4 +1,4 @@
-/** DispatchFlow 视觉标识色板（与暗色指挥中心主题统一，青蓝色系） */
+/** VehicleDispatching 视觉标识色板（与暗色指挥中心主题统一，青蓝色系） */
 export const BRAND_COLORS = {
   primary: '#22C7E6',
   primaryDark: '#2D8BF0',

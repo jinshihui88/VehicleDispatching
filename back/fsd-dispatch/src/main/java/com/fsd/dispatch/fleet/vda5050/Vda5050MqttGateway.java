@@ -22,7 +22,7 @@ public class Vda5050MqttGateway implements MqttCallbackExtended {
     private static final Logger log = LoggerFactory.getLogger(Vda5050MqttGateway.class);
 
     /** 重订阅的成功/失败与掉线次数（§7.2：静默失聪必须先变成可见）。 */
-    static final String CONNECTION_METRIC = "dispatchflow.vda5050.mqtt.connection";
+    static final String CONNECTION_METRIC = "vehicledispatching.vda5050.mqtt.connection";
 
     private final Vda5050MqttProperties properties;
     private final Vda5050StateIngestService stateIngestService;

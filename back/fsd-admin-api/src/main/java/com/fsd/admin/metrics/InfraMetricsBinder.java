@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
  * 基础设施 Prometheus 指标绑定（路线图 Phase 5）。
  *
  * <ul>
- *   <li>RabbitMQ：各业务队列积压深度 gauge（dispatchflow.rabbitmq.queue.backlog）；</li>
+ *   <li>RabbitMQ：各业务队列积压深度 gauge（vehicledispatching.rabbitmq.queue.backlog）；</li>
  *   <li>Redis：可用性（0/1）与最近一次 ping 延迟；</li>
  * </ul>
  */
@@ -36,15 +36,15 @@ public class InfraMetricsBinder {
 
         for (Queue queue : queues) {
             String name = queue.getName();
-            Gauge.builder("dispatchflow.rabbitmq.queue.backlog", this, binder -> binder.queueDepth(name))
+            Gauge.builder("vehicledispatching.rabbitmq.queue.backlog", this, binder -> binder.queueDepth(name))
                     .description("Business queue message backlog")
                     .tag("queue", name)
                     .register(registry);
         }
-        Gauge.builder("dispatchflow.redis.available", redisAvailable, AtomicInteger::get)
+        Gauge.builder("vehicledispatching.redis.available", redisAvailable, AtomicInteger::get)
                 .description("Redis availability from periodic ping (1=available)")
                 .register(registry);
-        Gauge.builder("dispatchflow.redis.ping.latency.ms", redisPingLatencyMs, AtomicLong::get)
+        Gauge.builder("vehicledispatching.redis.ping.latency.ms", redisPingLatencyMs, AtomicLong::get)
                 .description("Last Redis ping latency in milliseconds (-1 = not measured yet)")
                 .register(registry);
     }

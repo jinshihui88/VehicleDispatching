@@ -11,7 +11,7 @@ set -euo pipefail
 
 # Flyway baselines this database at V20. Only apply the schema needed for that
 # baseline here; V21+ is owned by Flyway and must never run a second time.
-echo "DispatchFlow: applying pre-Flyway migrations V01-V20 from /migrations ..."
+echo "VehicleDispatching: applying pre-Flyway migrations V01-V20 from /migrations ..."
 
 for f in $(ls /migrations/V0[1-9]__*.sql /migrations/V1[0-9]__*.sql /migrations/V13b__*.sql /migrations/V20__*.sql /migrations/V20b__*.sql 2>/dev/null | sort); do
   echo ">> $(basename "$f")"
@@ -20,4 +20,4 @@ for f in $(ls /migrations/V0[1-9]__*.sql /migrations/V1[0-9]__*.sql /migrations/
     "${MYSQL_DATABASE}" < "$f"
 done
 
-echo "DispatchFlow: pre-Flyway migrations complete."
+echo "VehicleDispatching: pre-Flyway migrations complete."

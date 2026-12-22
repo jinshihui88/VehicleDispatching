@@ -102,7 +102,7 @@ async function seed(page: Page) {
     parkLayout: { parkId: 1, width: 1600, height: 1854, centerLng: 121.093236, centerLat: 31.937344 },
     vehicles: [],
   }) }))
-  await page.route(/\/manifest\.webmanifest(\?.*)?$/, (r) => r.fulfill({ contentType: 'application/manifest+json', json: { name: 'DispatchFlow', icons: [] } }))
+  await page.route(/\/manifest\.webmanifest(\?.*)?$/, (r) => r.fulfill({ contentType: 'application/manifest+json', json: { name: 'VehicleDispatching', icons: [] } }))
   await page.route(/\/(dev-sw|sw)\.js(\?.*)?$/, (r) => r.fulfill({ contentType: 'application/javascript', body: 'self.addEventListener("install", () => self.skipWaiting())' }))
   // 最后注册才盖得过 /admin/**：把流永久挂起 —— 既不触发重连风暴，也不触发降级兜底轮询，
   // 于是量到的是"SSE 正常"这一生产常态，而不是"流必断"的额外代价。

@@ -92,14 +92,14 @@ self.addEventListener('push', (event) => {
       body: body || '',
       icon: icon || '/icons/icon-192x192.svg',
       badge: badge || '/badge-72x72.svg',
-      tag: tag || 'dispatchflow-notification',
+      tag: tag || 'vehicledispatching-notification',
       vibrate: [200, 100, 200],
       requireInteraction: true,
       data: payload || {},
     }
 
     event.waitUntil(
-      self.registration.showNotification(title || 'DispatchFlow', options),
+      self.registration.showNotification(title || 'VehicleDispatching', options),
     )
   } catch {
     // Fallback: show raw text if not JSON

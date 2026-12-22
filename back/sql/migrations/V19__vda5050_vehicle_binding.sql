@@ -17,7 +17,7 @@ INSERT INTO `t_vehicle` (
   `last_report_time`, `remark`, `version`, `deleted`
 )
 SELECT 'VDA5050-001', 'VDA5050 Demo AGV', 'AGV', 'VDA5050',
-       'DispatchFlow', 'AGV-001', 'uagv/v2',
+       'VehicleDispatching', 'AGV-001', 'uagv/v2',
        'OFFLINE', 'IDLE', 100.000000, 120.000000, 90,
        NOW(), 'phase15-vda5050-demo', 0, 0
 FROM DUAL

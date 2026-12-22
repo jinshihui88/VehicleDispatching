@@ -1,4 +1,4 @@
-# DispatchFlow — full-stack local environment
+# VehicleDispatching — full-stack local environment
 # Usage:
 #   docker compose up -d              # infrastructure + backend
 #   cd front && npm run dev           # frontend (separate terminal)

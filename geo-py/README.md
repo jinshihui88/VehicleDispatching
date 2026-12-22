@@ -1,6 +1,6 @@
 # geo-py · 调度地理服务（PostGIS）
 
-把 DispatchFlow 里用 Java 手算的空间判断搬到 PostGIS，并**逐点证明两者等价**。
+把 VehicleDispatching 里用 Java 手算的空间判断搬到 PostGIS，并**逐点证明两者等价**。
 
 对应 JD 技术栈里的 `Python 3` 与 `PostGIS` 两项。**接线状态**见仓库根 README
 「未接线的实验件」段：本服务默认关闭、不在派单热路径上（原
@@ -17,7 +17,7 @@
 
 ## 坐标系（读代码前必须知道）
 
-库内几何全部按 **GCJ-02** 存储，与 DispatchFlow 的 MySQL 和高德底图一致。
+库内几何全部按 **GCJ-02** 存储，与 VehicleDispatching 的 MySQL 和高德底图一致。
 SRID 4326 在这里只是「以度为单位的容器」，**不代表数据是 WGS-84**。
 
 - 同坐标系内两点距离/包含关系自洽（园区尺度上 GCJ-02 偏移梯度很小）

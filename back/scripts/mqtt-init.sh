@@ -3,17 +3,17 @@
 # Usage:
 #   bash back/scripts/mqtt-init.sh
 # Reads credentials from environment variables (or .env):
-#   MQTT_FMS_USERNAME  (default: dispatchflow-fms)
+#   MQTT_FMS_USERNAME  (default: vehicledispatching-fms)
 #   MQTT_FMS_PASSWORD  (required)
-#   MQTT_VEHICLE_USERNAME (default: dispatchflow-vehicle)
+#   MQTT_VEHICLE_USERNAME (default: vehicledispatching-vehicle)
 #   MQTT_VEHICLE_PASSWORD (required)
 # After running, restart the mosquitto container so it picks up the new passwd file.
 
 set -euo pipefail
 
-FMS_USER="${MQTT_FMS_USERNAME:-dispatchflow-fms}"
+FMS_USER="${MQTT_FMS_USERNAME:-vehicledispatching-fms}"
 FMS_PASS="${MQTT_FMS_PASSWORD:?MQTT_FMS_PASSWORD is required}"
-VEH_USER="${MQTT_VEHICLE_USERNAME:-dispatchflow-vehicle}"
+VEH_USER="${MQTT_VEHICLE_USERNAME:-vehicledispatching-vehicle}"
 VEH_PASS="${MQTT_VEHICLE_PASSWORD:?MQTT_VEHICLE_PASSWORD is required}"
 
 CONTAINER="${MQTT_CONTAINER:-fsd-mosquitto}"

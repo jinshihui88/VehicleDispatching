@@ -27,7 +27,7 @@ public class DispatchDecisionSnapshotServiceImpl implements DispatchDecisionSnap
     private static final Logger log = LoggerFactory.getLogger(DispatchDecisionSnapshotServiceImpl.class);
 
     /** 快照写入结果计数器：{@code result=ok|failed}。只有日志等于没有告警面。 */
-    static final String SNAPSHOT_WRITE_METRIC = "dispatchflow.decision_snapshot.write";
+    static final String SNAPSHOT_WRITE_METRIC = "vehicledispatching.decision_snapshot.write";
 
     /** 快照里保留的候选数量：任务详情页展示 top-3，多留两条供对照实验回放。 */
     private static final int MAX_CANDIDATES_KEPT = 5;

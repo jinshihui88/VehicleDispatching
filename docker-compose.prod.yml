@@ -1,6 +1,6 @@
-# DispatchFlow 生产部署
+# VehicleDispatching 生产部署
 # 使用方式：
-#   1. 把改动文件同步到 /opt/dispatchflow（sftp，本目录不是 git 仓库）
+#   1. 把改动文件同步到 /opt/vehicledispatching（sftp，本目录不是 git 仓库）
 #   2. 在服务器 .env 填实际值（.env 由 .env.production 派生，但只做「键的并集」，绝不覆盖）
 #   3. 申请 SSL 证书到 /etc/letsencrypt/live/aplicity.online/
 #   4. docker compose -f docker-compose.prod.yml up -d

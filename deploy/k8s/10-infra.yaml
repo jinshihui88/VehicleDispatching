@@ -5,7 +5,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: mysql-data
-  namespace: dispatchflow-perf
+  namespace: vehicledispatching-perf
 spec:
   accessModes: ["ReadWriteOnce"]
   resources:
@@ -16,7 +16,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mysql
-  namespace: dispatchflow-perf
+  namespace: vehicledispatching-perf
 spec:
   replicas: 1
   strategy:
@@ -38,7 +38,7 @@ spec:
           env:
             - name: MYSQL_ROOT_PASSWORD
               valueFrom:
-                secretKeyRef: { name: dispatchflow-perf, key: MYSQL_ROOT_PASSWORD }
+                secretKeyRef: { name: vehicledispatching-perf, key: MYSQL_ROOT_PASSWORD }
             - name: MYSQL_DATABASE
               value: fsd_core
           # ⚠ exec 探针里 **`$(VAR)` 不会被 kubelet 展开**（依赖展开只作用于容器的 command/args），
@@ -65,7 +65,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: mysql
-  namespace: dispatchflow-perf
+  namespace: vehicledispatching-perf
 spec:
   selector: { app: mysql }
   ports: [{ port: 3306, targetPort: 3306 }]
@@ -74,7 +74,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: redis
-  namespace: dispatchflow-perf
+  namespace: vehicledispatching-perf
 spec:
   replicas: 1
   selector:
@@ -99,7 +99,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: redis
-  namespace: dispatchflow-perf
+  namespace: vehicledispatching-perf
 spec:
   selector: { app: redis }
   ports: [{ port: 6379, targetPort: 6379 }]
@@ -108,7 +108,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: rabbitmq
-  namespace: dispatchflow-perf
+  namespace: vehicledispatching-perf
 spec:
   replicas: 1
   selector:
@@ -124,10 +124,10 @@ spec:
           env:
             - name: RABBITMQ_DEFAULT_USER
               valueFrom:
-                secretKeyRef: { name: dispatchflow-perf, key: RABBITMQ_USERNAME }
+                secretKeyRef: { name: vehicledispatching-perf, key: RABBITMQ_USERNAME }
             - name: RABBITMQ_DEFAULT_PASS
               valueFrom:
-                secretKeyRef: { name: dispatchflow-perf, key: RABBITMQ_PASSWORD }
+                secretKeyRef: { name: vehicledispatching-perf, key: RABBITMQ_PASSWORD }
           readinessProbe:
             tcpSocket: { port: 5672 }
             periodSeconds: 5
@@ -139,7 +139,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: rabbitmq
-  namespace: dispatchflow-perf
+  namespace: vehicledispatching-perf
 spec:
   selector: { app: rabbitmq }
   ports: [{ port: 5672, targetPort: 5672 }]

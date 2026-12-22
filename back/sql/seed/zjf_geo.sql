@@ -1,5 +1,5 @@
 -- =====================================================================
--- DispatchFlow 园区地理当前态种子。自动生成，请勿直接编辑内容。
+-- VehicleDispatching 园区地理当前态种子。自动生成，请勿直接编辑内容。
 --   生成：bash scripts/dev/export-geo-seed.sh
 --   生成时间：2026-09-24 00:02:01   来源库：fsd_core@fsd-mysql
 -- 语义：按业务键幂等 upsert，可重复执行；迁移目录此后只放 DDL（见 CONTRIBUTING 迁移纪律）。

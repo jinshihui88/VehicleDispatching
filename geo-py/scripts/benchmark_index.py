@@ -1,6 +1,6 @@
 """规模对照：PostGIS GiST 空间索引 vs 线性扫描。
 
-回答一个具体问题：DispatchFlow 现在「把候选站点全捞出来、逐个 haversine 取最小」
+回答一个具体问题：VehicleDispatching 现在「把候选站点全捞出来、逐个 haversine 取最小」
 在站点规模上去后会不会成为瓶颈，PostGIS 的索引能买到什么。
 
 **口径纪律（报告里必须带）**：

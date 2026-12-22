@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =====================================================================
-# DispatchFlow 备份恢复演练
+# VehicleDispatching 备份恢复演练
 #
 # 目的：「从没演练过的备份等于没有备份」。本脚本把最近一份备份
 #       完整还原到一个临时库，逐表核对行数后删除临时库。
@@ -13,7 +13,7 @@
 # =====================================================================
 set -uo pipefail
 
-cd /opt/dispatchflow || { echo "!! /opt/dispatchflow 不存在"; exit 1; }
+cd /opt/vehicledispatching || { echo "!! /opt/vehicledispatching 不存在"; exit 1; }
 
 # ---- 安全断言：任何情况下都不许把 fsd_core 当演练库 ----
 SOURCE_DB="fsd_core"

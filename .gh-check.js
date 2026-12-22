@@ -1,5 +1,5 @@
 const https = require("https");
-const url = "https://api.github.com/repos/1634594707/DispatchFlow/actions/runs?per_page=3";
+const url = "https://api.github.com/repos/1634594707/VehicleDispatching/actions/runs?per_page=3";
 https.get(url, { headers: { "User-Agent": "ci-check" } }, res => {
   let d = "";
   res.on("data", c => d += c);

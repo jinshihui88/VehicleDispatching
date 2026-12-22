@@ -1,6 +1,6 @@
-# DispatchFlow Frontend
+# VehicleDispatching Frontend
 
-Vue 3 + TypeScript admin console and monitoring UI for the DispatchFlow dispatch platform.
+Vue 3 + TypeScript admin console and monitoring UI for the VehicleDispatching dispatch platform.
 
 ## Pages
 

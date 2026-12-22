@@ -1,16 +1,16 @@
 #!/bin/bash
 # =====================================================================
-# DispatchFlow 一键部署脚本（P0-12）
+# VehicleDispatching 一键部署脚本（P0-12）
 # 在已初始化的服务器上执行：
 #   bash scripts/deploy.sh
 # 前置条件：
 #   1. 已执行 scripts/init-server.sh
-#   2. 项目代码已上传到 /opt/dispatchflow
-#   3. /opt/dispatchflow/.env 已配置实际密码
+#   2. 项目代码已上传到 /opt/vehicledispatching
+#   3. /opt/vehicledispatching/.env 已配置实际密码
 # =====================================================================
 set -e
 
-PROJECT_DIR="${PROJECT_DIR:-/opt/dispatchflow}"
+PROJECT_DIR="${PROJECT_DIR:-/opt/vehicledispatching}"
 ENV_FILE="${PROJECT_DIR}/.env"
 COMPOSE_FILE="${PROJECT_DIR}/docker-compose.prod.yml"
 DOMAIN="${FSD_DOMAIN:-aplicity.online}"
@@ -18,7 +18,7 @@ DOMAIN="${FSD_DOMAIN:-aplicity.online}"
 cd "$PROJECT_DIR"
 
 echo "===================================================="
-echo "  DispatchFlow 一键部署"
+echo "  VehicleDispatching 一键部署"
 echo "  项目目录: $PROJECT_DIR"
 echo "  域名:     $DOMAIN"
 echo "===================================================="

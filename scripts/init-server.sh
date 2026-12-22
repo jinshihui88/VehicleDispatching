@@ -1,6 +1,6 @@
 #!/bin/bash
 # =====================================================================
-# DispatchFlow 服务器初始化脚本（P0-8）
+# VehicleDispatching 服务器初始化脚本（P0-8）
 # - 系统更新、时区、基础工具
 # - 防火墙、fail2ban
 # - Docker + Docker Compose
@@ -13,7 +13,7 @@
 set -e
 
 echo "===================================================="
-echo "  DispatchFlow 服务器初始化"
+echo "  VehicleDispatching 服务器初始化"
 echo "===================================================="
 
 # ---------- 1. 系统更新 ----------
@@ -113,7 +113,7 @@ systemctl restart docker
 
 # ---------- 9. 部署目录 ----------
 echo "[9/9] 创建部署目录..."
-mkdir -p /opt/dispatchflow /opt/scripts /backup/mysql/dispatchflow
+mkdir -p /opt/vehicledispatching /opt/scripts /backup/mysql/vehicledispatching
 
 # 拷贝项目脚本（若存在）
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -124,14 +124,14 @@ fi
 
 # 配置 cron 定时任务
 echo "配置 cron 定时任务..."
-CRON_MARKER="# dispatchflow-backup"
+CRON_MARKER="# vehicledispatching-backup"
 if ! crontab -l 2>/dev/null | grep -q "$CRON_MARKER"; then
-  (crontab -l 2>/dev/null; echo "$CRON_MARKER"; echo "0 2 * * * /opt/scripts/backup-mysql.sh >> /var/log/dispatchflow-backup.log 2>&1") | crontab -
+  (crontab -l 2>/dev/null; echo "$CRON_MARKER"; echo "0 2 * * * /opt/scripts/backup-mysql.sh >> /var/log/vehicledispatching-backup.log 2>&1") | crontab -
   echo "  MySQL 备份 cron 已添加（每日 02:00）"
 fi
 
 # SSL 证书自动续期 cron
-CERTBOT_MARKER="# dispatchflow-certbot-renew"
+CERTBOT_MARKER="# vehicledispatching-certbot-renew"
 if ! crontab -l 2>/dev/null | grep -q "$CERTBOT_MARKER"; then
   (crontab -l 2>/dev/null; echo "$CERTBOT_MARKER"; echo "0 3 * * * certbot renew --quiet --renew-hook 'docker exec fsd-frontend nginx -s reload'") | crontab -
   echo "  SSL 证书续期 cron 已添加（每日 03:00）"
@@ -141,11 +141,11 @@ echo "===================================================="
 echo "  初始化完成"
 echo "===================================================="
 echo "下一步："
-echo "  1. 将项目代码上传到 /opt/dispatchflow"
-echo "  2. cp /opt/dispatchflow/.env.production /opt/dispatchflow/.env"
-echo "  3. 编辑 /opt/dispatchflow/.env 填写实际密码"
+echo "  1. 将项目代码上传到 /opt/vehicledispatching"
+echo "  2. cp /opt/vehicledispatching/.env.production /opt/vehicledispatching/.env"
+echo "  3. 编辑 /opt/vehicledispatching/.env 填写实际密码"
 echo "  4. 申请 SSL 证书：certbot certonly --standalone -d aplicity.online -d www.aplicity.online -d admin.aplicity.online"
-echo "  5. cd /opt/dispatchflow && docker compose -f docker-compose.prod.yml up -d"
+echo "  5. cd /opt/vehicledispatching && docker compose -f docker-compose.prod.yml up -d"
 echo ""
 echo "系统资源："
 free -h

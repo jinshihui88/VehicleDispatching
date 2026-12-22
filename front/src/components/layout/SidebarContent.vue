@@ -3,11 +3,11 @@
     <!-- ════ Logo ════ -->
     <div class="sidebar-logo" :class="{ 'sidebar-logo--collapsed': collapsed }">
       <div class="sidebar-logo__icon">
-        <DispatchFlowLogo :size="34" />
+        <VehicleDispatchingLogo :size="34" />
       </div>
       <Transition name="sidebar-fade">
         <div v-if="!collapsed" class="sidebar-logo__text">
-          <span class="sidebar-logo__title">DispatchFlow</span>
+          <span class="sidebar-logo__title">VehicleDispatching</span>
           <span class="sidebar-logo__sub">无人车调度平台</span>
         </div>
       </Transition>
@@ -158,7 +158,7 @@ import { useRouter } from 'vue-router'
 import { CaretDownOutlined } from '@ant-design/icons-vue'
 import NavMenuIcon from '@/components/layout/NavMenuIcon.vue'
 import NavMenuBadgeIcon from '@/components/layout/NavMenuBadgeIcon.vue'
-import DispatchFlowLogo from '@/components/brand/DispatchFlowLogo.vue'
+import VehicleDispatchingLogo from '@/components/brand/VehicleDispatchingLogo.vue'
 import { useWorkbenchStore } from '@/stores/workbench'
 import { useAuthStore } from '@/stores/auth'
 import { useRealtimeStore } from '@/stores/realtime'
@@ -274,7 +274,7 @@ watch(
 
 <style scoped lang="less">
 /* ═══════════════════════════════════════════════════════════
-   DispatchFlow Sidebar — Premium Custom Navigation
+   VehicleDispatching Sidebar — Premium Custom Navigation
    ═══════════════════════════════════════════════════════════ */
 
 .sidebar {

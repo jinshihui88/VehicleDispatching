@@ -26,8 +26,8 @@ class DispatchLockMetricsTest {
     @Test
     void bothMetersShouldBeRegisteredEvenBeforeFirstRecord() {
         // registry.get(...) 在仪表不存在时直接抛，注册缺失（本项原来的毛病）会让这条测不过
-        assertEquals(0D, registry.get("dispatchflow.dispatch.lock.acquire.failed").counter().count());
-        assertEquals(0L, registry.get("dispatchflow.dispatch.lock.held").timer().count());
+        assertEquals(0D, registry.get("vehicledispatching.dispatch.lock.acquire.failed").counter().count());
+        assertEquals(0L, registry.get("vehicledispatching.dispatch.lock.held").timer().count());
     }
 
     @Test
@@ -37,12 +37,12 @@ class DispatchLockMetricsTest {
         metrics.recordHeldDuration(Duration.ofMillis(380));
 
         assertEquals(1L, metrics.getAcquireFailureCount());
-        assertEquals(1D, registry.get("dispatchflow.dispatch.lock.acquire.failed").counter().count());
+        assertEquals(1D, registry.get("vehicledispatching.dispatch.lock.acquire.failed").counter().count());
 
         assertEquals(2L, metrics.getHeldDurationCount());
         assertEquals(380L, metrics.getMaxHeldDurationMs());
         assertEquals(250L, metrics.getAverageHeldDurationMs());
-        assertEquals(2L, registry.get("dispatchflow.dispatch.lock.held").timer().count());
+        assertEquals(2L, registry.get("vehicledispatching.dispatch.lock.held").timer().count());
     }
 
     @Test

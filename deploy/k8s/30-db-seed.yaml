@@ -9,7 +9,7 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: db-seed
-  namespace: dispatchflow-perf
+  namespace: vehicledispatching-perf
 spec:
   backoffLimit: 1
   activeDeadlineSeconds: 1200
@@ -20,7 +20,7 @@ spec:
       restartPolicy: OnFailure
       containers:
         - name: seed
-          image: dispatchflow-sql:perf
+          image: vehicledispatching-sql:perf
           imagePullPolicy: IfNotPresent
           command: ["bash", "/scripts/load-seeds.sh"]
           env:
@@ -28,7 +28,7 @@ spec:
             - { name: DB_PORT, value: "3306" }
             - { name: MYSQL_DATABASE, value: fsd_core }
             - name: MYSQL_ROOT_PASSWORD
-              valueFrom: { secretKeyRef: { name: dispatchflow-perf, key: MYSQL_ROOT_PASSWORD } }
+              valueFrom: { secretKeyRef: { name: vehicledispatching-perf, key: MYSQL_ROOT_PASSWORD } }
             - name: SEED_ORDER
               valueFrom: { configMapKeyRef: { name: seed-order, key: order } }
           volumeMounts:

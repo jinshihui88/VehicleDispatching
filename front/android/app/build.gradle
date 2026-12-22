@@ -10,10 +10,10 @@ configurations.all {
 }
 
 android {
-    namespace = "online.aplicity.dispatchflow"
+    namespace = "online.aplicity.vehicledispatching"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "online.aplicity.dispatchflow"
+        applicationId "online.aplicity.vehicledispatching"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 2

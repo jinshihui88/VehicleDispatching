@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# DispatchFlow 生产健康检查（路线图 Phase 5-120）
+# VehicleDispatching 生产健康检查（路线图 Phase 5-120）
 # 用法: BASE_URL=https://app.aplicity.online ADMIN_TOKEN=xxx ./scripts/prod-healthcheck.sh
 # 覆盖: 后端健康 / 前端首页 / 登录可达 / SSE ticket / 工作台快照 / 车辆监控端点
 
@@ -31,7 +31,7 @@ skip_check() {
   skip=$((skip + 1))
 }
 
-echo "== DispatchFlow 生产健康检查 $(date '+%F %T') =="
+echo "== VehicleDispatching 生产健康检查 $(date '+%F %T') =="
 echo "   BASE_URL=$BASE_URL"
 
 # 1. 后端健康检查。/internal 不对公网暴露，默认从生产宿主机进入后端容器检查。

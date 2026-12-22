@@ -1,6 +1,6 @@
 """空间查询：PostGIS 实现 + 与 Java 手算口径的对照。
 
-三条能力，逐条对应 DispatchFlow 现有的 Java 实现：
+三条能力，逐条对应 VehicleDispatching 现有的 Java 实现：
 
 | 能力 | PostGIS | 原 Java |
 |---|---|---|

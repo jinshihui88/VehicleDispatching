@@ -2,7 +2,7 @@ global:
   scrape_interval: 15s
 
 scrape_configs:
-  - job_name: dispatchflow
+  - job_name: vehicledispatching
     metrics_path: /internal/actuator/prometheus
     static_configs:
       - targets: ['host.docker.internal:8080']

@@ -67,7 +67,7 @@ export const ZJF_DELIVERY_ZONES: ZjfDeliveryZone[] = [
  * 来源：腾讯地图(主市场/物流港)、poi86 同点四系统实测(步行街)、
  *       Nominatim/OSM(三星镇质心)。基准判据的现行载体：`geo-py/fsd_geo/datum.py` 的
  *       `STORED_DATUM = "GCJ02"` 与 Java 侧 `com.fsd.common.geo.Wgs84Gcj02Converter`；
- *       决策过程见《DispatchFlow_已完成工作记录_2026-09-22》§13.40/§13.49
+ *       决策过程见《VehicleDispatching_已完成工作记录_2026-09-22》§13.40/§13.49
  *       （原 `docs/坐标基准-叠石桥家纺城.md` 已随 2026-09-22 文档收敛删除）。
  * 约束：ZJF 全部站点坐标必须落在上述 GCJ-02 框架内；禁止混入 WGS-84
  *       实测点后直接做欧氏/Haversine 距离比较（见路线审查 4.6）。

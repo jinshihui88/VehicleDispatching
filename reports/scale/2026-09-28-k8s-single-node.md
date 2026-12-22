@@ -10,7 +10,7 @@
 - 基础设施：MySQL 8.4 / Redis 7.4 / RabbitMQ 3.13（`deploy/k8s/10-infra.yaml`，均为真实容器，非 Fake/内嵌）。
 - 数据：每轮 `--fresh` 冷启动（拆 namespace = 清 PVC），V01–V20 基线 + 后端 Flyway V21→最新 + 11 份 seed；35 台 SIM 车全部吸附 STANDBY 泊位（每轮 35/35 归位）；OD 池每轮现从压测库取（本轮 48 个坐标点）。
 - 档位：full = order_vus 30 / poll_vus 60 / ramp 90s / hold 180s（+尾扫）；2× 强度 = 60/120，其余同。
-- 镜像出处：`dispatchflow-backend:perf` 构建于 2026-09-27（commit 7536e18 时代，含 §16 全部读/写路径与 `/park/track` 修复；**不含**本日 P1-1/P1-2 改动——它们不在派单热路径）。
+- 镜像出处：`vehicledispatching-backend:perf` 构建于 2026-09-27（commit 7536e18 时代，含 §16 全部读/写路径与 `/park/track` 修复；**不含**本日 P1-1/P1-2 改动——它们不在派单热路径）。
 - 时间窗：2026-09-27 深夜 ~ 2026-09-28 晨（本地时间），四轮合计压测约 25 分钟。
 
 ## 标准档 ×3（冷启动逐轮独立）
@@ -93,6 +93,6 @@
 ```bash
 bash scripts/k8s/run-perf.sh --fresh --skip-build   # 一轮（冷启动；首轮后可去掉 --skip-build 重建镜像）
 # 2× 强度：改 k6-run-config（order_vus=60/poll_vus=120）后 delete+apply deploy/k8s/40-k6-job.yaml
-# 读数：脚本第 9/9 自动打；actuator：kubectl -n dispatchflow-perf port-forward deploy/backend 18080:8080
+# 读数：脚本第 9/9 自动打；actuator：kubectl -n vehicledispatching-perf port-forward deploy/backend 18080:8080
 #       curl http://127.0.0.1:18080/internal/actuator/prometheus | grep outbox
 ```

@@ -93,7 +93,7 @@ class DecisionPolicyRouterTest {
         assertEquals("ZJF-AV-01", trace.getShadowWinnerCode());
         assertTrue(trace.getShadowAgreed());
         assertEquals(0D, trace.getShadowRegret());
-        assertEquals(1D, meterRegistry.get("dispatchflow.dispatch.shadow.compare")
+        assertEquals(1D, meterRegistry.get("vehicledispatching.dispatch.shadow.compare")
                 .tags("policy", "FORECAST", "agree", "true").counter().count());
     }
 
@@ -116,9 +116,9 @@ class DecisionPolicyRouterTest {
         assertEquals("ZJF-AV-01", trace.getShadowWinnerCode());
         // regret = 在位标尺下 A 的分 - B 的分 = 100 - 60
         assertEquals(40D, trace.getShadowRegret(), 1e-6);
-        assertEquals(1D, meterRegistry.get("dispatchflow.dispatch.shadow.compare")
+        assertEquals(1D, meterRegistry.get("vehicledispatching.dispatch.shadow.compare")
                 .tags("policy", "FORECAST", "agree", "false").counter().count());
-        assertEquals(40D, meterRegistry.get("dispatchflow.dispatch.shadow.regret")
+        assertEquals(40D, meterRegistry.get("vehicledispatching.dispatch.shadow.regret")
                 .summary().mean(), 1e-6);
     }
 
@@ -128,13 +128,13 @@ class DecisionPolicyRouterTest {
         properties.setChallenger("NOPE");
         DecisionInput input = input(candidate(1L, "ZJF-AV-01", 100D, 0D));
         assertEquals("RULE", router.selectForOrder("order:9").id());
-        assertEquals(1D, meterRegistry.get("dispatchflow.dispatch.policy.fallback")
+        assertEquals(1D, meterRegistry.get("vehicledispatching.dispatch.policy.fallback")
                 .tag("policy", "NOPE").counter().count());
 
         properties.setChallenger("THROWING");
         DecisionOutcome outcome = router.selectForOrder("order:9").decide(input);
         assertEquals("RULE", outcome.policyId(), "挑战者抛错必须回落在位策略，不能把派单打挂");
-        assertEquals(1D, meterRegistry.get("dispatchflow.dispatch.policy.fallback")
+        assertEquals(1D, meterRegistry.get("vehicledispatching.dispatch.policy.fallback")
                 .tag("policy", "THROWING").counter().count());
     }
 
@@ -157,7 +157,7 @@ class DecisionPolicyRouterTest {
         DecisionTrace trace = new DecisionTrace();
         router.shadowCompare(input, new RulePolicy().decide(input), trace);
         assertNull(trace.getShadowPolicyId(), "影子抛错不得留下半成品记录");
-        assertEquals(1D, meterRegistry.get("dispatchflow.dispatch.shadow.compare")
+        assertEquals(1D, meterRegistry.get("vehicledispatching.dispatch.shadow.compare")
                 .tags("policy", "THROWING", "agree", "error").counter().count());
     }
 

@@ -24,18 +24,18 @@ public class DispatchLockMetrics {
     private final Timer releaseLatency;
 
     public DispatchLockMetrics(MeterRegistry registry) {
-        acquireFailure = Counter.builder("dispatchflow.dispatch.lock.acquire.failed")
+        acquireFailure = Counter.builder("vehicledispatching.dispatch.lock.acquire.failed")
                 .description("Task lock acquisitions rejected because the task is already locked")
                 .register(registry);
-        heldDuration = Timer.builder("dispatchflow.dispatch.lock.held")
+        heldDuration = Timer.builder("vehicledispatching.dispatch.lock.held")
                 .description("How long dispatch task locks are held")
                 .publishPercentiles(0.5, 0.95, 0.99)
                 .register(registry);
-        acquireLatency = Timer.builder("dispatchflow.dispatch.lock.acquire.latency")
+        acquireLatency = Timer.builder("vehicledispatching.dispatch.lock.acquire.latency")
                 .description("Redis roundtrip of task lock acquisition (SET NX)")
                 .publishPercentiles(0.5, 0.95, 0.99)
                 .register(registry);
-        releaseLatency = Timer.builder("dispatchflow.dispatch.lock.release.latency")
+        releaseLatency = Timer.builder("vehicledispatching.dispatch.lock.release.latency")
                 .description("Redis roundtrip of task lock release (compare-and-del script)")
                 .publishPercentiles(0.5, 0.95, 0.99)
                 .register(registry);

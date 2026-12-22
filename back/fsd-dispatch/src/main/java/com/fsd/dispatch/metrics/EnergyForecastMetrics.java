@@ -21,7 +21,7 @@ import org.springframework.stereotype.Component;
  *
  * <p>两条出口，各自负责不同的消费面：
  * <ul>
- *   <li>计数器 {@code dispatchflow.energy_forecast.availability{park,state}}：
+ *   <li>计数器 {@code vehicledispatching.energy_forecast.availability{park,state}}：
  *       每次可用性解析都记一次。持续 {@code state!="FRESH"} 即日作业失效，可被
  *       {@code rate(...)} 阈值告警捕获。计数器随进程重启归零，所以判定口径是<b>速率</b>
  *       而不是总量。</li>
@@ -36,9 +36,9 @@ public class EnergyForecastMetrics {
 
     private static final Logger log = LoggerFactory.getLogger(EnergyForecastMetrics.class);
 
-    static final String AVAILABILITY_METRIC = "dispatchflow.energy_forecast.availability";
+    static final String AVAILABILITY_METRIC = "vehicledispatching.energy_forecast.availability";
 
-    static final String FLAT_PROFILE_METRIC = "dispatchflow.energy_forecast.flat_profile";
+    static final String FLAT_PROFILE_METRIC = "vehicledispatching.energy_forecast.flat_profile";
 
     private static final Duration WARN_INTERVAL = Duration.ofMinutes(2);
 

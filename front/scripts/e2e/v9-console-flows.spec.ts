@@ -57,7 +57,7 @@ test.beforeEach(async ({ page }) => {
     return route.fulfill({ json: ok({}) })
   })
   await seedAdminSession(page)
-  await page.route(/\/manifest\.webmanifest(\?.*)?$/, route => route.fulfill({ contentType: 'application/manifest+json', json: { name: 'DispatchFlow', icons: [] } }))
+  await page.route(/\/manifest\.webmanifest(\?.*)?$/, route => route.fulfill({ contentType: 'application/manifest+json', json: { name: 'VehicleDispatching', icons: [] } }))
   await page.route(/\/(dev-sw|sw)\.js(\?.*)?$/, route => route.fulfill({ contentType: 'application/javascript', body: 'self.addEventListener("install", () => self.skipWaiting())' }))
 })
 

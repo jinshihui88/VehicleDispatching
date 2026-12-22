@@ -251,7 +251,7 @@ def write_manifest(out_dir: Path, origin: OriginInfo, bounds: dict[str, float]) 
             [121.08400, 31.96590],
             [121.06740, 31.96590],
         ],
-        "dispatchflow": {
+        "vehicledispatching": {
             "anchor_gcj02": [origin.gcj_lng, origin.gcj_lat],
             "park_width_meters": 1570,
             "park_height_meters": 470,

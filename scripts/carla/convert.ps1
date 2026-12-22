@@ -1,4 +1,4 @@
-# OSM -> OpenDRIVE -> CARLA package (DispatchFlow)
+# OSM -> OpenDRIVE -> CARLA package (VehicleDispatching)
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 

@@ -141,7 +141,7 @@ trap cleanup EXIT
 
 {
   printf -- '-- =====================================================================\n'
-  printf -- '-- DispatchFlow 园区地理当前态种子。自动生成，请勿直接编辑内容。\n'
+  printf -- '-- VehicleDispatching 园区地理当前态种子。自动生成，请勿直接编辑内容。\n'
   printf -- '--   生成：bash scripts/dev/export-geo-seed.sh\n'
   printf -- '--   生成时间：%s   来源库：%s@%s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$SCHEMA" "$CONTAINER"
   printf -- '-- 语义：按业务键幂等 upsert，可重复执行；迁移目录此后只放 DDL（见 CONTRIBUTING 迁移纪律）。\n'

@@ -26,7 +26,7 @@ const verbose = process.argv.includes('-v')
 const WHITELIST = [
   { prefix: 'CHANGELOG.md', why: '历史记录' },
   { prefix: 'back/sql/migrations/', why: '已应用迁移不可编辑' },
-  { prefix: 'docs/DispatchFlow_已完成工作记录_', why: '执行记录（历史）' },
+  { prefix: 'docs/VehicleDispatching_已完成工作记录_', why: '执行记录（历史）' },
 ]
 
 // 有些引用是**故意**提一个已删除的文件名（"原 docs/X.md 已随文档收敛删除"）。

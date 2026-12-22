@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "fsd-geo"
 version = "0.1.0"
-description = "DispatchFlow 调度地理服务（PostGIS）：围栏判定 / 最近站点召回 / 球面距离对照"
+description = "VehicleDispatching 调度地理服务（PostGIS）：围栏判定 / 最近站点召回 / 球面距离对照"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115",

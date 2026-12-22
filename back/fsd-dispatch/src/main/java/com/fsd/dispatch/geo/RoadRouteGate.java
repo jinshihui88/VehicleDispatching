@@ -22,13 +22,13 @@ import org.springframework.stereotype.Component;
  * {@code fsd.park.geo.route-gate-enabled} 只做<b>度量与告警</b>（不改行为）；
  * {@code fsd.park.geo.route-gate-rejects} 才真的把线撤掉（返回空折线 ⇒ 下游 {@code routeInvalid} ⇒ 不画）。
  * 这么切是为了让"要不要拒、在哪一层拒"这个产品决定<b>可以凭计数器拍</b>：
- * 先只开 enabled，读 {@code dispatchflow_route_gate{outcome=...}} 看会撞上多少条，再决定要不要开 rejects。
+ * 先只开 enabled，读 {@code vehicledispatching_route_gate{outcome=...}} 看会撞上多少条，再决定要不要开 rejects。
  */
 @Component
 public class RoadRouteGate {
 
     /** 每次判定都记一笔，tag 区分过与不过的原因。 */
-    public static final String METRIC = "dispatchflow.route.gate";
+    public static final String METRIC = "vehicledispatching.route.gate";
 
     private static final Logger log = LoggerFactory.getLogger(RoadRouteGate.class);
 

@@ -53,7 +53,7 @@ jobs:
           cp -r docs "${OUT}/docs"
           cp "docs/releases/${VERSION}.md" "${OUT}/RELEASE_NOTES.md" 2>/dev/null || true
           cat > "${OUT}/PACKAGE_README.txt" <<EOF
-          DispatchFlow ${VERSION}
+          VehicleDispatching ${VERSION}
           - backend/fsd-core-server.jar
           - frontend/ (static)
           - sql/migrations/
@@ -61,9 +61,9 @@ jobs:
           See docs/ (部署整改任务路线图 与 已完成工作记录) 与仓库根 README 的「生产部署」段
           EOF
           cd dist/release
-          zip -r "DispatchFlow-${VERSION}-bundle.zip" "${VERSION}"
-          zip -j "DispatchFlow-${VERSION}-backend.jar.zip" "${VERSION}/backend/fsd-core-server.jar"
-          (cd "${VERSION}/frontend" && zip -r "../../DispatchFlow-${VERSION}-frontend-dist.zip" .)
+          zip -r "VehicleDispatching-${VERSION}-bundle.zip" "${VERSION}"
+          zip -j "VehicleDispatching-${VERSION}-backend.jar.zip" "${VERSION}/backend/fsd-core-server.jar"
+          (cd "${VERSION}/frontend" && zip -r "../../VehicleDispatching-${VERSION}-frontend-dist.zip" .)
 
       - name: Upload to GitHub Release
         env:
@@ -71,7 +71,7 @@ jobs:
         run: |
           VERSION="${{ github.event.release.tag_name }}"
           gh release upload "${VERSION}" \
-            "dist/release/DispatchFlow-${VERSION}-bundle.zip" \
-            "dist/release/DispatchFlow-${VERSION}-backend.jar.zip" \
-            "dist/release/DispatchFlow-${VERSION}-frontend-dist.zip" \
+            "dist/release/VehicleDispatching-${VERSION}-bundle.zip" \
+            "dist/release/VehicleDispatching-${VERSION}-backend.jar.zip" \
+            "dist/release/VehicleDispatching-${VERSION}-frontend-dist.zip" \
             --clobber

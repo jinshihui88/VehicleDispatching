@@ -24,15 +24,15 @@ class AdminSseMetricsTest {
         metrics.ticketConsumed();
         metrics.ticketInvalid();
 
-        assertEquals(1.0, registry.get("dispatchflow.sse.connections.active").gauge().value());
-        assertEquals(2.0, registry.get("dispatchflow.sse.connections.opened").counter().count());
-        assertEquals(2.0, registry.get("dispatchflow.sse.connections.peak").gauge().value());
-        assertEquals(50.0, registry.get("dispatchflow.sse.connections.limit").gauge().value());
-        assertEquals(1.0, registry.get("dispatchflow.sse.connections.closed").counter().count());
-        assertEquals(1.0, registry.get("dispatchflow.sse.connections.rejected").counter().count());
-        assertEquals(1.0, registry.get("dispatchflow.sse.tickets.issued").counter().count());
-        assertEquals(1.0, registry.get("dispatchflow.sse.tickets.consumed").counter().count());
-        assertEquals(1.0, registry.get("dispatchflow.sse.tickets.invalid").counter().count());
+        assertEquals(1.0, registry.get("vehicledispatching.sse.connections.active").gauge().value());
+        assertEquals(2.0, registry.get("vehicledispatching.sse.connections.opened").counter().count());
+        assertEquals(2.0, registry.get("vehicledispatching.sse.connections.peak").gauge().value());
+        assertEquals(50.0, registry.get("vehicledispatching.sse.connections.limit").gauge().value());
+        assertEquals(1.0, registry.get("vehicledispatching.sse.connections.closed").counter().count());
+        assertEquals(1.0, registry.get("vehicledispatching.sse.connections.rejected").counter().count());
+        assertEquals(1.0, registry.get("vehicledispatching.sse.tickets.issued").counter().count());
+        assertEquals(1.0, registry.get("vehicledispatching.sse.tickets.consumed").counter().count());
+        assertEquals(1.0, registry.get("vehicledispatching.sse.tickets.invalid").counter().count());
     }
 
     @Test
@@ -44,11 +44,11 @@ class AdminSseMetricsTest {
         metrics.connectionClosed("timeout");
         metrics.connectionClosed("error");
 
-        assertEquals(2.0, registry.get("dispatchflow.sse.connections.closed.by.reason")
+        assertEquals(2.0, registry.get("vehicledispatching.sse.connections.closed.by.reason")
                 .tag("reason", "timeout").counter().count());
-        assertEquals(1.0, registry.get("dispatchflow.sse.connections.closed.by.reason")
+        assertEquals(1.0, registry.get("vehicledispatching.sse.connections.closed.by.reason")
                 .tag("reason", "error").counter().count());
-        assertEquals(3.0, registry.get("dispatchflow.sse.connections.closed").counter().count());
+        assertEquals(3.0, registry.get("vehicledispatching.sse.connections.closed").counter().count());
     }
 
     @Test
@@ -58,16 +58,16 @@ class AdminSseMetricsTest {
 
         // 未断开先连接：不计重连
         metrics.reconnectIfRecent("dispatcher-1");
-        assertEquals(0.0, registry.get("dispatchflow.sse.connections.reconnects").counter().count());
+        assertEquals(0.0, registry.get("vehicledispatching.sse.connections.reconnects").counter().count());
 
         // 断开后窗口内重连：计一次
         metrics.markDisconnected("dispatcher-1");
         metrics.reconnectIfRecent("dispatcher-1");
-        assertEquals(1.0, registry.get("dispatchflow.sse.connections.reconnects").counter().count());
+        assertEquals(1.0, registry.get("vehicledispatching.sse.connections.reconnects").counter().count());
 
         // 重连消费记录后再次连接：不再计数
         metrics.reconnectIfRecent("dispatcher-1");
-        assertEquals(1.0, registry.get("dispatchflow.sse.connections.reconnects").counter().count());
+        assertEquals(1.0, registry.get("vehicledispatching.sse.connections.reconnects").counter().count());
 
         // 匿名连接不参与重连统计且不抛错
         metrics.reconnectIfRecent(null);

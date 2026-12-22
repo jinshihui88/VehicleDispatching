@@ -14,7 +14,7 @@ interface ImportMeta {
   readonly env: ImportMetaEnv
 }
 
-interface DispatchFlowRuntimeConfig {
+interface VehicleDispatchingRuntimeConfig {
   VITE_MAP_PROVIDER?: string
   VITE_AMAP_KEY?: string
   VITE_AMAP_SECURITY_CODE?: string
@@ -23,5 +23,5 @@ interface DispatchFlowRuntimeConfig {
 }
 
 interface Window {
-  __DISPATCHFLOW_RUNTIME_CONFIG__?: DispatchFlowRuntimeConfig
+  __VEHICLEDISPATCHING_RUNTIME_CONFIG__?: VehicleDispatchingRuntimeConfig
 }

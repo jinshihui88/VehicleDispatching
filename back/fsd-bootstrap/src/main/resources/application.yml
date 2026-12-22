@@ -450,7 +450,7 @@ fsd:
   report:
     mail:
       enabled: ${FSD_REPORT_MAIL_ENABLED:false}
-      from: ${FSD_REPORT_MAIL_FROM:dispatchflow@localhost}
+      from: ${FSD_REPORT_MAIL_FROM:vehicledispatching@localhost}
       check-ms: ${FSD_REPORT_MAIL_CHECK_MS:60000}
   security:
     admin:
@@ -475,7 +475,7 @@ fsd:
     mqtt:
       enabled: ${FSD_VDA5050_MQTT_ENABLED:false}
       broker-url: ${FSD_VDA5050_MQTT_BROKER:tcp://127.0.0.1:1883}
-      client-id: ${FSD_VDA5050_MQTT_CLIENT_ID:dispatchflow-fms}
+      client-id: ${FSD_VDA5050_MQTT_CLIENT_ID:vehicledispatching-fms}
       interface-name: ${FSD_VDA5050_MQTT_INTERFACE:uagv/v2}
       qos: ${FSD_VDA5050_MQTT_QOS:1}
       # SEC-09 修复：MQTT Broker 凭据。enabled=true 时必填。

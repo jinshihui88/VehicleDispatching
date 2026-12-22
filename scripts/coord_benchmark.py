@@ -4,7 +4,7 @@
 叠石桥家纺城坐标基准换算与校验脚本。
 - 实现 WGS-84 <-> GCJ-02 <-> BD-09 标准换算（中国坐标系）。
 - 用 poi86 公开实测的"同点四系统"坐标校验算法精度。
-- 输出关键锚点的三套坐标系坐标，供 DispatchFlow 站点落库参照。
+- 输出关键锚点的三套坐标系坐标，供 VehicleDispatching 站点落库参照。
 
 坐标系说明：
   WGS-84 : GPS / OpenStreetMap / Leaflet 默认

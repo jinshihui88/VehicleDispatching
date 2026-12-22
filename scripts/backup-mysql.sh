@@ -1,6 +1,6 @@
 #!/bin/bash
 # =====================================================================
-# DispatchFlow MySQL 自动备份脚本
+# VehicleDispatching MySQL 自动备份脚本
 #
 # 特性：
 #   - 每日 mysqldump，保留最近 7 份
@@ -9,9 +9,9 @@
 #
 # 用法：
 #   手动：bash scripts/backup-mysql.sh
-#   cron：0 2 * * * /opt/dispatchflow/scripts/backup-mysql.sh >> /var/log/fsd-backup.log 2>&1
+#   cron：0 2 * * * /opt/vehicledispatching/scripts/backup-mysql.sh >> /var/log/fsd-backup.log 2>&1
 #
-# 依赖：/opt/dispatchflow/.env 里的 MYSQL_ROOT_PASSWORD
+# 依赖：/opt/vehicledispatching/.env 里的 MYSQL_ROOT_PASSWORD
 #
 # ★ 重要：宿主机**没有** mysqldump / mysql 客户端（实测 command not found，exit=127），
 #   所以必须走容器内的 mysqldump；恢复时同理走容器内的 mysql（见 scripts/restore-drill.sh）。
@@ -20,7 +20,7 @@
 # =====================================================================
 set -uo pipefail
 
-ENV_FILE="${1:-/opt/dispatchflow/.env}"
+ENV_FILE="${1:-/opt/vehicledispatching/.env}"
 BACKUP_DIR="${FSD_BACKUP_DIR:-/opt/backups}"
 MYSQL_CONTAINER="fsd-mysql"
 MYSQL_DB="fsd_core"

@@ -11,7 +11,7 @@ function parseCenter(raw?: string): [number, number] {
 }
 
 function readConfigValue(key: keyof ImportMetaEnv): string {
-  const runtimeValue = window.__DISPATCHFLOW_RUNTIME_CONFIG__?.[key as keyof DispatchFlowRuntimeConfig]
+  const runtimeValue = window.__VEHICLEDISPATCHING_RUNTIME_CONFIG__?.[key as keyof VehicleDispatchingRuntimeConfig]
   if (typeof runtimeValue === 'string' && runtimeValue.trim()) {
     return runtimeValue.trim()
   }

@@ -23,10 +23,10 @@ public class PeakModeCronScheduler {
     private static final Logger log = LoggerFactory.getLogger(PeakModeCronScheduler.class);
 
     /** 没有结束 cron 的 PEAK 超时自动回落 —— 计数是这条兜底唯一对外可见的痕迹。 */
-    static final String AUTO_RESET_METRIC = "dispatchflow.peak.auto_reset";
+    static final String AUTO_RESET_METRIC = "vehicledispatching.peak.auto_reset";
 
     /** 高峰档有没有时间来源（no_time_source / peak_without_schedule / invalid_cron）。 */
-    static final String SCHEDULE_METRIC = "dispatchflow.peak.schedule";
+    static final String SCHEDULE_METRIC = "vehicledispatching.peak.schedule";
 
     private final PeakModeStateMapper peakModeStateMapper;
     private final PeakModeService peakModeService;

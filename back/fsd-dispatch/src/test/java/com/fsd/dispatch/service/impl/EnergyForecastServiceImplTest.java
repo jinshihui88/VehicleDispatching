@@ -334,14 +334,14 @@ class EnergyForecastServiceImplTest {
 
     private double flatProfileCount(String park) {
         io.micrometer.core.instrument.Counter counter = registry
-                .find("dispatchflow.energy_forecast.flat_profile")
+                .find("vehicledispatching.energy_forecast.flat_profile")
                 .tag("park", park).counter();
         return counter == null ? 0D : counter.count();
     }
 
     private double availabilityCount(String state, String park) {
         io.micrometer.core.instrument.Counter counter = registry
-                .find("dispatchflow.energy_forecast.availability")
+                .find("vehicledispatching.energy_forecast.availability")
                 .tag("state", state).tag("park", park).counter();
         return counter == null ? 0D : counter.count();
     }

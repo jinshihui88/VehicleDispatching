@@ -15,19 +15,19 @@ public class DispatchOutboxMetrics {
     private final Timer publishLatency;
 
     public DispatchOutboxMetrics(MeterRegistry registry) {
-        claimed = Counter.builder("dispatchflow.outbox.events.claimed")
+        claimed = Counter.builder("vehicledispatching.outbox.events.claimed")
                 .description("Outbox events claimed for publishing")
                 .register(registry);
-        published = Counter.builder("dispatchflow.outbox.events.published")
+        published = Counter.builder("vehicledispatching.outbox.events.published")
                 .description("Outbox events published successfully")
                 .register(registry);
-        failed = Counter.builder("dispatchflow.outbox.events.failed")
+        failed = Counter.builder("vehicledispatching.outbox.events.failed")
                 .description("Outbox publish attempts failed")
                 .register(registry);
-        deadLettered = Counter.builder("dispatchflow.outbox.events.dead_lettered")
+        deadLettered = Counter.builder("vehicledispatching.outbox.events.dead_lettered")
                 .description("Outbox events moved to dead letter")
                 .register(registry);
-        publishLatency = Timer.builder("dispatchflow.outbox.publish.latency")
+        publishLatency = Timer.builder("vehicledispatching.outbox.publish.latency")
                 .description("Outbox publish latency")
                 .publishPercentiles(0.5, 0.95, 0.99)
                 .register(registry);

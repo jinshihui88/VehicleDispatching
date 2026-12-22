@@ -95,8 +95,8 @@ class RoadRouteGateTest {
         gate.evaluate(road(6), "test");                                  // pass
         gate.evaluate(road(4).withValidation(new RoadRouteValidation(false, true, false, 5D)), "test"); // building
 
-        assertEquals(1D, registry.get("dispatchflow.route.gate").tag("outcome", "pass").counter().count());
-        assertEquals(1D, registry.get("dispatchflow.route.gate")
+        assertEquals(1D, registry.get("vehicledispatching.route.gate").tag("outcome", "pass").counter().count());
+        assertEquals(1D, registry.get("vehicledispatching.route.gate")
                 .tag("outcome", "ROUTE_CROSSES_BUILDING").counter().count());
     }
 

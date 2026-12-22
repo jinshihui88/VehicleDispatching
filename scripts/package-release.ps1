@@ -1,4 +1,4 @@
-# Build and zip DispatchFlow release artifacts.
+# Build and zip VehicleDispatching release artifacts.
 # Usage: .\scripts\package-release.ps1 -Version v2.0.0
 
 param(
@@ -42,7 +42,7 @@ Copy-Item -Recurse (Join-Path $Root "docs") (Join-Path $OutDir "docs")
 Copy-Item (Join-Path $Root "docs\releases\$Version.md") (Join-Path $OutDir "RELEASE_NOTES.md") -ErrorAction SilentlyContinue
 
 @(
-"# DispatchFlow $Version",
+"# VehicleDispatching $Version",
 "",
 "## Contents",
 "- backend/fsd-core-server.jar — Spring Boot API (Java 21)",
@@ -62,9 +62,9 @@ Copy-Item (Join-Path $Root "docs\releases\$Version.md") (Join-Path $OutDir "RELE
 ) | Set-Content -Encoding UTF8 (Join-Path $OutDir "PACKAGE_README.txt")
 
 $Tag = $Version.TrimStart("v")
-$BundleZip = Join-Path $ZipDir "DispatchFlow-$Version-bundle.zip"
-$BackendZip = Join-Path $ZipDir "DispatchFlow-$Version-backend.jar.zip"
-$FrontendZip = Join-Path $ZipDir "DispatchFlow-$Version-frontend-dist.zip"
+$BundleZip = Join-Path $ZipDir "VehicleDispatching-$Version-bundle.zip"
+$BackendZip = Join-Path $ZipDir "VehicleDispatching-$Version-backend.jar.zip"
+$FrontendZip = Join-Path $ZipDir "VehicleDispatching-$Version-frontend-dist.zip"
 
 if (Test-Path $BundleZip) { Remove-Item -Force $BundleZip }
 if (Test-Path $BackendZip) { Remove-Item -Force $BackendZip }

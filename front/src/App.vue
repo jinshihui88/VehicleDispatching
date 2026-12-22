@@ -15,7 +15,7 @@
       tabindex="-1"
     >
       <span id="pwa-install-text" class="pwa-install-text"
-        >安装 DispatchFlow 到桌面，获得更快的访问体验</span
+        >安装 VehicleDispatching 到桌面，获得更快的访问体验</span
       >
       <span id="pwa-install-desc" class="pwa-install-desc"
         >点击「安装」立即添加到桌面；「暂不」24 小时内不再提示。</span

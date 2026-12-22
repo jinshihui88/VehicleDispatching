@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
  * {@code reset=true} 交还给配置文件值。
  *
  * <p>刻意不记录操作审计表：本接口只改**决策路由**这一个内存状态，且 §7.3 的策略降级指标
- * （{@code dispatchflow.dispatch.policy.fallback}）与快照里的 policyId 已经把"谁在决策"留了痕。
+ * （{@code vehicledispatching.dispatch.policy.fallback}）与快照里的 policyId 已经把"谁在决策"留了痕。
  */
 @RestController
 @RequestMapping("/api/admin/dispatch/policy")

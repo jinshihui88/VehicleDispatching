@@ -12,7 +12,7 @@ async function installCatchAll(page: Page) {
   await page.route(/\/(dev-sw|sw)\.js(\?.*)?$/, route =>
     route.fulfill({ contentType: 'application/javascript', body: 'self.addEventListener("install", () => self.skipWaiting())' }))
   await page.route(/\/manifest\.webmanifest(\?.*)?$/, route =>
-    route.fulfill({ contentType: 'application/manifest+json', json: { name: 'DispatchFlow', icons: [] } }))
+    route.fulfill({ contentType: 'application/manifest+json', json: { name: 'VehicleDispatching', icons: [] } }))
 }
 
 async function overrideAuthMe(page: Page, role: 'ADMIN' | 'VIEWER') {

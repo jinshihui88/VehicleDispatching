@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Minimal VDA5050 v2 AGV simulator for DispatchFlow MQTT integration demo.
+"""Minimal VDA5050 v2 AGV simulator for VehicleDispatching MQTT integration demo.
 
 Requires: pip install paho-mqtt
 
 Example:
   python scripts/vda5050-sim-agv.py --broker tcp://127.0.0.1:1883 \\
-    --manufacturer DispatchFlow --serial AGV-001
+    --manufacturer VehicleDispatching --serial AGV-001
 """
 
 from __future__ import annotations
@@ -51,10 +51,10 @@ def build_state(args, header_id: int, x: float, y: float, driving: bool, soc: fl
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="DispatchFlow VDA5050 demo AGV")
+    parser = argparse.ArgumentParser(description="VehicleDispatching VDA5050 demo AGV")
     parser.add_argument("--broker", default="tcp://127.0.0.1:1883")
     parser.add_argument("--interface", default="uagv/v2")
-    parser.add_argument("--manufacturer", default="DispatchFlow")
+    parser.add_argument("--manufacturer", default="VehicleDispatching")
     parser.add_argument("--serial", default="AGV-001")
     parser.add_argument("--interval", type=float, default=2.0)
     parser.add_argument("--start-x", type=float, default=100.0)

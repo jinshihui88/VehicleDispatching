@@ -98,7 +98,7 @@ def pct(vals, p):
 
 def fetch(url, key):
     q = urllib.parse.urlencode({"key": key, **url})
-    req = urllib.request.Request(f"{BASE_URL}?{q}", headers={"User-Agent": "DispatchFlow-geo-diff/1.0"})
+    req = urllib.request.Request(f"{BASE_URL}?{q}", headers={"User-Agent": "VehicleDispatching-geo-diff/1.0"})
     for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=15) as r:

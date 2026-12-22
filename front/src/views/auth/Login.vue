@@ -3,9 +3,9 @@
     <div class="login-card animate-fade-in-up">
       <div class="login-brand">
         <div class="brand-icon">
-          <DispatchFlowLogo :size="52" />
+          <VehicleDispatchingLogo :size="52" />
         </div>
-        <h1>DispatchFlow</h1>
+        <h1>VehicleDispatching</h1>
         <p>找家纺网 · 叠石桥 L1 无人车短驳调度</p>
       </div>
 
@@ -74,7 +74,7 @@ import { ref, reactive } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { message } from 'ant-design-vue'
 import { UserOutlined, LockOutlined } from '@ant-design/icons-vue'
-import DispatchFlowLogo from '@/components/brand/DispatchFlowLogo.vue'
+import VehicleDispatchingLogo from '@/components/brand/VehicleDispatchingLogo.vue'
 import { useAuthStore } from '@/stores/auth'
 
 const router = useRouter()

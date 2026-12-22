@@ -45,16 +45,16 @@ public class FleetTelemetryStreamServiceImpl implements FleetTelemetryStreamServ
 
     public FleetTelemetryStreamServiceImpl(AdminSseProperties properties, MeterRegistry registry) {
         this.properties = properties;
-        Gauge.builder("dispatchflow.sse.telemetry.connections.active", activeConnections, AtomicInteger::get)
+        Gauge.builder("vehicledispatching.sse.telemetry.connections.active", activeConnections, AtomicInteger::get)
                 .description("Active fleet telemetry SSE connections")
                 .register(registry);
-        opened = Counter.builder("dispatchflow.sse.telemetry.connections.opened")
+        opened = Counter.builder("vehicledispatching.sse.telemetry.connections.opened")
                 .description("Fleet telemetry SSE connections opened")
                 .register(registry);
-        closed = Counter.builder("dispatchflow.sse.telemetry.connections.closed")
+        closed = Counter.builder("vehicledispatching.sse.telemetry.connections.closed")
                 .description("Fleet telemetry SSE connections closed")
                 .register(registry);
-        rejected = Counter.builder("dispatchflow.sse.telemetry.connections.rejected")
+        rejected = Counter.builder("vehicledispatching.sse.telemetry.connections.rejected")
                 .description("Fleet telemetry SSE connection attempts rejected")
                 .register(registry);
     }

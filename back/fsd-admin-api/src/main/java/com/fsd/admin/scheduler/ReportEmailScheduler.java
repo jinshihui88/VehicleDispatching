@@ -28,7 +28,7 @@ public class ReportEmailScheduler {
     private final AnalyticsAdminService analyticsAdminService;
     private final JavaMailSender mailSender;
 
-    @Value("${fsd.report.mail.from:dispatchflow@localhost}")
+    @Value("${fsd.report.mail.from:vehicledispatching@localhost}")
     private String fromAddress;
 
     @Value("${fsd.report.mail.enabled:false}")
@@ -95,8 +95,8 @@ public class ReportEmailScheduler {
         MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
         helper.setFrom(fromAddress);
         helper.setTo(recipients.toArray(String[]::new));
-        helper.setSubject("DispatchFlow 运营日报 " + LocalDate.now());
-        helper.setText("附件为 DispatchFlow 自动生成的运营 PDF 报表。", false);
+        helper.setSubject("VehicleDispatching 运营日报 " + LocalDate.now());
+        helper.setText("附件为 VehicleDispatching 自动生成的运营 PDF 报表。", false);
         helper.addAttachment("daily-report.pdf", () -> new java.io.ByteArrayInputStream(pdf));
         mailSender.send(message);
     }

@@ -12,7 +12,7 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: k6-order-load
-  namespace: dispatchflow-perf
+  namespace: vehicledispatching-perf
 spec:
   backoffLimit: 0          # 阈值没过不重试：重试只是把同一份结论重算一遍
   activeDeadlineSeconds: 1200
