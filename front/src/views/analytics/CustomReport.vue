@@ -59,6 +59,7 @@ import PageContainer from '@/components/common/PageContainer.vue'
 import { generateCustomReport, type CustomReportResponse } from '@/api/analytics'
 import { useParkScopeStore } from '@/stores/parkScope'
 import dayjs from 'dayjs'
+import { message } from 'ant-design-vue'
 
 const parkScope = useParkScopeStore()
 const loading = ref(false)
@@ -122,6 +123,13 @@ async function handleGenerate() {
       parkScope.selectedParkId,
     )
     report.value = res.data
+  } catch (e: any) {
+    report.value = null
+    // 后端未实现 /analytics/custom-report 时给出明确提示，而非全局「数据不存在」
+    const notFound = e?.code === 'NOT_FOUND' || e?.response?.status === 404
+    message.warning(
+      notFound ? '当前后端未提供自定义报表生成接口，请升级后端后再试' : e?.message || '生成报表失败',
+    )
   } finally {
     loading.value = false
   }

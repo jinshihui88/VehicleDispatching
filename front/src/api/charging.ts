@@ -49,6 +49,12 @@ export interface ReturnToChargeRoute {
   recommendedPileId?: number
 }
 
+/**
+ * 注意：`/admin/charging/*` 端点当前后端（back/fsd-admin-api）尚未实现，
+ * 以下 4 个函数仅保留类型与实现供后续接入，当前没有页面或 composable 调用，
+ * 充电桩真实数据请走 `/admin/infrastructure/charging-piles`（见 fetchChargingPiles）。
+ */
+
 /** 获取所有充电站（含占用统计） */
 export function fetchChargingStations(parkId?: number) {
   return request.get<any, ApiResponse<ChargingStation[]>>('/admin/charging/stations', {

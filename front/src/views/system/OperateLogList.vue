@@ -58,6 +58,13 @@
 
     <!-- 配置审计 -->
     <template v-if="activeTab === 'config'">
+      <a-alert
+        v-if="configBackendMissing"
+        type="info"
+        show-icon
+        message="当前后端未提供配置审计查询接口，下方暂无数据。"
+        style="margin-bottom: 12px"
+      />
       <div class="search-bar">
         <a-input v-model:value="configQuery.configKey" placeholder="配置项" allow-clear style="width: 180px" />
         <a-input v-model:value="configQuery.changeReason" placeholder="变更原因" allow-clear style="width: 180px" />
@@ -221,6 +228,8 @@ async function handleExport() {
 const configLoading = ref(false)
 const configLogs = ref<ConfigAuditLogItem[]>([])
 const configTotal = ref(0)
+/** 后端未实现配置审计接口时展示提示（请求已静默） */
+const configBackendMissing = ref(false)
 const configPageNo = ref(1)
 const configPageSize = ref(DEFAULT_PAGE_SIZE)
 const configTimeRange = ref<[Dayjs, Dayjs] | null>(null)
@@ -291,6 +300,11 @@ async function loadConfigData() {
     const res = await fetchConfigAuditLogs(buildConfigQuery())
     configLogs.value = res.data.records
     configTotal.value = res.data.total
+    configBackendMissing.value = res.message === 'NOT_IMPLEMENTED'
+  } catch {
+    configLogs.value = []
+    configTotal.value = 0
+    configBackendMissing.value = true
   } finally {
     configLoading.value = false
   }

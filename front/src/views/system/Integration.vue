@@ -131,6 +131,13 @@
 
       <!-- V5-I2: Webhook 投递日志全量列表 -->
       <a-tab-pane key="deliveryLogs" tab="投递日志">
+        <a-alert
+          v-if="deliveryLogsBackendMissing"
+          type="info"
+          show-icon
+          message="当前后端未提供全量投递日志查询接口，下方暂无数据；单个 Webhook 的投递日志仍可在 Webhook 列表查看。"
+          style="margin-bottom: 12px"
+        />
         <div class="tab-toolbar">
           <a-select
             v-model:value="deliveryFilter.subscriptionId"
@@ -363,6 +370,7 @@ const eventTypeList = ref<string[]>([])
 const logDrawer = ref(false)
 const logsLoading = ref(false)
 const deliveryLogs = ref<WebhookDeliveryLog[]>([])
+const deliveryLogsBackendMissing = ref(false)
 const logDrawerData = ref<WebhookDeliveryLog[]>([])
 const testingId = ref<number | null>(null)
 
@@ -607,7 +615,12 @@ async function handleTestWebhook(record: WebhookSubscription) {
     await integrationApi.testWebhook(record.id)
     message.success(`测试成功：${record.name} 连通性正常`)
   } catch (e: any) {
-    message.error(`测试失败：${e?.response?.data?.message || e?.message || '连接异常'}`)
+    const notFound = e?.code === 'NOT_FOUND' || e?.response?.status === 404
+    message.error(
+      notFound
+        ? '当前后端未提供 Webhook 测试接口，无法测试连通性'
+        : `测试失败：${e?.response?.data?.message || e?.message || '连接异常'}`,
+    )
   } finally {
     testingId.value = null
   }
@@ -645,8 +658,10 @@ async function loadDeliveryLogs() {
         limit: 200,
       })
     ).data
+    deliveryLogsBackendMissing.value = false
   } catch {
     deliveryLogs.value = []
+    deliveryLogsBackendMissing.value = true
   } finally {
     logsLoading.value = false
   }
@@ -658,7 +673,12 @@ async function handleRetryDelivery(deliveryId: number) {
     message.success('已触发重试')
     await loadDeliveryLogs()
   } catch (e: any) {
-    message.error(`重试失败：${e?.response?.data?.message || e?.message || '请求异常'}`)
+    const notFound = e?.code === 'NOT_FOUND' || e?.response?.status === 404
+    message.error(
+      notFound
+        ? '当前后端未提供投递重试接口'
+        : `重试失败：${e?.response?.data?.message || e?.message || '请求异常'}`,
+    )
   }
 }
 
@@ -681,20 +701,30 @@ function handleCreateSandboxKey() {
     title: '生成沙箱 API Key',
     content: '沙箱 Key 仅能访问隔离的测试数据，不影响生产环境。Key 仅展示一次。',
     async onOk() {
-      const res = await integrationApi.createSandboxKey('sandbox-client')
-      Modal.info({
-        title: '沙箱 API Key 已生成',
-        content: res.data.apiKey,
-      })
-      await loadSandboxKeys()
+      try {
+        const res = await integrationApi.createSandboxKey('sandbox-client')
+        Modal.info({
+          title: '沙箱 API Key 已生成',
+          content: res.data.apiKey,
+        })
+        await loadSandboxKeys()
+      } catch (e: any) {
+        const notFound = e?.code === 'NOT_FOUND' || e?.response?.status === 404
+        message.error(notFound ? '当前后端未提供沙箱 Key 生成接口' : e?.message || '生成失败')
+      }
     },
   })
 }
 
 async function handleDisableSandboxKey(id: number) {
-  await integrationApi.disableSandboxKey(id)
-  message.success('已禁用')
-  await loadSandboxKeys()
+  try {
+    await integrationApi.disableSandboxKey(id)
+    message.success('已禁用')
+    await loadSandboxKeys()
+  } catch (e: any) {
+    const notFound = e?.code === 'NOT_FOUND' || e?.response?.status === 404
+    message.error(notFound ? '当前后端未提供沙箱 Key 禁用接口' : e?.message || '禁用失败')
+  }
 }
 
 async function copySandboxKey(record: SandboxApiKey) {

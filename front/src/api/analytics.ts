@@ -141,6 +141,8 @@ export interface CustomReportResponse {
 export function generateCustomReport(data: CustomReportRequest, parkId?: number | null) {
   return request.post<any, ApiResponse<CustomReportResponse>>('/admin/analytics/custom-report', data, {
     params: parkId != null && Number.isFinite(parkId) && parkId > 0 ? { parkId } : undefined,
+    // 后端未实现该端点时由页面给出明确提示，不走全局「数据不存在」toast
+    skipErrorToast: true,
   })
 }
 
@@ -161,8 +163,10 @@ export interface OrderTimeline {
 }
 
 export function getOrderTimeline(orderId: number) {
+  // 后端未实现该端点：静默探测，时间线为空时由页面展示降级态
   return request.get<any, ApiResponse<OrderTimeline>>('/admin/analytics/order-timeline', {
     params: { orderId },
+    skipErrorToast: true,
   })
 }
 
@@ -182,5 +186,9 @@ export interface ReportHistoryItem {
 export function getReportHistory(reportType?: string, limit = 50, offset = 0) {
   const params: Record<string, any> = { limit, offset }
   if (reportType) params.reportType = reportType
-  return request.get<any, ApiResponse<ReportHistoryItem[]>>('/admin/analytics/report-history', { params })
+  // 后端未实现该端点：静默探测，列表为空时页面展示空态
+  return request.get<any, ApiResponse<ReportHistoryItem[]>>('/admin/analytics/report-history', {
+    params,
+    skipErrorToast: true,
+  })
 }

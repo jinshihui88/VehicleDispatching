@@ -9,15 +9,16 @@ export function queryOperateLogs(data: OperateLogQueryRequest) {
 /** V5-S1: 查询配置审计日志 */
 export async function fetchConfigAuditLogs(data: ConfigAuditQueryRequest): Promise<ApiResponse<PageResponse<ConfigAuditLogItem>>> {
   try {
-    return await request.post<any, ApiResponse<PageResponse<ConfigAuditLogItem>>>('/admin/operate-logs/config-audit/query', data)
+    // 后端未实现该端点：静默探测（下方有兜底/降级）
+    return await request.post<any, ApiResponse<PageResponse<ConfigAuditLogItem>>>('/admin/operate-logs/config-audit/query', data, { skipErrorToast: true })
   } catch (e) {
     // 仅在开发环境使用 mock 兜底；生产环境必须抛出错误以暴露真实异常
     if (import.meta.env.DEV) {
       console.warn('[DEV] fetchConfigAuditLogs fallback to mock:', e)
       return {
         success: true,
-        code: '0',
-        message: 'mock',
+        code: 'SUCCESS',
+        message: 'NOT_IMPLEMENTED',
         data: { total: 0, pageNo: data.pageNo || 1, pageSize: data.pageSize || 20, records: [] },
       }
     }

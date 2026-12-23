@@ -123,7 +123,8 @@ export interface ActiveMapVersion {
 }
 
 export function getActiveMapVersion(parkId: number) {
-  return request.get<any, ApiResponse<ActiveMapVersion>>('/admin/station-service-positions/map-versions/active', {
+  // 路由归属基础设施模块：StationServicePositionController（/api/admin/infrastructure/map-versions/active）
+  return request.get<any, ApiResponse<ActiveMapVersion>>('/admin/infrastructure/map-versions/active', {
     params: { parkId },
   })
 }

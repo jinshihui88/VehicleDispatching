@@ -255,6 +255,9 @@ async function loadTimeline(orderId: number) {
   try {
     const res = await getOrderTimeline(orderId)
     timelineEvents.value = res.data?.events ?? []
+  } catch {
+    // 后端未提供时间线接口时保持空事件列表（OrderTimeline 自带空态）
+    timelineEvents.value = []
   } finally {
     timelineLoading.value = false
   }

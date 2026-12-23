@@ -23,7 +23,8 @@ export function saveAlertSettings(rulesJson: string) {
 
 // ── V5-N2: SMS 通知 ──
 export async function fetchSmsConfig(): Promise<{ data: SmsNotificationConfig }> {
-  const res = await request.get<any, ApiResponse<{ smsConfig: string }>>('/admin/alert-sms-config')
+  // 能力探测：后端未实现该端点时静默降级（页面已内置 a-empty「未接入后端」）
+  const res = await request.get<any, ApiResponse<{ smsConfig: string }>>('/admin/alert-sms-config', { skipErrorToast: true })
   return { data: safeJsonParse<SmsNotificationConfig>(res.data.smsConfig, DEFAULT_SMS_CONFIG, 'smsConfig') }
 }
 
@@ -32,7 +33,7 @@ export async function saveSmsConfig(data: SmsNotificationConfig): Promise<void> 
 }
 
 export async function fetchSmsHistory(): Promise<{ data: SmsNotificationHistoryItem[] }> {
-  const res = await request.get<any, ApiResponse<{ history: string }>>('/admin/alert-sms-history')
+  const res = await request.get<any, ApiResponse<{ history: string }>>('/admin/alert-sms-history', { skipErrorToast: true })
   return { data: safeJsonParse<SmsNotificationHistoryItem[]>(res.data.history, [], 'smsHistory') }
 }
 
@@ -43,7 +44,7 @@ export async function testSmsNotification(phone: string): Promise<boolean> {
 
 // ── V5-N6: 告警升级 ──
 export async function fetchEscalationRules(): Promise<{ data: EscalationRule[] }> {
-  const res = await request.get<any, ApiResponse<{ rules: string }>>('/admin/alert-escalation-rules')
+  const res = await request.get<any, ApiResponse<{ rules: string }>>('/admin/alert-escalation-rules', { skipErrorToast: true })
   return { data: safeJsonParse<EscalationRule[]>(res.data.rules, [], 'escalationRules') }
 }
 
@@ -52,13 +53,13 @@ export async function saveEscalationRules(rules: EscalationRule[]): Promise<void
 }
 
 export async function fetchEscalationHistory(): Promise<{ data: EscalationRule[] }> {
-  const res = await request.get<any, ApiResponse<{ history: string }>>('/admin/alert-escalation-history')
+  const res = await request.get<any, ApiResponse<{ history: string }>>('/admin/alert-escalation-history', { skipErrorToast: true })
   return { data: safeJsonParse<EscalationRule[]>(res.data.history, [], 'escalationHistory') }
 }
 
 // ── V5-N7: 静默规则 ──
 export async function fetchSilenceRules(): Promise<{ data: SilenceRule[] }> {
-  const res = await request.get<any, ApiResponse<{ rules: string }>>('/admin/alert-silence-rules')
+  const res = await request.get<any, ApiResponse<{ rules: string }>>('/admin/alert-silence-rules', { skipErrorToast: true })
   return { data: safeJsonParse<SilenceRule[]>(res.data.rules, [], 'silenceRules') }
 }
 

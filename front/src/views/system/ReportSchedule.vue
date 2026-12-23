@@ -279,8 +279,9 @@ async function handleTrigger(record: AdminReportSchedule) {
     message.success('已触发执行')
     // 刷新状态
     await load()
-  } catch {
-    message.error('触发执行失败')
+  } catch (e: any) {
+    const notFound = e?.code === 'NOT_FOUND' || e?.response?.status === 404
+    message.error(notFound ? '当前后端未提供立即执行接口' : '触发执行失败')
   }
 }
 

@@ -14,6 +14,14 @@
       </a-space>
     </a-card>
 
+    <a-alert
+      v-if="historyBackendMissing"
+      type="info"
+      show-icon
+      message="当前后端未提供报表历史查询接口，下方暂无数据。"
+      style="margin-bottom: 16px"
+    />
+
     <a-table
       size="small"
       row-key="id"
@@ -55,6 +63,8 @@ import dayjs from 'dayjs'
 const router = useRouter()
 const loading = ref(false)
 const list = ref<ReportHistoryItem[]>([])
+/** 后端未实现报表历史接口时展示提示 */
+const historyBackendMissing = ref(false)
 const filterType = ref<string | undefined>(undefined)
 
 const columns = [
@@ -90,6 +100,11 @@ async function loadHistory() {
   try {
     const res = await getReportHistory(filterType.value, 50, 0)
     list.value = res.data ?? []
+    historyBackendMissing.value = false
+  } catch (e: any) {
+    // 后端未提供报表历史接口时展示空列表 + 说明
+    list.value = []
+    historyBackendMissing.value = e?.code === 'NOT_FOUND' || e?.response?.status === 404
   } finally {
     loading.value = false
   }

@@ -56,7 +56,10 @@ export function fetchWebhookDeliveries(subscriptionId: number, limit = 50) {
 }
 
 export function testWebhook(id: number) {
-  return request.post<any, ApiResponse<void>>(`/admin/integration/webhooks/${id}/test`)
+  // 后端未实现该端点：跳过全局 toast，由调用方给出明确提示
+  return request.post<any, ApiResponse<void>>(`/admin/integration/webhooks/${id}/test`, undefined, {
+    skipErrorToast: true,
+  })
 }
 
 export const DISPATCH_EVENT_OPTIONS = [
@@ -79,8 +82,10 @@ export const WEBHOOK_PRESETS = {
 
 // V5-I1: API 调用统计
 export function fetchApiCallStats(days: 7 | 30 = 7) {
+  // 后端未实现该端点：静默降级（页面有 statsBackendMissing 提示）
   return request.get<any, ApiResponse<ApiCallStatsResponse>>('/admin/integration/api-stats', {
     params: { days },
+    skipErrorToast: true,
   })
 }
 
@@ -91,26 +96,36 @@ export function fetchAllDeliveryLogs(params?: {
   success?: boolean
   limit?: number
 }) {
+  // 后端未实现该端点：静默降级
   return request.get<any, ApiResponse<WebhookDeliveryLog[]>>('/admin/integration/deliveries', {
     params,
+    skipErrorToast: true,
   })
 }
 
 export function retryWebhookDelivery(deliveryId: number) {
-  return request.post<any, ApiResponse<void>>(`/admin/integration/deliveries/${deliveryId}/retry`)
+  // 后端未实现该端点：跳过全局 toast，由调用方给出明确提示
+  return request.post<any, ApiResponse<void>>(`/admin/integration/deliveries/${deliveryId}/retry`, undefined, {
+    skipErrorToast: true,
+  })
 }
 
 // V5-I3: API 沙箱
 export function fetchSandboxKeys() {
-  return request.get<any, ApiResponse<SandboxApiKey[]>>('/admin/integration/sandbox/keys')
+  // 后端未实现该端点：静默降级（页面有 sandboxBackendMissing 提示）
+  return request.get<any, ApiResponse<SandboxApiKey[]>>('/admin/integration/sandbox/keys', {
+    skipErrorToast: true,
+  })
 }
 
 export function createSandboxKey(keyName: string) {
   return request.post<any, ApiResponse<SandboxApiKey>>('/admin/integration/sandbox/keys', {
     keyName,
-  })
+  }, { skipErrorToast: true })
 }
 
 export function disableSandboxKey(id: number) {
-  return request.post<any, ApiResponse<void>>(`/admin/integration/sandbox/keys/${id}/disable`)
+  return request.post<any, ApiResponse<void>>(`/admin/integration/sandbox/keys/${id}/disable`, undefined, {
+    skipErrorToast: true,
+  })
 }
