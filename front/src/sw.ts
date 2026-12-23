@@ -99,7 +99,7 @@ self.addEventListener('push', (event) => {
     }
 
     event.waitUntil(
-      self.registration.showNotification(title || 'VehicleDispatching', options),
+      self.registration.showNotification(title || '无人车调度平台', options),
     )
   } catch {
     // Fallback: show raw text if not JSON

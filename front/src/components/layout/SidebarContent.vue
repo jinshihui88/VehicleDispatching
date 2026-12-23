@@ -7,7 +7,6 @@
       </div>
       <Transition name="sidebar-fade">
         <div v-if="!collapsed" class="sidebar-logo__text">
-          <span class="sidebar-logo__title">VehicleDispatching</span>
           <span class="sidebar-logo__sub">无人车调度平台</span>
         </div>
       </Transition>
@@ -420,16 +419,6 @@ watch(
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-}
-
-.sidebar-logo__title {
-  font-family: var(--fsd-font-display);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-  color: var(--fsd-text-heading);
-  white-space: nowrap;
 }
 
 .sidebar-logo__sub {

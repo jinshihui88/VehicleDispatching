@@ -4,7 +4,6 @@
     <div class="dashboard-header animate-fade-in-up">
       <div>
         <h2 class="dashboard-title">调度看板</h2>
-        <span class="dashboard-subtitle">运营 KPI 总览 · 派车与异常处置请前往工作台</span>
       </div>
       <div class="dashboard-actions">
         <span v-if="store.lastUpdated && !resp.isPhone.value" class="last-updated">
@@ -294,13 +293,6 @@ onMounted(() => {
   line-height: var(--fsd-leading-tight);
 }
 
-.dashboard-subtitle {
-  font-size: var(--fsd-text-xs);
-  color: var(--fsd-text-tertiary);
-  margin-top: var(--fsd-space-1);
-  display: block;
-}
-
 .dashboard-actions {
   display: flex;
   align-items: center;
@@ -585,11 +577,6 @@ onMounted(() => {
   border-radius: 4px;
   background: var(--fsd-gradient-accent);
   box-shadow: 0 0 16px rgba(77, 141, 255, 0.55);
-}
-.dashboard-subtitle {
-  font-size: var(--fsd-text-sm);
-  color: var(--fsd-text-tertiary);
-  margin-top: 6px;
 }
 .last-updated {
   padding: 5px 10px;

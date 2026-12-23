@@ -160,7 +160,7 @@ includes(sharedUi, 'role="search"', 'QueryToolbar must expose a search landmark'
 includes(sharedUi, 'page-title-area', 'PageContainer must expose the page title accent block')
 includes(sharedUi, 'var(--fsd-gradient-card)', 'Shared surfaces must consume the card gradient token')
 includes(sharedUi, '.fsd-status--normal', 'StatusBadge must style the healthy semantic')
-includes(sharedUi, 'sidebar-logo__title', 'Sidebar brand block is missing')
+includes(sharedUi, 'sidebar-logo__sub', 'Sidebar brand block is missing')
 includes(sharedUi, 'backdrop-filter: blur(20px) saturate(150%)', 'Layout chrome is missing glass treatment')
 includes(pages, '.ops-cockpit', 'Operations workbench styles are missing')
 includes(pages, 'linear-gradient(120deg, #7fb0ff', 'Login showcase is missing its gradient headline')

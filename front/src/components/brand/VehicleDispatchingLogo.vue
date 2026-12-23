@@ -50,7 +50,7 @@ withDefaults(
   }>(),
   {
     size: 32,
-    ariaLabel: 'VehicleDispatching',
+    ariaLabel: '无人车调度平台',
   },
 )
 

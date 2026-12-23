@@ -507,7 +507,7 @@ const pageTitle = computed(() => {
   const crumbs = breadcrumbItems.value
   if (crumbs.length > 0) return crumbs[crumbs.length - 1].label
   const meta = route.meta as Record<string, unknown> | undefined
-  return (meta?.title as string) || 'VehicleDispatching'
+  return (meta?.title as string) || '无人车调度平台'
 })
 
 // ── Bottom nav items ─────────────────────────────────────

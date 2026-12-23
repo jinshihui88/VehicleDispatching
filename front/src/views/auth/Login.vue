@@ -7,13 +7,13 @@
             <VehicleDispatchingLogo :size="42" />
           </div>
           <div class="brand-copy">
-            <strong>VehicleDispatching</strong>
-            <span>无人车调度平台</span>
+            <strong>无人车调度平台</strong>
+            <span>园区短驳智能调度</span>
           </div>
         </div>
 
         <div class="showcase-copy">
-          <span class="showcase-eyebrow"><i class="eyebrow-dot" />AV DISPATCH COMMAND</span>
+          <span class="showcase-eyebrow"><i class="eyebrow-dot" />无人车调度指挥</span>
           <h2>让每一台无人车<br /><em>都行驶在最优路线上</em></h2>
           <p>实时调度、车队监控、运营分析一屏掌控，为园区短驳提供稳定可靠的调度中枢。</p>
         </div>
