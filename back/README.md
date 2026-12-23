@@ -1,43 +1,43 @@
-# VehicleDispatching Backend
+# VehicleDispatching 后端
 
-Java 21 / Spring Boot 3 modular monolith for autonomous vehicle dispatch in campus logistics scenarios.
+面向园区物流场景的无人车调度平台，采用 Java 21 / Spring Boot 3 的模块化单体架构。
 
-## Modules
+## 模块
 
-| Module | Description |
+| 模块 | 说明 |
 |--------|-------------|
-| `fsd-common` | Shared enums, exceptions, API response models |
-| `fsd-order` | Order domain |
-| `fsd-dispatch` | Dispatch tasks, fleet runtime, simulation, exceptions, events |
-| `fsd-vehicle` | Vehicle occupancy and execution reports |
-| `fsd-admin-api` | Admin REST API aggregation |
-| `fsd-bootstrap` | Application entry point |
+| `fsd-common` | 公共枚举、异常、API 响应模型 |
+| `fsd-order` | 订单域 |
+| `fsd-dispatch` | 调度任务、车队运行态、仿真、异常、事件 |
+| `fsd-vehicle` | 车辆占用与执行上报 |
+| `fsd-admin-api` | 管理端 REST API 聚合 |
+| `fsd-bootstrap` | 应用启动入口 |
 
-## Quick start
+## 快速开始
 
 ```bash
-# Infrastructure (from repo root)
+# 基础设施（在仓库根目录执行）
 docker compose up -d mysql redis rabbitmq
 
-# Backend
+# 后端
 mvn -pl fsd-bootstrap -am clean install -DskipTests
 mvn -pl fsd-bootstrap spring-boot:run
 ```
 
-Windows: `.\run-dev.ps1`
+Windows：`.\run-dev.ps1`
 
-## API documentation
+## API 文档
 
-- Swagger UI: `http://localhost:8080/swagger-ui.html`
-- OpenAPI JSON: `http://localhost:8080/api-docs`
+- Swagger UI：`http://localhost:8080/swagger-ui.html`
+- OpenAPI JSON：`http://localhost:8080/api-docs`
 
-## Database
+## 数据库
 
-Initialization: `sql/migrations/V01__init_schema.sql` through `V11__admin_user.sql`, applied by `sql/init/00-run-migrations.sh` on first Docker MySQL start.
+初始化：`sql/migrations/V01__init_schema.sql` 至 `V20__task_pool_index.sql`（含 `V13b__road_segment_traffic_columns.sql`、`V20b__report_history.sql`），由 `sql/init/00-run-migrations.sh` 在 Docker MySQL 首次启动时执行；V21–V65 由后端启动时 Flyway 执行。
 
-Fresh Docker MySQL containers apply all scripts automatically. See the root [README.md](../README.md) for startup, configuration, and quality gate details.
+全新的 Docker MySQL 容器会自动执行全部脚本。启动方式、配置说明和质量门禁详见根目录 [README.md](../README.md)。
 
-## Tests
+## 测试
 
 ```bash
 mvn -pl fsd-bootstrap -am test
@@ -45,10 +45,10 @@ mvn -pl fsd-bootstrap -am test
 
 ## Docker
 
-Full stack including backend image:
+完整栈（含后端镜像）：
 
 ```bash
 docker compose up -d
 ```
 
-Compose file: [docker-compose.yml](docker-compose.yml)
+Compose 文件：[docker-compose.yml](docker-compose.yml)
