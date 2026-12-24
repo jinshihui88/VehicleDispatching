@@ -5,12 +5,15 @@ import type { TrafficPauseZone, TrafficSegment, TrafficSummary } from '@/types/t
 export function fetchTrafficOverview(parkId?: number) {
   return request.get<any, ApiResponse<TrafficSegment[]>>('/admin/traffic/overview', {
     params: parkId != null ? { parkId } : undefined,
+    // 全量路段影响分析数据量较大，放宽单次超时避免首屏被默认 10s 超时中断
+    timeout: 30000,
   })
 }
 
 export function fetchTrafficSummary(parkId?: number) {
   return request.get<any, ApiResponse<TrafficSummary>>('/admin/traffic/summary', {
     params: parkId != null ? { parkId } : undefined,
+    timeout: 30000,
   })
 }
 

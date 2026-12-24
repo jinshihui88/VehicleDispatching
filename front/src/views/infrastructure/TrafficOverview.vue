@@ -23,7 +23,7 @@
         row-key="segmentId"
         size="middle"
         class="segment-table"
-        :pagination="false"
+        :pagination="segmentPagination"
         :data-source="segments"
         :columns="columns"
       >
@@ -73,6 +73,11 @@ const refreshing = ref(false)
 const segments = ref<TrafficSegment[]>([])
 const summary = ref<TrafficSummary | null>(null)
 const pauseZones = ref<TrafficPauseZone[]>([])
+const segmentPagination = {
+  pageSize: 10,
+  showSizeChanger: false,
+  showTotal: (total: number) => `共 ${total} 条路段`,
+}
 const parkLayout = ref<ParkLayout | null>(null)
 
 const columns = [
@@ -107,7 +112,13 @@ async function loadAll() {
       trafficApi.listTrafficPauseZones(parkId),
       getParkLayout(parkId),
     ])
-    segments.value = overviewRes.data
+    // 展示排序：启用路段优先，高拥堵/周边车辆多的路段靠前，禁用路段置底
+    segments.value = [...overviewRes.data].sort(
+      (a, b) =>
+        Number(a.status === 'DISABLED') - Number(b.status === 'DISABLED') ||
+        (b.congestionLevel ?? 0) - (a.congestionLevel ?? 0) ||
+        (b.nearbyVehicleCount ?? 0) - (a.nearbyVehicleCount ?? 0),
+    )
     summary.value = summaryRes.data
     pauseZones.value = zonesRes.data
     parkLayout.value = layoutRes.data
@@ -158,7 +169,13 @@ async function handleClearZones() {
 }
 
 watch(() => parkScope.scopeVersion, loadAll)
-onMounted(loadAll)
+onMounted(async () => {
+  // 顶级菜单首次进入时布局可能尚未拉完园区列表，先等待园区就绪再加载
+  if (parkScope.parks.length === 0) {
+    await parkScope.loadParks()
+  }
+  await loadAll()
+})
 </script>
 
 <style scoped lang="less">

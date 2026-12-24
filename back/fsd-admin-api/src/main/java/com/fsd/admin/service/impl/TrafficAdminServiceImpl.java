@@ -21,6 +21,9 @@ import com.fsd.dispatch.service.ParkStationService;
 import com.fsd.dispatch.service.TrafficZoneControlService;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
 import com.fsd.dispatch.vo.ParkStationResponse;
 import com.fsd.dispatch.vo.ParkVehicleSnapshotResponse;
 import com.fsd.order.entity.OrderEntity;
@@ -71,9 +74,59 @@ public class TrafficAdminServiceImpl implements TrafficAdminService {
                 .eq(RoadSegmentEntity::getDeleted, 0));
         Map<String, RoadNodeEntity> nodes = loadNodes(resolvedParkId);
         List<ParkVehicleSnapshotResponse> vehicles = parkPilotService.listVehicleSnapshots();
+        SegmentContext context = buildSegmentContext(resolvedParkId);
         return segments.stream()
-                .map(segment -> buildSegmentResponse(segment, nodes, vehicles, resolvedParkId))
+                .map(segment -> buildSegmentResponse(segment, nodes, vehicles, context))
                 .toList();
+    }
+
+    /**
+     * 一次加载路段影响分析所需的任务、订单与站点坐标，避免 1334 条路段逐条回查数据库
+     * （原实现每条路段 × 每个活动任务都各查一次订单与站点，整页耗时约 13 秒并触发前端超时）。
+     */
+    private SegmentContext buildSegmentContext(Long parkId) {
+        List<DispatchTaskEntity> activeTasks = dispatchTaskMapper.selectList(new LambdaQueryWrapper<DispatchTaskEntity>()
+                .eq(DispatchTaskEntity::getDeleted, 0)
+                .in(DispatchTaskEntity::getStatus, Set.of(
+                        DispatchTaskStatus.PENDING.name(),
+                        DispatchTaskStatus.MANUAL_PENDING.name(),
+                        DispatchTaskStatus.ASSIGNED.name(),
+                        DispatchTaskStatus.EXECUTING.name())));
+        List<Long> orderIds = activeTasks.stream()
+                .map(DispatchTaskEntity::getOrderId)
+                .filter(Objects::nonNull)
+                .distinct()
+                .toList();
+        Map<Long, OrderEntity> orderById = new HashMap<>();
+        if (!orderIds.isEmpty()) {
+            for (OrderEntity order : orderMapper.selectBatchIds(orderIds)) {
+                orderById.put(order.getId(), order);
+            }
+        }
+        Map<Long, double[]> stationCoords = new HashMap<>();
+        for (OrderEntity order : orderById.values()) {
+            for (Long stationId : new Long[]{order.getPickupPointId(), order.getDropoffPointId()}) {
+                if (stationId == null || stationCoords.containsKey(stationId)) {
+                    continue;
+                }
+                try {
+                    ParkStationResponse station = parkStationService.requireStation(stationId);
+                    if (station.getX() != null && station.getY() != null) {
+                        stationCoords.put(stationId, new double[]{
+                                station.getX().doubleValue(), station.getY().doubleValue()});
+                    }
+                } catch (BusinessException ignored) {
+                    // 与逐条查询时的容错保持一致：站点不存在按不匹配处理
+                }
+            }
+        }
+        return new SegmentContext(parkId, activeTasks, orderById, stationCoords);
+    }
+
+    private record SegmentContext(Long parkId,
+                                  List<DispatchTaskEntity> activeTasks,
+                                  Map<Long, OrderEntity> orderById,
+                                  Map<Long, double[]> stationCoords) {
     }
 
     @Override
@@ -248,6 +301,13 @@ public class TrafficAdminServiceImpl implements TrafficAdminService {
                                                              Map<String, RoadNodeEntity> nodes,
                                                              List<ParkVehicleSnapshotResponse> vehicles,
                                                              Long parkId) {
+        return buildSegmentResponse(segment, nodes, vehicles, buildSegmentContext(parkId));
+    }
+
+    private AdminTrafficSegmentResponse buildSegmentResponse(RoadSegmentEntity segment,
+                                                             Map<String, RoadNodeEntity> nodes,
+                                                             List<ParkVehicleSnapshotResponse> vehicles,
+                                                             SegmentContext context) {
         RoadNodeEntity from = nodes.get(segment.getFromNodeCode());
         RoadNodeEntity to = nodes.get(segment.getToNodeCode());
         return AdminTrafficSegmentResponse.builder()
@@ -258,7 +318,7 @@ public class TrafficAdminServiceImpl implements TrafficAdminService {
                 .speedLimitKmh(segment.getSpeedLimitKmh())
                 .congestionLevel(segment.getCongestionLevel())
                 .nearbyVehicleCount(countVehiclesNearSegment(from, to, vehicles))
-                .affectedTaskCount(countAffectedTasksNearSegment(from, to, parkId))
+                .affectedTaskCount(countAffectedTasksNearSegment(from, to, context))
                 .build();
     }
 
@@ -279,30 +339,26 @@ public class TrafficAdminServiceImpl implements TrafficAdminService {
     }
 
     private int countAffectedTasksNearSegment(RoadNodeEntity from, RoadNodeEntity to, Long parkId) {
+        return countAffectedTasksNearSegment(from, to, buildSegmentContext(parkId));
+    }
+
+    private int countAffectedTasksNearSegment(RoadNodeEntity from, RoadNodeEntity to, SegmentContext context) {
         if (from == null || to == null) {
             return 0;
         }
         double midX = (from.getCoordX().doubleValue() + to.getCoordX().doubleValue()) / 2D;
         double midY = (from.getCoordY().doubleValue() + to.getCoordY().doubleValue()) / 2D;
-        Set<String> activeStatuses = Set.of(
-                DispatchTaskStatus.PENDING.name(),
-                DispatchTaskStatus.MANUAL_PENDING.name(),
-                DispatchTaskStatus.ASSIGNED.name(),
-                DispatchTaskStatus.EXECUTING.name());
-        List<DispatchTaskEntity> tasks = dispatchTaskMapper.selectList(new LambdaQueryWrapper<DispatchTaskEntity>()
-                .eq(DispatchTaskEntity::getDeleted, 0)
-                .in(DispatchTaskEntity::getStatus, activeStatuses));
         int count = 0;
-        for (DispatchTaskEntity task : tasks) {
+        for (DispatchTaskEntity task : context.activeTasks()) {
             if (task.getOrderId() == null) {
                 continue;
             }
-            OrderEntity order = orderMapper.selectById(task.getOrderId());
-            if (order == null || (order.getParkId() != null && !parkId.equals(order.getParkId()))) {
+            OrderEntity order = context.orderById().get(task.getOrderId());
+            if (order == null || (order.getParkId() != null && !context.parkId().equals(order.getParkId()))) {
                 continue;
             }
-            if (isStationNear(order.getPickupPointId(), midX, midY)
-                    || isStationNear(order.getDropoffPointId(), midX, midY)) {
+            if (isStationNear(context, order.getPickupPointId(), midX, midY)
+                    || isStationNear(context, order.getDropoffPointId(), midX, midY)) {
                 count++;
             }
         }
@@ -322,6 +378,17 @@ public class TrafficAdminServiceImpl implements TrafficAdminService {
         } catch (BusinessException ex) {
             return false;
         }
+    }
+
+    private boolean isStationNear(SegmentContext context, Long stationId, double midX, double midY) {
+        if (stationId == null) {
+            return false;
+        }
+        double[] coord = context.stationCoords().get(stationId);
+        if (coord == null) {
+            return false;
+        }
+        return Math.hypot(coord[0] - midX, coord[1] - midY) <= NEAR_RADIUS * 2;
     }
 
     private Long resolveParkId(Long parkId) {
