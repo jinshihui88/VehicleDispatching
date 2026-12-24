@@ -15,15 +15,7 @@ import java.util.Objects;
  */
 public final class ParkRoadGraph {
 
-    /**
-     * 示意坐标 px → 米的换算系数，<b>两个轴不一样</b>。<b>仅当节点无 GPS 时</b>作兜底：
-     * 扩范围后 ACTIVE 节点 91/91 带 GPS，距离一律走 haversine 米，这条路在生产不触发，
-     * 故它与 §13.30 的 fit_canvas 画布**无关**（画布改的是 coord_x/y 与前端/后端 affine，不是这个像素兜底）。
-     *
-     * <p>由 V38 的线性映射反解：{@code x=(lng-121.072)*77000} 且本纬度 1° 经度 ≈ 94 430 m
-     * ⇒ 1.2263 m/px；{@code y=(31.9645-lat)*150000} 且 1° 纬度 ≈ 110 852 m ⇒ 0.7390 m/px。
-     * 对 seed 里 86 条 ACTIVE↔ACTIVE 边实测的 米/hypot(px) 比值：min 0.741、均值 0.999、max 1.226。
-     */
+        /** 示意 px → 米换算（仅节点无 GPS 时兜底）：横向 1.2263 m/px、纵向 0.7390 m/px；现役 91/91 节点带 GPS，生产不触发。 */
     public static final double METRES_PER_PX_X = 1.2263D;
     public static final double METRES_PER_PX_Y = 0.7390D;
 
@@ -33,15 +25,7 @@ public final class ParkRoadGraph {
     private final Map<String, NodeView> nodes;
     private final Map<String, List<String>> adjacency;
     private final Map<String, Double> edgeCostMultiplier;
-    /**
-     * 每条有向边的 GCJ-02 形状点链（含两端节点），键 {@code from>to}。
-     *
-     * <p>为什么必须带：A* 只给节点序列，而 633 条 ACTIVE 边里 275 条是 700–2,740 m 的"两个路口之间一条边"。
-     * 只输出节点 = 在那些长边上拉直线，这正是"路线不沿实路"的成因。折线本身库里一直有
-     * （{@code t_road_segment.polyline_geojson}），只是从没进过图对象。
-     *
-     * <p>只可能有值的路径是 {@link #fromDatabase}；YAML 图没有边几何，那里拿到的是空表。
-     */
+    /** 每条有向边的 GCJ-02 形状点链（键 from&gt;to）：避免长边上只输出节点导致拉直线；仅 {@link #fromDatabase} 有值。 */
     private final Map<String, List<double[]>> edgeGeometries;
     /** 懒算缓存，见 {@link #reverseAdjacency()}；除首次构造外只读。 */
     private volatile Map<String, List<String>> reverseAdjacency;
@@ -142,16 +126,9 @@ public final class ParkRoadGraph {
     }
 
     /**
-     * Builds the road graph with access-state and time-window filtering (P1-2).
-     *
-     * Filtering rules:
-     *   - status != ACTIVE → skip (existing behavior)
-     *   - access_state = BLOCKED or PEDESTRIAN_ONLY → skip (no vehicle may use)
-     *   - current time falls within [blocked_from, blocked_until) → skip (临时封路)
-     *
-     * Vehicle-specific filtering (vehicle type, width, road class) is applied
-     * separately via {@link #buildForVehicle} at trip-planning time, since the
-     * graph itself is per-park, not per-vehicle.
+     * 按通行状态与时间窗建图：跳过非 ACTIVE、access_state 为 BLOCKED/PEDESTRIAN_ONLY、
+     * 当前落在 [blocked_from, blocked_until) 的路段。
+     * 车型/宽度/道路等级过滤在 {@link #buildForVehicle} 中按行程单独施加。
      */
     public static ParkRoadGraph fromDatabase(List<RoadNodeEntity> dbNodes, List<RoadSegmentEntity> dbSegments,
                                               java.time.LocalDateTime now) {
@@ -232,15 +209,7 @@ public final class ParkRoadGraph {
         return new ParkRoadGraph(nodes, adjacency, edgeCostMultiplier, Map.copyOf(edgeGeometries));
     }
 
-    /**
-     * 解析 {@code t_road_segment.polyline_geojson}。库里存的是<b>裸</b>坐标数组
-     * {@code [[lng,lat],...]}（{@code scripts/geo/osm_to_road_graph.py} 的 emit_sql 就是这么写的），
-     * 不是带 {@code "type":"LineString"} 的完整 GeoJSON 对象 —— 两种都吃，因为
-     * {@code zjf_amap_terminal_links.sql} 那批边将来补几何时会按标准 GeoJSON 灌。
-     *
-     * <p>坐标系是 GCJ-02。解不出来就返回空表，让调用方退回"只有节点"的折线 ——
-     * 宁可得一条粗线，也不要因为一行脏数据就把整张图建不起来。
-     */
+    /** 解析 t_road_segment.polyline_geojson（裸 [[lng,lat],...] 或标准 GeoJSON，GCJ-02）；解析失败返回空表，退回仅节点折线。 */
     private static List<double[]> parsePolylineGeojson(String raw) {
         if (raw == null || raw.isBlank()) {
             return List.of();
@@ -264,12 +233,7 @@ public final class ParkRoadGraph {
         }
     }
 
-    /**
-     * Whether the segment is currently within its temporary block window (P1-2).
-     * A segment is blocked when both blockedFrom and blockedUntil are non-null and
-     * `now` falls in [blockedFrom, blockedUntil). A segment with only blockedFrom set
-     * (no end) is treated as permanently blocked.
-     */
+    /** 是否处于临时封路窗口 [blockedFrom, blockedUntil)；仅设 blockedFrom 无结束时间视为永久封路。 */
     private static boolean isCurrentlyBlocked(RoadSegmentEntity segment, java.time.LocalDateTime now) {
         java.time.LocalDateTime from = segment.getBlockedFrom();
         if (from == null) {
@@ -352,13 +316,7 @@ public final class ParkRoadGraph {
             return Math.hypot(dx, dy);
         }
 
-        /**
-         * Phase 4：节点间距离。当两端均携带 GPS 坐标时返回 haversine 米，否则回退到 schematic 欧几里得。
-         *
-         * <p><b>返回值单位取决于数据</b>：有 GPS 是米，没有就是示意 px，两者在本 seed 上差
-         * 0.74–1.23 倍。需要米的地方（任何"按距离折算时间"）请改用 {@link #distanceMetersTo}；
-         * 只有"相对比较"（如找最近节点）才可以直接用本方法。
-         */
+        /** 节点间距离：两端有 GPS 返回 haversine 米，否则回退示意 px（单位取决于数据）；需米时改用 {@link #distanceMetersTo}。 */
         public double distanceTo(NodeView other) {
             if (coordLng != null && coordLat != null && other.coordLng != null && other.coordLat != null) {
                 return haversineMeters(coordLng, coordLat, other.coordLng, other.coordLat);
@@ -367,17 +325,8 @@ public final class ParkRoadGraph {
         }
 
         /**
-         * 与 {@link #distanceTo(NodeView)} 同源，但**返回值恒为米**。
-         *
-         * <p>为什么要单独一个方法：schematic 坐标不是等距方格。V38 的线性映射是
-         * {@code x=(lng-121.072)*77000}、{@code y=(31.9645-lat)*150000}，而本纬度上
-         * 1° 经度 ≈ 94 430 m、1° 纬度 ≈ 110 852 m ⇒ <b>1 px 横向 ≈ 1.226 m、纵向 ≈ 0.741 m</b>。
-         * 拿 px 当米用，误差按航向在 0.74×–1.23× 之间摆（对 seed 里 86 条 ACTIVE↔ACTIVE 边实测：
-         * 比值 min 0.741 / 均值 0.999 / max 1.226，标准差 0.231）。均值恰好接近 1，
-         * 所以这个错平时看不出来 —— 但逐条边能差 ±23%，任何"按距离折算时间"的地方都会错。
-         *
-         * <p>现役数据里所有 ACTIVE 节点都有 GPS（实测 55/55），所以本方法的 px 分支今天走不到；
-         * 它存在的意义是**以后走到时也不会算错**（例如新图节点还没回填经纬度）。
+         * 节点间距离，恒为米：GPS 缺失时按示意 px 换算，横向 1.226 m/px、纵向 0.741 m/px（直接拿 px 当米误差 ±23%）。
+         * 现役 ACTIVE 节点均有 GPS，px 分支仅作兜底。
          */
         public double distanceMetersTo(NodeView other) {
             if (coordLng != null && coordLat != null && other.coordLng != null && other.coordLat != null) {

@@ -59,13 +59,8 @@ public class VehicleGatewayServiceImpl implements VehicleGatewayService {
     }
 
     /**
-     * 真车上报的坐标契约（§7.2 定约，此前两条链路互斥）：
-     * {@code longitude/latitude} 即车端 GPS 的 <b>GCJ-02</b>，直接透传入库；缺失时按 DTO 自述
-     * 用园区坐标变换从 {@code x/y}（schematic 像素）反算。两者都拿不到就拒绝入库。
-     *
-     * <p>为什么宁可报错：把像素当经纬度写进 {@code current_longitude/latitude} 不会抛异常，
-     * 只会让车在地图上穿墙、并让评分用的距离当场变成垃圾值 —— 静默改错比拒收贵得多。
-     * 也不再在下游做 WGS-84→GCJ-02：那等于假定上报是 WGS-84，与 DTO 的"已是 GCJ-02"互斥。
+     * 真车上报坐标契约：longitude/latitude 即 GCJ-02 直接入库；缺失时按 x/y（schematic 像素）经园区变换反算；
+     * 两者皆无则拒绝入库，避免把像素当经纬度静默写坏。
      */
     private BigDecimal[] resolveGcj02(VehicleTelemetryRequest request) {
         if (request.getLongitude() != null && request.getLatitude() != null) {

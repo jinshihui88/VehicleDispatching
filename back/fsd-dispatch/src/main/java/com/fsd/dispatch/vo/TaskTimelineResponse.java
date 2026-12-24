@@ -5,12 +5,7 @@ import java.util.List;
 import lombok.Builder;
 import lombok.Data;
 
-/**
- * 统一任务时间线读取模型（路线图 3.2）。
- *
- * <p>串联订单创建、派车、车辆回报、执行、异常、重试、改派、取消和完成事件，
- * 每个条目包含进入时间、来源、前后状态与失败原因。</p>
- */
+/** 统一任务时间线模型：串联创建、派车、回报、执行、异常、重试、改派、取消、完成事件，含进入时间、来源、前后状态与失败原因。 */
 @Data
 @Builder
 public class TaskTimelineResponse {

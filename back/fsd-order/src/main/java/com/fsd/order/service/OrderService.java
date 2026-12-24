@@ -6,7 +6,8 @@ import com.fsd.order.vo.OrderCreateResponse;
 
 public interface OrderService {
 
-    /** 外部下单入口：只认预先登记的站点，坐标入口在这里会被拒（见 {@link #createOrder(OrderCreateRequest, OrderEndpointResolution)}）。 */
+    /** 外部下单入口：只认预先登记的站点，坐标入口在此会被拒
+     * （见 {@link #createOrder(OrderCreateRequest, OrderEndpointResolution)}）。 */
     default OrderCreateResponse createOrder(OrderCreateRequest request) {
         return createOrder(request, null);
     }

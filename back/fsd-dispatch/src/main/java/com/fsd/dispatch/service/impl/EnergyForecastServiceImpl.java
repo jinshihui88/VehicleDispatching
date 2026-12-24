@@ -23,17 +23,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 /**
- * 补能需求预测读取实现（ALG-FC）。
- *
- * <p>三条硬约束，保证"没有模型数据时系统行为不变"：
- * <ol>
- *   <li>只读 t_energy_forecast，绝不写入订单/充电/车辆等核心业务表</li>
- *   <li>预测缺失或超出有效期（{@code max-data-age-hours}）→ 视为无压力，回退纯阈值策略</li>
- *   <li>安全优先：SOC 余量不足时永不推迟返充，无论预测怎么说</li>
- * </ol>
- *
- * <p>第 2 条的"回退"必须是**可观测**的：{@link #parkForecastStatus} 给出退化的确切原因，
- * 并在错峰判断命中时经 {@link EnergyForecastMetrics} 落到指标与限速日志。
+ * 补能需求预测读取实现：只读 t_energy_forecast；缺失/超期视为无压力并回退纯阈值；SOC 余量不足永不推迟返充。
+ * 回退原因由 {@link #parkForecastStatus} 与 {@link EnergyForecastMetrics} 可观测。
  */
 @Slf4j
 @Service

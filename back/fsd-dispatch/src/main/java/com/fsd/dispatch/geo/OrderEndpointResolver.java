@@ -23,26 +23,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * 任意点下单的受理判据：把用户给的 GCJ-02 坐标变成一个**跑得通**的可派单位置。
- *
- * <p>三条判据，全部在受理时判完（不留到派单才发现接了张死单）：
- * <ol>
- *   <li><b>在范围内</b>：坐标要落在某片 ACTIVE 且可派单的围栏里；</li>
- *   <li><b>吸附得到</b>：附近有落在 {@code fsd.park.geo.order-snap-meters} 半径内的图节点
- *       （半径的来历见 {@link ParkPilotProperties.GeoConfig#getOrderSnapMeters()}）；</li>
- *   <li><b>两端连得通</b>：取货端与送货端之间 {@link ParkRoutePlannerService#isReachable} 为真 ——
- *       刻意复用派单侧同一个判据，避免"受理放行、派单拒收"这种两套尺子对不上的错。</li>
- * </ol>
- *
- * <p><b>为什么吸附结果要落成一条 t_station 记录</b>：派单、仿真车队、VDA5050 指令、工单详情
- * 四条链路全都从 {@code order.pickupPointId -> t_station} 取位置。给它们各加一套"端点"分支，
- * 等于把同一个判定抄四遍 —— 而抄四遍的东西一定会在第五处不一致。落成一个点之后，
- * 站点表就从"派单前提"退化成"已知位置的登记表"，这正是任意点下单要的形态，
- * 顺带让地图上第一次能看到"订单来自哪里"而不是一坨预登记点。
- *
- * <p><b>为什么按节点去重而不是按坐标</b>：一个节点一条记录 ⇒ 表的上限就是图节点数（现役 446），
- * 不会随订单数无界增长；用户点的精确位置仍然逐单存在 {@code t_order.pickup_lng/lat} 上，
- * 展示与事后校准都不丢信息。
+ * 任意点下单受理判据：在 ACTIVE 可派单围栏内 → 有 order-snap-meters 半径内图节点 →
+ * 取送货端 {@link ParkRoutePlannerService#isReachable}。
+ * 吸附结果落成 t_station 记录，供派单/仿真/VDA5050/工单共用；按节点去重，表上限即图节点数，精确坐标仍存 t_order。
  */
 @Service
 public class OrderEndpointResolver {

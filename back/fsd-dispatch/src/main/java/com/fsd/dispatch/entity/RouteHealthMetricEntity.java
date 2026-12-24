@@ -22,7 +22,8 @@ public class RouteHealthMetricEntity {
     /** 所属园区ID。 */
     private Long parkId;
 
-    /** 指标编码：EMPTY_ROAD_NETWORK/DISCONNECTED/NOT_SNAPPED/OFF_ROAD/CROSSES_BUILDING/STRAIGHT_LINE_FALLBACK/RESERVATION_CONFLICT */
+    /** 指标编码：EMPTY_ROAD_NETWORK/DISCONNECTED/NOT_SNAPPED/OFF_ROAD/
+     * CROSSES_BUILDING/STRAIGHT_LINE_FALLBACK/RESERVATION_CONFLICT */
     private String metricCode;
 
     /** 指标值（次数或百分比）。 */

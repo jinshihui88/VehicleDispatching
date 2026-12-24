@@ -21,16 +21,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
-/**
- * 路线图 Phase 4：接口认证边界验证。
- *
- * <ul>
- *   <li>移动下单：缺少/无效 X-Mobile-Api-Key 一律拒绝；</li>
- *   <li>车辆网关：仅 REAL 链路车辆可上报，SIM 配置拒绝（未知编码由空指针防护拒绝）；</li>
- *   <li>管理端 token 边界由 AdminAuthInterceptor + 各控制器测试覆盖；</li>
- *   <li>SSE ticket 一次性消费边界由 AdminSseTicketServiceImplTest 覆盖。</li>
- * </ul>
- */
+/** 接口认证边界测试：移动下单 X-Mobile-Api-Key、车辆网关仅 REAL 上报、管理端 token 与 SSE ticket 由各自测试覆盖。 */
 class ApiAuthBoundaryTest {
 
     private ExternalApiKeyMapper apiKeyMapper;

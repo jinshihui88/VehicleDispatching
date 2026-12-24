@@ -164,13 +164,7 @@ class DispatchVehicleAssignServiceImplTest {
         assertEquals(DispatchAssignFailReason.NO_VEHICLE, result.getFailReason());
     }
 
-    /**
-     * 管制区挂起必须报 ZONE_PAUSED，不能报 UNREACHABLE。
-     *
-     * <p>这道分支原来恒被 setUp 里的 {@code isPointInPausedZone -> false} 绕过，所以它发错码
-     * 长期无人发现；生产上真因是 Redis 里一块真相表已不存在的遗留管制区，却被读成"路网不可达"，
-     * 排查被带到图/缓存/锚点三条错路上。这条用例同时钉住两点：**码要对**、**门禁在取车之前**。
-     */
+    /** 管制区挂起须报 ZONE_PAUSED 而非 UNREACHABLE，且门禁在取车之前执行。 */
     @Test
     void pausedZoneReportsZonePausedNotUnreachable() {
         OrderEntity order = new OrderEntity();

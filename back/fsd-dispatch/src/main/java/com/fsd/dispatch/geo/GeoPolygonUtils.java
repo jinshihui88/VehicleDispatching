@@ -151,19 +151,9 @@ public final class GeoPolygonUtils {
     }
 
     /**
-     * V43 / P0-4.2：将 Polygon 向外膨胀指定距离（米）。
-     *
-     * <p>采用「质心外推」算法：先计算多边形质心，再将每个顶点沿「质心→顶点」方向
-     * 移动 expansionMeters 距离。米转换为经纬度增量时使用近似公式：
-     * <ul>
-     *   <li>纬度增量 = expansionMeters / 111320</li>
-     *   <li>经度增量 = expansionMeters / (111320 * cos(质心纬度))</li>
-     * </ul>
-     * 该算法对凸多边形效果好；对凹多边形可能产生自相交，但用于碰撞检查时偏保守（宁可误判也不漏判）。
-     *
-     * @param polygon 原始多边形顶点（GCJ-02）
-     * @param expansionMeters 膨胀距离（米），必须 &gt;= 0
-     * @return 膨胀后的多边形顶点；若原始多边形顶点数 &lt; 3 或膨胀距离 &lt;= 0，返回原多边形副本
+     * 按质心外推膨胀多边形（米）：纬度增量 = m/111320，经度增量 = m/(111320×cos(质心纬度))。
+     * 凸多边形效果好；凹多边形可能自相交，但碰撞检查偏保守（宁可误判不漏判）。
+     * 顶点数 &lt; 3 或 m ≤ 0 时返回原多边形副本。
      */
     public static List<GeoPoint> expandPolygon(List<GeoPoint> polygon, double expansionMeters) {
         if (polygon == null || polygon.size() < 3 || expansionMeters <= 0D) {

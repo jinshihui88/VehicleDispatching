@@ -15,12 +15,7 @@ import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
-/**
- * 路线图 2.2：任务状态迁移唯一契约。
- *
- * <p>状态表来源：{@link DispatchTaskStatus}；本测试锁定「操作 × 允许前置状态」矩阵，
- * 任何调整必须同时更新枚举注释与本测试。</p>
- */
+/** 任务状态迁移契约：锁定「操作 × 允许前置状态」矩阵（来源 {@link DispatchTaskStatus}），调整须同步更新枚举注释。 */
 class DispatchTaskStateContractTest {
 
     private final DispatchTaskMapper mapper = mock(DispatchTaskMapper.class);

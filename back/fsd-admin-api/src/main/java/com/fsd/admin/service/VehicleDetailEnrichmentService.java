@@ -13,12 +13,7 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
 
-/**
- * 车辆详情路线上下文 enrichment（路线图 5.2）。
- *
- * <p>为车辆详情补充：最近一次路线执行的 routeId / 地图版本 / 偏航距离 / 执行时间，
- * 以及基于当前位置的最近道路节点（50m 内视为在道路上）。</p>
- */
+/** 车辆详情路线上下文：补充最近一次路线执行信息与 50m 内最近道路节点。 */
 @Service
 public class VehicleDetailEnrichmentService {
 

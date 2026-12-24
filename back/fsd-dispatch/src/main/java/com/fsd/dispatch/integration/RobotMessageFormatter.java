@@ -14,13 +14,7 @@ public class RobotMessageFormatter {
 
     private static final DateTimeFormatter DTF = DateTimeFormatter.ofPattern("MM-dd HH:mm");
 
-    /**
-     * Build the JSON payload for a given channel type.
-     *
-     * @param channelType GENERIC | WECHAT_BOT | DINGTALK_BOT | FEISHU_BOT
-     * @param event       the domain event
-     * @return JSON string payload
-     */
+    /** 按渠道类型（GENERIC/WECHAT_BOT/DINGTALK_BOT/FEISHU_BOT）构建 JSON 消息体。 */
     public String format(String channelType, DispatchDomainEvent event) {
         String title = buildTitle(event);
         String content = buildContent(event);

@@ -13,13 +13,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- * W2-b：路线门禁。守三件事 —— 判什么、不判什么、以及**默认绝不动行为**。
- *
- * <p>"不判什么"这一半比"判什么"更要紧：off-road 那项参照的几何只有 3.195 km²
- * （{@code pilot_osm_geo.json} 的 30 条折线，§13.88），把它当禁行会把服务范围里
- * 绝大部分真路线判死、等于关掉派单。所以这里有专门一条断言钉住"off-road 不算拒"。
- */
+/** 路线门禁测试：只判空折线/直线来源/压建筑，off-road 不算拒（旧几何仅 3.195 km²，误判会关掉派单）；默认不动行为。 */
 class RoadRouteGateTest {
 
     private ParkPilotProperties properties;

@@ -3,17 +3,7 @@ package com.fsd.dispatch.geo;
 import java.time.Duration;
 import java.util.List;
 
-/**
- * Route metrics calculated after path planning (P1-5).
- *
- * Used by the dispatch flow and admin API to surface:
- *   - total length (meters)
- *   - estimated travel time (seconds, based on per-segment speed limits)
- *   - waiting time at service positions (seconds)
- *   - charging time (seconds, if trip includes a charging stop)
- *   - risk points (list of node codes where the route crosses gate / narrow / mixed-traffic zones)
- *   - unreachable reason (when route cannot be planned; P1-4)
- */
+/** 路线指标：总长（米）、预计行驶/等待/充电时间（秒）、风险点（节点编码）、不可达原因。 */
 public record RouteMetrics(
         double totalLengthMeters,
         long estimatedTravelSeconds,

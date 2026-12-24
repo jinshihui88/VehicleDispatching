@@ -33,12 +33,7 @@ import org.springframework.boot.autoconfigure.jackson.JacksonAutoConfiguration;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.mock.web.MockHttpServletRequest;
 
-/**
- * T-03：管理端补能预测端点的 HTTP 层契约。
- *
- * <p>前端 {@code ChargingReport.vue} / {@code EnergyForecastPanel.vue} 直接读取这些字段名，
- * 因此这里用真实 Jackson 序列化锁死字段名——改名字会让页面静默显示空值，必须有测试兜住。
- */
+/** 补能预测端点 HTTP 契约测试：用真实 Jackson 序列化锁死前端依赖的字段名。 */
 class AdminAnalyticsEnergyForecastEndpointTest {
 
     private AnalyticsAdminService analyticsAdminService;
@@ -160,15 +155,7 @@ class AdminAnalyticsEnergyForecastEndpointTest {
         assertTrue(data.getStations().isEmpty());
     }
 
-    /**
-     * 用 Spring Boot 真实的 {@code JacksonAutoConfiguration} 序列化，而不是手搓 ObjectMapper。
-     *
-     * <p>这一点很关键：手搓（`new ObjectMapper()`，甚至裸 `Jackson2ObjectMapperBuilder.json().build()`）
-     * 都会保留 `WRITE_DATES_AS_TIMESTAMPS=true`，把 LocalDateTime 写成 `[2026,9,17,1,31]`。
-     * 而生产实测（`GET /api/open/v1/orders/12`）返回的是 `"createdAt":"2026-09-15T15:28:01"`。
-     * 只有走自动配置，测试断言的才是真实线格式；否则测试会误报，也无法在有人加了
-     * `spring.jackson.*` 覆盖时失败。本仓库全量检索确认没有任何 Jackson 自定义配置。
-     */
+    /** 使用 Spring Boot 的 JacksonAutoConfiguration 序列化，确保断言的是真实线格式（含 LocalDateTime 格式）。 */
     private String serializeWithBootJackson(Object payload) {
         AtomicReference<String> json = new AtomicReference<>();
         new ApplicationContextRunner()

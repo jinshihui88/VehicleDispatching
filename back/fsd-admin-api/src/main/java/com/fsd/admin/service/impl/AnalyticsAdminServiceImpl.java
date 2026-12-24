@@ -197,18 +197,11 @@ public class AnalyticsAdminServiceImpl implements AnalyticsAdminService {
     }
 
     /**
-     * P1-1：调度指标块。口径（页面与 {@code exportCsv("dispatch-metrics", ...)} 共用本方法，天然一致）：
-     * <ul>
-     *   <li>availableVehicles = 在线 && dispatchStatus=IDLE && SOC ≥ 最低可派线（补能策略出口）</li>
-     *   <li>busyVehicles = dispatchStatus=BUSY；chargingVehicles = 运行态 ∈ {TO_CHARGING, CHARGING, WAIT_CHARGING}
-     *       （8 态中的补能三态，来自 Redis 运行态，缺态的车不计入）</li>
-     *   <li>manualPendingVehicles = 运行态含 MANUAL（手动接管）</li>
-     *   <li>lowSocVehicles = 在线 && SOC &lt; 低电告警线——低 SOC 运力损失的代理口径（这些车即将退出可派集合）</li>
-     *   <li>pendingOrders = 窗口内 status ∈ {CREATED, WAITING_DISPATCH}（未派 backlog）</li>
-     *   <li>supplyDemandRatio = availableVehicles / max(pendingOrders, 1)，保留 2 位</li>
-     * </ul>
+     * 调度指标口径（页面与导出共用）：available=在线且 IDLE 且 SOC≥最低可派线；
+     * busy=BUSY；charging=运行态补能三态；manualPending=运行态含 MANUAL；
+     * lowSoc=在线且 SOC&lt;低电告警线；pendingOrders=窗口内 CREATED/WAITING_DISPATCH；
+     * supplyDemandRatio=available/max(pendingOrders,1)，保留 2 位。
      */
-    /** 包级私有以便同包测试直测口径；页面与导出走同一方法，天然一致。 */
     com.fsd.admin.vo.AdminAnalyticsEfficiencyResponse.DispatchMetrics buildDispatchMetrics(
             List<VehicleEntity> onlineFleet, List<OrderEntity> orders) {
         int minAssignableSoc = fleetChargePolicy.minAssignableSoc();

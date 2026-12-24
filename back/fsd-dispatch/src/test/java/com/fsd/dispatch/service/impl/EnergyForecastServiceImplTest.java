@@ -26,16 +26,8 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/**
- * ALG-FC 回归：补能需求预测的读取、回退与安全优先边界。
- *
- * <p>核心契约：预测缺失/超期 → 行为与接入前一致（无压力、不推迟返充）；
- * SOC 余量不足 → 安全优先，无论预测多么拥挤都立即返充。
- *
- * <p>第二层契约（M4 第 3 条）：行为一致**不等于**原因相同。退化必须被分类成
- * {@link EnergyForecastService.ForecastAvailability} 的具体一档并留下指标，
- * 否则"日作业没跑"和"凌晨确实空闲"在运维上无法区分。
- */
+/** ALG-FC 回归：预测缺失/超期退回纯阈值且不推迟返充，SOC 余量不足时安全优先立即返充；
+ * 退化须分类为具体 {@link EnergyForecastService.ForecastAvailability} 并留指标。 */
 @ExtendWith(MockitoExtension.class)
 class EnergyForecastServiceImplTest {
 

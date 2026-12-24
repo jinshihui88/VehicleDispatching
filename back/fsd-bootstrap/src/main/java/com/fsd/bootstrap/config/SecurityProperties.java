@@ -20,12 +20,7 @@ public class SecurityProperties {
          * （-Dfsd.admin.unsafe-no-auth=true）才会真正关闭。
          */
         private boolean enabled = true;
-        /**
-         * SEC-01 修复：已移除静态 YAML token 映射。所有管理端认证必须
-         * 通过 AdminAuthService 管理的、基于数据库的会话完成。保留该字段
-         * 只是为了吸收旧的 YAML 配置项，避免老配置绑定失败，
-         * 任何拦截器都不会再读取它。
-         */
+        /** 兼容旧 YAML 配置的空字段；已停用静态 token，认证统一走数据库会话（SEC-01）。 */
         private java.util.Map<String, String> tokens = new java.util.HashMap<>();
     }
 

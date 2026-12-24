@@ -1,16 +1,6 @@
 package com.fsd.dispatch.core;
 
-/**
- * 打分权重（§7.1 决策内核的"成本函数"入参）。
- *
- * <p>刻意做成不可变值对象而不是直接读 {@code @ConfigurationProperties} bean：档案表覆盖、YAML 默认、
- * 灰度解析都在外层完成，内核只吃一份确定的权重，这样离线回放与影子对照才可复现。
- *
- * @param priorityHighFactor      高优先级订单的总分系数（越小越优先被选中）
- * @param priorityLowFactor       低优先级订单的总分系数
- * @param peakSocDamping          高峰时段对 SOC 惩罚的阻尼系数
- * @param pluggedBonusFalloffMetres 停车位奖励的距离衰减长度
- */
+/** 不可变打分权重：外层完成档案覆盖、YAML 默认与灰度解析，内核只吃确定权重以保证离线回放可复现。 */
 public record DecisionWeights(double weightDistance,
                               double weightSocMargin,
                               double weightPluggedStandbyBonus,

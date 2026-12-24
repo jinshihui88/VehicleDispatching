@@ -53,7 +53,8 @@ public class RoadSegmentEntity {
     /** 道路等级：HIGHWAY/ARTERIAL/SECONDARY/SERVICE_ROAD/PEDESTRIAN/FIRE_LANE */
     private String roadClass;
 
-    /** 通行语义：DRIVABLE/PEDESTRIAN_ONLY/SERVICE_ONLY/RESTRICTED/BLOCKED/NO_STOP/LOADING_ONLY/CHARGING_ACCESS */
+    /** 通行语义：DRIVABLE/PEDESTRIAN_ONLY/SERVICE_ONLY/RESTRICTED/
+     * BLOCKED/NO_STOP/LOADING_ONLY/CHARGING_ACCESS */
     private String accessState;
 
     /** 道路中心线 GeoJSON LineString（GCJ-02），NULL 表示用 from/to 节点连线 */

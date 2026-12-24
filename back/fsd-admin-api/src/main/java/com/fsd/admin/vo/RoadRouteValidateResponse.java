@@ -5,32 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 
 /**
- * 路线校验响应（V43 增强：路线图 §7.2 结果契约）。
- *
- * <p>新增字段：
- * <ul>
- *   <li>{@code routeId} — 路线唯一标识</li>
- *   <li>{@code mapVersion} — 规划时使用的地图版本</li>
- *   <li>{@code source} — 路线来源：AMAP/LOCAL_GRAPH/STRAIGHT_LINE</li>
- *   <li>{@code routeMode} — REAL_ROAD / STRAIGHT_LINE</li>
- *   <li>{@code nodePath} — 节点编码路径</li>
- *   <li>{@code segmentPath} — 路段编码路径</li>
- *   <li>{@code polyline} — GCJ-02 坐标点列表</li>
- *   <li>{@code snapDistanceMeters} — 起终点吸附距离</li>
- *   <li>{@code maxOffRoadMeters} — 最大离路距离</li>
- *   <li>{@code crossesRestrictedZone} — 是否穿越受限区</li>
- *   <li>{@code vehicleFit} — 车辆 profile 是否适配</li>
- *   <li>{@code collisionChecked} — 是否经过碰撞校验</li>
- *   <li>{@code reservationStatus} — 服务位/充电桩预约状态</li>
- *   <li>{@code invalid} — 是否不可执行</li>
- *   <li>{@code unreachableReason} — 不可达原因编码</li>
- *   <li>{@code unreachableDetail} — 不可达原因详情</li>
- *   <li>{@code totalLengthMeters} — 路线总长（米）</li>
- *   <li>{@code estimatedTravelSeconds} — 预计行驶时间（秒）</li>
- *   <li>{@code waitingSeconds} — 等待时间（秒）</li>
- *   <li>{@code chargingSeconds} — 充电时间（秒）</li>
- *   <li>{@code riskPoints} — 风险点列表</li>
- * </ul>
+ * 路线校验响应：路线标识/地图版本/来源（AMAP/LOCAL_GRAPH/STRAIGHT_LINE）、节点与路段路径、
+ * GCJ-02 折线、吸附与离路距离、车辆适配与碰撞校验、预约状态、不可达原因及耗时/风险点。
  */
 @Data
 @Builder

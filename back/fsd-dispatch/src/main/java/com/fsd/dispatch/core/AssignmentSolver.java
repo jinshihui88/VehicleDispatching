@@ -3,17 +3,9 @@ package com.fsd.dispatch.core;
 import java.util.Arrays;
 
 /**
- * 矩形指派问题的匈牙利求解器（§2.3「成本矩阵 + 匈牙利」撮合内核）。
- *
- * <p>纯函数、无 Spring 依赖，落 {@code com.fsd.dispatch.core} 由 {@code DecisionCorePurityTest} 守住。
- * 原先只活在 {@code sim.ScenarioBench} 里（实验台私有），这里抽出来是为了让「批量撮合」这个能力
- * 有一个离线可回放、可单测、可被将来生产批量入口直接复用的单一实现，而不是仿真器和生产各写一份。
- *
- * <p>实现取自 e-maxx 的势函数版本，返回每行分到的列下标。
- *
- * <p><b>入参约定</b>：{@code cost} 非空、各行等长，且 {@code rows <= cols}（行多于列时由调用方先转置，
- * 使"被分配的一方"始终是列）。不可行对用<b>有限大数</b>（如 {@code 1e12}）挡，而不是 {@code POSITIVE_INFINITY} ——
- * 无限会让"行多列少"时的可行度判定失真，也拿不到"这行根本没配上"的信号；求解后由调用方按阈值剔除。
+ * 矩形指派问题的匈牙利求解器（势函数版，纯函数、无 Spring 依赖）。
+ * 入参约定：cost 非空、各行等长且 rows ≤ cols（行多于列由调用方转置）；
+ * 不可行对用有限大数（如 1e12）挡，不用 POSITIVE_INFINITY，求解后由调用方按阈值剔除。
  */
 public final class AssignmentSolver {
 

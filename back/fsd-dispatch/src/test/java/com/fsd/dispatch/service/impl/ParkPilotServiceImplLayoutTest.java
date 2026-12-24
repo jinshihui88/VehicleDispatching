@@ -26,12 +26,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/**
- * `/park/layout` 的车位层来自哪张表（路线图 §16.11①）。
- *
- * <p>这条门看着小，但它守的是"车为什么看起来乱停"：真 35 个待命位一直躺在 {@code t_parking_slot} 里，
- * 而响应给的是 {@code application.yml} 的 P1..P6 —— 那组是老示意图像素坐标，画到现役画布上就是错的。
- */
+/** /park/layout 车位层须来自 t_parking_slot 而非 yml 老示意图像素坐标。 */
 @ExtendWith(MockitoExtension.class)
 class ParkPilotServiceImplLayoutTest {
 

@@ -19,12 +19,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- * 三阶段晋级路由器（§2.2）的行为断言。
- *
- * <p>钉住的是三条"做错了不会报错、只会静默改错"的性质：SHADOW 不得改变结果、分桶必须稳定、
- * 挑战者抛错必须回落在位策略。
- */
+/** 晋级路由器行为断言：SHADOW 不改变结果、分桶稳定、挑战者抛错回落在位策略。 */
 class DecisionPolicyRouterTest {
 
     private static final DecisionWeights WEIGHTS = new DecisionWeights(

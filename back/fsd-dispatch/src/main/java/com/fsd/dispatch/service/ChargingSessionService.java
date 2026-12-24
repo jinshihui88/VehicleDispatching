@@ -12,12 +12,7 @@ public interface ChargingSessionService {
 
     Optional<ChargingSessionEntity> findActiveByVehicle(Long vehicleId);
 
-    /**
-     * 预测未来一段时间内的充电需求
-     * @param parkId 园区ID
-     * @param lookaheadMinutes 预测时间窗口（分钟）
-     * @return 预计需要充电的车辆数
-     */
+    /** 预测未来 lookaheadMinutes 分钟内需要充电的车辆数。 */
     int predictChargingDemand(Long parkId, int lookaheadMinutes);
 
     /**
@@ -34,24 +29,9 @@ public interface ChargingSessionService {
      */
     List<Long> getChargingQueue(Long parkId);
 
-    /**
-     * ALG-04 fix: estimate the shortest distance (meters) from the given geo coordinate
-     * to the nearest free charging pile. Used by dispatch vehicle assignment to ensure
-     * the SOC chain calculation includes the return-to-charger trip.
-     *
-     * @param parkId 园区ID（reserved for future per-park scoping）
-     * @param fromLng 起点经度
-     * @param fromLat 起点纬度
-     * @return 到最近空闲充电桩的距离（米），无可用桩时返回 {@link Double#MAX_VALUE}
-     */
+    /** 到最近空闲充电桩的距离（米）；无可用桩返回 {@link Double#MAX_VALUE}，供 SOC 全链路计算。 */
     double estimateDistanceToNearestChargingPile(Long parkId, java.math.BigDecimal fromLng, java.math.BigDecimal fromLat);
 
-    /**
-     * ALG-10 fix: scan for ACTIVE charging sessions whose start time exceeds the
-     * configured timeout and mark them TIMED_OUT. The associated vehicles are
-     * released back to IDLE so they can be re-dispatched or sent to another pile.
-     *
-     * @return number of sessions timed out
-     */
+    /** 将超时未完成的 ACTIVE 充电会话标为 TIMED_OUT 并释放车辆为 IDLE；返回超时会话数。 */
     int timeoutStaleChargingSessions();
 }

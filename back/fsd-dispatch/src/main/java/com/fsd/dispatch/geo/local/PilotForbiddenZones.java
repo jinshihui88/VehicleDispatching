@@ -25,14 +25,7 @@ public final class PilotForbiddenZones {
     public static final List<GeoPoint> SERVICE_YARD = block(
             121.076500, 31.962100, 121.078000, 31.962600);
 
-    /**
-     * 道路网格之间的建筑块（按 V37 五大配送分区布局）：
-     * - CORE-SOUTH 南排门市：2 块（西/中）
-     * - CORE-NORTH 北排仓库：2 块（西/中）
-     * - HUB 代发仓集散区：1 块（大型仓）
-     * - EAST 东排代拿仓：1 块
-     * - EXPRESS 快递接驳区：1 块（西北角快递网点）
-     */
+    /** 道路网格间的建筑块（按 V37 五大配送分区）：CORE-SOUTH/CORE-NORTH 各 2 块、HUB/EAST/EXPRESS 各 1 块。 */
     public static final List<List<GeoPoint>> BUILDING_BLOCKS = List.of(
             // CORE-SOUTH 南排门市建筑（西块）
             cell(121.072862, 121.074980, 31.960826, 31.961797),

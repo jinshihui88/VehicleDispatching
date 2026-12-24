@@ -9,12 +9,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.springframework.stereotype.Component;
 
-/**
- * SSE 实时连接与 ticket 指标（路线图 4.1）。
- *
- * <p>覆盖：活跃/峰值/配置上限连接数、建立成功、拒绝（含超限）、断开原因分类、
- * 重连次数，以及 ticket 签发/消费/失效。</p>
- */
+/** SSE 连接与 ticket 指标：活跃/峰值/上限连接数、建立/拒绝/断开原因、重连及 ticket 签发/消费/失效。 */
 @Component
 public class AdminSseMetrics {
 

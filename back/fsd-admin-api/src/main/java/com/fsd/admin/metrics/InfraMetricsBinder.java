@@ -11,14 +11,7 @@ import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-/**
- * 基础设施 Prometheus 指标绑定（路线图 Phase 5）。
- *
- * <ul>
- *   <li>RabbitMQ：各业务队列积压深度 gauge（vehicledispatching.rabbitmq.queue.backlog）；</li>
- *   <li>Redis：可用性（0/1）与最近一次 ping 延迟；</li>
- * </ul>
- */
+/** 基础设施指标：RabbitMQ 队列积压、Redis 可用性与 ping 延迟。 */
 @Component
 public class InfraMetricsBinder {
 

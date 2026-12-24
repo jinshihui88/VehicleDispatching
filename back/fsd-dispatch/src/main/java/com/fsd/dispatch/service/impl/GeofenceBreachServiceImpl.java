@@ -81,13 +81,7 @@ public class GeofenceBreachServiceImpl implements GeofenceBreachService {
         }
     }
 
-    /**
-     * 只监控"真判据围栏"：可派单服务区（L1_CORE）与管制区（SAFETY_RESTRICTED）。
-     *
-     * <p>展示包络（{@code DEFAULT-BOUNDARY}，实测 4.74 km²）必须排除 —— 受理范围是 47.18 km²，
-     * 拿包络判"驶出"会把在合法服务区内正常跑的车源源不断写成 GEOFENCE_EXIT 异常
-     * （生产 2026-09-25 仍在产生，且与受理判据自相矛盾：那边明确不吃这层）。
-     */
+    /** 只监控真判据围栏（L1_CORE 可派服务区、SAFETY_RESTRICTED 管制区）；排除展示包络 DEFAULT-BOUNDARY 以免误报 GEOFENCE_EXIT。 */
     private static boolean monitoredForBreach(ParkGeofenceEntity fence) {
         String scope = ParkGeofenceEntity.scopeCode(fence);
         return ParkGeofenceEntity.SCOPE_L1_CORE.equals(scope)

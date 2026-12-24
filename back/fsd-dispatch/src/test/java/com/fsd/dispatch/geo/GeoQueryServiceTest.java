@@ -24,14 +24,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/**
- * GEO-PG Java 侧接线测试（GEO-PG）。
- *
- * <p><b>这里不重复证明 PostGIS 与 Java 手算的等价性</b>——那是
- * {@code geo-py/tests/test_java_parity.py} 的职责：它在每张真实围栏的外接矩形上
- * 跑 60x60 网格逐点比对 {@code ST_Contains} 与 {@code GeoPolygonUtils.contains}。
- * 本测试只证明<b>接线行为</b>：开关关时不发请求、开关开但服务挂时能降级、降级结果正确。
- */
+/** GEO-PG Java 侧接线测试：只验证开关关不发请求、服务挂能降级且结果正确；PostGIS 与手算等价性由 geo-py/tests/test_java_parity.py 负责。 */
 @ExtendWith(MockitoExtension.class)
 class GeoQueryServiceTest {
 

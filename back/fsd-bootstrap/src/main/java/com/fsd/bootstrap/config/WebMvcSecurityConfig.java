@@ -7,14 +7,7 @@ import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-/**
- * Web MVC 安全相关配置。
- *
- * <p>把三个鉴权拦截器按路径前缀注册到 Spring MVC，并根据
- * {@code fsd.security.cors.allowed-origins} 配置跨域规则：
- * 开放接口 → {@code /api/open/**}，车端网关 → {@code /api/vehicle-gateway/**}，
- * 管理端 → {@code /api/admin/**}。CORS 未配置白名单时不注册任何跨域映射。
- */
+/** Web MVC 安全配置：按路径注册三个鉴权拦截器，并按 fsd.security.cors.allowed-origins 配置 CORS（未配置则不注册）。 */
 @Configuration
 public class WebMvcSecurityConfig implements WebMvcConfigurer {
 
@@ -25,13 +18,7 @@ public class WebMvcSecurityConfig implements WebMvcConfigurer {
     @Value("${fsd.security.cors.allowed-origins:}")
     private String allowedOrigins;
 
-    /**
-     * 构造注入三个鉴权拦截器。
-     *
-     * @param adminAuthInterceptor          管理端接口鉴权拦截器
-     * @param vehicleGatewayAuthInterceptor 车端网关接口鉴权拦截器
-     * @param openApiAuthInterceptor        开放接口鉴权与限流拦截器
-     */
+    /** 注入三个鉴权拦截器。 */
     public WebMvcSecurityConfig(AdminAuthInterceptor adminAuthInterceptor,
                                 VehicleGatewayAuthInterceptor vehicleGatewayAuthInterceptor,
                                 OpenApiAuthInterceptor openApiAuthInterceptor) {
@@ -40,14 +27,7 @@ public class WebMvcSecurityConfig implements WebMvcConfigurer {
         this.openApiAuthInterceptor = openApiAuthInterceptor;
     }
 
-    /**
-     * 按路径前缀注册三个鉴权拦截器。
-     *
-     * <p>各拦截器只作用于自己的路径范围，互不重叠：
-     * {@code /api/open/**}、{@code /api/vehicle-gateway/**}、{@code /api/admin/**}。
-     *
-     * @param registry Spring MVC 拦截器注册表
-     */
+    /** 按路径前缀注册三个互不重叠的鉴权拦截器：/api/open/**、/api/vehicle-gateway/**、/api/admin/**。 */
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(openApiAuthInterceptor)
@@ -58,15 +38,7 @@ public class WebMvcSecurityConfig implements WebMvcConfigurer {
                 .addPathPatterns("/api/admin/**");
     }
 
-    /**
-     * 注册跨域（CORS）规则。
-     *
-     * <p>从 {@code fsd.security.cors.allowed-origins} 读取逗号分隔的来源白名单；
-     * 为空或全是空白项时不注册任何跨域映射。配置了白名单时，对 {@code /api/**}
-     * 允许指定来源携带凭据访问，允许的请求头覆盖管理端、开放接口、车端网关与移动端下单的鉴权头。
-     *
-     * @param registry Spring MVC 跨域规则注册表
-     */
+    /** 注册 CORS：白名单来自 fsd.security.cors.allowed-origins，为空则不注册；对 /api/** 允许携带凭据访问。 */
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         String[] origins = (allowedOrigins == null || allowedOrigins.isBlank())

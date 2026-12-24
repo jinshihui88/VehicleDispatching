@@ -6,12 +6,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * 站点补能需求预测读取入口（ALG-FC）。
- *
- * <p>数据由离线脚本（scripts/ml/energy_demand_forecast.py）训练并导入 t_energy_forecast。
- * 本服务只读，且当预测缺失/超期时所有判断退化为"无压力"，不影响安全相关的补能决策。
- */
+/** 补能需求预测只读入口（离线脚本写入 t_energy_forecast）：预测缺失/超期时退化为"无压力"，不影响补能安全决策。 */
 public interface EnergyForecastService {
 
     /** 预测读取是否开启（配置开关）。 */
@@ -23,37 +18,13 @@ public interface EnergyForecastService {
     /** 园区当前小时的最大到站压力（各站 pressureP95 取最大）；无数据返回 0。 */
     double parkPressure(LocalDate date, Long parkId);
 
-    /**
-     * 解析"为什么这个 0 是 0"——把退化原因从 {@link #parkPressure} 的 0 里拆出来。
-     *
-     * <p>{@code parkPressure} 在开关关闭、没有行、没有当前小时、已超期四种情形下都返回 0，
-     * 运维上无法区分"补能确实空闲"与"日作业没跑"。本方法是这个区分在本仓的**唯一权威口径**，
-     * 也是路线图 M4 第 3 条要求的可观测事件的数据来源。
-     */
+    /** 解析 parkPressure 返回 0 的具体原因（开关关闭/无行/无当前小时/已超期），区分"空闲"与"日作业没跑"。 */
     ForecastStatus parkForecastStatus(LocalDate date, Long parkId);
 
-    /**
-     * 是否应因补能高峰而推迟返充。
-     *
-     * <p>安全优先：SOC 距离临界阈值不足 {@code deferMarginSoc} 时永不推迟。
-     * 无预测数据时返回 false（等价于既有纯阈值策略）。
-     *
-     * <p>返回 false 的原因分两类且**必须可观测**：SOC 已在临界余量内（安全侧，不该报警），
-     * 以及预测不可用（{@link ForecastAvailability} 非 {@code FRESH}，日作业没跑就属于这一类，
-     * 由 {@code EnergyForecastMetrics} 记计数器并限速打 WARN）。
-     */
+    /** 是否因补能高峰推迟返充：SOC 距临界不足 deferMarginSoc 或无预测数据时永不推迟；退化原因由 EnergyForecastMetrics 可观测。 */
     boolean shouldDeferReturnToCharge(LocalDate date, Long parkId, Integer batteryLevel);
 
-    /**
-     * 园区内各站点的 24 小时需求剖面（供管理端可视化）。
-     *
-     * <p>与 {@link #currentHourForecast} 的差异：**不做"当前小时"过滤**，返回当天全部小时。
-     * 同一小时存在多个 {@code model_version} 时取 {@code generatedAt} 最新的那条，
-     * 与派单侧的解析口径一致。
-     *
-     * <p>数据是否超期由 {@link StationHourlyProfile#stale()} 标出而**不隐藏**：
-     * 前端需要如实区分"有预测且在有效期"与"有行但已失效（服务已回退纯阈值策略）"。
-     */
+    /** 园区各站点 24 小时需求剖面（管理端）：不过滤当前小时，同小时多版本取 generatedAt 最新；超期由 stale() 标出而不隐藏。 */
     List<StationHourlyProfile> parkHourlyProfiles(LocalDate date, Long parkId);
 
     /** 预测可用的五种口径之一；顺序即诊断顺序，见 {@link #parkForecastStatus}。 */
@@ -70,15 +41,7 @@ public interface EnergyForecastService {
         FRESH
     }
 
-    /**
-     * 一次预测可用性解析的结果。
-     *
-     * @param rowsForDate       当天该园区的行数（未经有效期与小时过滤）
-     * @param rowsForHour       其中属于当前小时且在有效期内的行数，即真正参与 {@code pressure} 的行数
-     * @param newestGeneratedAt 当天最新一行的生成时间；{@code null} = 日作业从未成功落库或该行未写时间戳
-     * @param pressure          与 {@link #parkPressure} 同口径的压力值（退化时为 0）
-     * @param dayMedianPressure 当天"逐小时园区压力"的中位数，用来判断剖面有没有高峰可言
-     */
+    /** 预测可用性解析结果：当天行数、当前小时有效行数、最新生成时间、压力值与当日逐小时压力中位数。 */
     record ForecastStatus(ForecastAvailability availability,
                           Long parkId,
                           LocalDate forecastDate,
@@ -94,12 +57,7 @@ public interface EnergyForecastService {
             return availability == ForecastAvailability.FRESH;
         }
 
-        /**
-         * 当前小时相对当日中位的 prominence。
-         *
-         * <p>中位为 0 而当前小时非 0 时返回 {@code +∞}：那不是"没有高峰"，那是最尖锐的高峰
-         * （一天里大多数小时根本到不了站）。中位与当前小时都为 0 时才退化成 1。
-         */
+        /** 当前小时相对当日中位的 prominence：中位为 0 而当前非 0 返回 +∞（最尖锐高峰）；两者皆 0 返回 1。 */
         public double peakRatio() {
             if (dayMedianPressure <= 0D) {
                 return pressure > 0D ? Double.POSITIVE_INFINITY : 1D;
@@ -157,15 +115,7 @@ public interface EnergyForecastService {
                                 List<HourlyDemandPoint> hours) {
     }
 
-    /**
-     * 单站补能需求预测。
-     *
-     * @param demandP50    需求中位数（次/小时）
-     * @param demandP90    需求 P90 上界（次/小时）
-     * @param pressureP95  滑动窗口 P95 到站压力峰值
-     * @param sampleCount  训练样本数
-     * @param modelVersion 模型版本标识
-     */
+    /** 单站补能需求预测：demandP50/P90（次/小时）、滑动窗口 P95 压力峰值、样本数与模型版本。 */
     record StationDemandForecast(Long parkId,
                                  Long stationId,
                                  String stationCode,

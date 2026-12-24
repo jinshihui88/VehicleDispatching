@@ -4,18 +4,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 /**
- * 决策策略晋级开关（§2.2）。
- *
- * <p>三阶段的语义差别不是"用不用新策略"，而是**新策略有没有资格改变线上结果**：
- * <ul>
- *   <li>{@code OFF}：挑战者策略完全不参与，连计算都不做（默认值，行为与本开关引入前一致）；</li>
- *   <li>{@code SHADOW}：在位策略决定结果，挑战者对同一份入参再算一遍，只记录一致率与 regret；</li>
- *   <li>{@code GRAY}：按稳定分桶把一部分单交给挑战者，其余仍在位策略；</li>
- *   <li>{@code PRIMARY}：挑战者接管，只允许在 SHADOW + GRAY 数字达标后设置。</li>
- * </ul>
- *
- * <p>{@code mode} 与 {@code grayPercent} 可经管理端运行时覆盖（{@code DecisionPolicyRouter} 持有 volatile 覆盖值），
- * §2.2 要求"回退开关必须一分钟内可切"，而重启后端远超这个时间。
+ * 决策策略晋级开关：OFF（不计算）/ SHADOW（仅记录一致率与 regret）/ GRAY（按稳定分桶放量）/ PRIMARY（接管）。
+ * mode 与 grayPercent 支持管理端运行期覆盖（{@code DecisionPolicyRouter} volatile 字段），一分钟内可回退。
  */
 @Component
 @ConfigurationProperties(prefix = "fsd.dispatch.policy")

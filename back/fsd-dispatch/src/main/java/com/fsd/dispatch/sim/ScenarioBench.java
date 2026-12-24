@@ -17,19 +17,8 @@ import java.util.Set;
 import java.util.TreeMap;
 
 /**
- * 仿真实验台（§5 / M3）。
- *
- * <p>为什么要它：仓库里没有真车（§0.2 车辆表只有 3 台仿真车、遥测停在 2026-08-22），
- * 所以任何"算法改进有没有收益"的说法只能来自可复现的仿真；而 §0.1 已经证明单次压测点值
- * 的方差大到不能当证据（同一配置两次 P95 差近 2 倍）。这里给出的是：固定种子、N 次重复、
- * 带置信区间的指标表 + 事后最优基线。
- *
- * <p>决策用的是生产同一份 {@link com.fsd.dispatch.core.RulePolicy}（纯函数、无 Spring），
- * 所以这里测到的差异就是算法差异，不是两套实现的差异。
- *
- * <p><b>模型是简化的</b>，所有简化都写进 {@link #assumptions()} 并随报告一起落盘：
- * 直线距离 × 绕行系数、固定服务时长、充电线性、无路口冲突。它用来比较策略之间的相对差异，
- * 不用来宣称绝对数值。
+ * 仿真实验台：固定种子、N 次重复、带置信区间比较策略相对差异（简化模型见 {@link #assumptions()}，不用于宣称绝对数值）。
+ * 决策复用生产同一份 {@link com.fsd.dispatch.core.RulePolicy}（纯函数、无 Spring）。
  */
 public final class ScenarioBench {
 
@@ -80,14 +69,7 @@ public final class ScenarioBench {
     public record Station(String code, double x, double y) {
     }
 
-    /**
-     * 需求的时间结构。默认 FLAT 是齐次泊松 —— 那种"小时之间的差异"只是抽样噪声，
-     * 不能当峰谷用（§5 第 1 条的"时段分布"缺的就是这个）。
-     *
-     * @param peakStartHour 高峰起始小时（含），按仿真时钟从 0 计
-     * @param peakEndHour   高峰结束小时（不含）
-     * @param multiplier    高峰时段的到达强度倍数
-     */
+    /** 需求时间结构：FLAT 为齐次泊松（小时差异只是抽样噪声）；peakStartHour 含、peakEndHour 不含、multiplier 为高峰强度倍数。 */
     public record ArrivalProfile(int peakStartHour, int peakEndHour, double multiplier) {
 
         public static final ArrivalProfile FLAT = new ArrivalProfile(0, 0, 1.0D);
@@ -155,30 +137,12 @@ public final class ScenarioBench {
          */
         public static final String ROAD_GRAPH_OSM_EXPANDED = "osm-expanded-2026-09-21/91n-113e-24354m";
 
-        /**
-         * "能耗真正成为约束"的班次时长 = 8 小时。
-         *
-         * <p>依据 §1.1-b：真车能耗下 M 档单车产能 3.93 单/小时，一趟 1,704 m 耗 0.95% SOC
-         * ⇒ 把 70 个可用点耗完要 ≈ 74 趟 ≈ 19 小时<b>连续</b>跑；给 8 小时班次 + 20 台车（含空闲与排队）
-         * 后，顺势补能那一档才开始真的抢到桩。这个数是<b>场景设定</b>不是实测班次，
-         * 用它只为"让补能链路可观测"，不为模仿真实排班。
-         */
+        /** 能耗成为约束的班次时长 8 小时（场景设定，非实测排班）：配合 20 台车使顺势补能开始抢桩，让补能链路可观测。 */
         public static final int ENERGY_BINDING_HORIZON_MINUTES = 480;
 
         /**
-         * §1.3 近场档的默认场景：20 台车 / 56 单每小时 / 2 小时 / 6 桩，范围取现役派单围栏外接框。
-         *
-         * <p>能耗与充电时长两个常数按<b>真车新石器 L4 规格</b>取值（§1.1-b 口径，本人 2026-09-23 提供：
-         * 满载 ≈180 km、一次充电约 2 h）：
-         * <ul>
-         *   <li>{@code busyDrainMetersPerPercent = 1800} —— 180 km ÷ 100%，与
-         *       {@code FleetEnergyProperties} 默认值逐字一致。旧值 150（= 满电 15 km）差 12 倍，
-         *       是 §13.72 撤掉那批产能结论的根因，不得调回。</li>
-         *   <li>{@code chargeSeconds = 7200} —— 本字段语义是"补满一个 SOC 工作带（20→90，70 个点）"
-         *       的时长。取 7,200 s 是沿用 §1.1-b 的保守折算：<b>把"一次 2 h 充电"整笔摊给这 70 个点</b>
-         *       （等价于按 0→100 充满 2 h、再按比例只给 70 个点用 ⇒ 5,040 s，比这里乐观 30%）。
-         *       真车充电曲线没有实测数据（§0.2），所以这是**假设**，不是标定值。</li>
-         * </ul>
+         * 近场默认场景：20 车 / 56 单每小时 / 2h / 6 桩。能耗按真车 L4 规格（1800m/1%），
+         * chargeSeconds=7200 为一次 2h 充电摊给 20→90 共 70 个点的保守假设（非标定值）。
          */
         public static Config mTier(long seed) {
             return new Config("M", ROAD_GRAPH_OSM_EXPANDED, 20, 56, 120, 12, seed, 30, 20, 90,
@@ -188,12 +152,7 @@ public final class ScenarioBench {
                     List.of(), PileChoice.NEAREST_FREE, ChargeCurve.LINEAR);
         }
 
-        /**
-         * M6 用：OD 落在库内真实站点上（当前 2 取货 + 4 送货，§1.8 那 4 个还没进库）。
-         *
-         * @param skew 热区强度（Zipf 指数，0 = 各站点等可能）。这是**假设参数**，不是实测：
-         *             仓库里没有真车真单（§0.2），所以"热区有多热"只能作为情景设定并随报告声明。
-         */
+        /** M6 用：OD 落在库内真实站点（2 取货 + 4 送货）；skew 为 Zipf 热区强度（0=等可能，情景假设非实测）。 */
         public Config withStationDemand(double skew) {
             return copy(b -> b.demand = new Demand(Demand.ZJF_STATIONS.pickups(), Demand.ZJF_STATIONS.dropoffs(), skew));
         }
@@ -211,12 +170,7 @@ public final class ScenarioBench {
             });
         }
 
-        /**
-         * 补能选址策略。
-         *
-         * <p>只在 {@link Config#chargeLayout()} 非空时生效 —— 现行默认没有"桩位在哪"这个量，
-         * 车在原地瞬间开始充电（teleport），任何选址都无从谈起。
-         */
+        /** 补能选址策略：仅 chargeLayout() 非空时生效，否则车原地瞬间充电（teleport），选址无意义。 */
         public enum PileChoice {
             /** 最近空闲桩：只看开过去多远。 */
             NEAREST_FREE,
@@ -273,12 +227,7 @@ public final class ScenarioBench {
             return copy(b -> b.busyDrainMetersPerPercent = metresPerPercent);
         }
 
-        /**
-         * 打开"开去充电"这一腿。传入空列表即回到现行 teleport 语义（历史基线因此仍可复现）。
-         *
-         * <p>{@code cfg.chargeSlots()} 在布局模式下不再独立生效：总桩位数由布局各点相加决定，
-         * 二者不一致时 {@link Config#validate()} 直接拒绝，避免跑出对不上账的对照。
-         */
+        /** 打开"开去充电"腿；空列表回到 teleport 基线。布局模式下 chargeSlots() 不再独立生效，不一致由 Config#validate() 拒绝。 */
         public Config withChargeLayout(List<ChargePoint> layout, PileChoice choice) {
             return copy(b -> {
                 b.chargeLayout = List.copyOf(layout);
@@ -287,17 +236,8 @@ public final class ScenarioBench {
         }
 
         /**
-         * 充电曲线的**形状**参数（M4「充电曲线分段」）。
-         *
-         * <p>现役模型是线性的：`chargeSeconds ×（90 − SOC）/（90 − 20）`，M 档默认 chargeSeconds=7,200 s
-         * （真车一次约 2 h），即"最深一次补能 2 小时"，每 1% 花的时间一样。真实锂电在 SOC 高了之后会转恒压、
-         * 电流下降，所以尾部更慢 —— 尾部慢意味着**同一根桩被占更久**，直接打在"6 根桩"这个硬上限上。
-         *
-         * <p>本参数只做**敏感性**，不做拟合：仓库里没有真车真充电曲线数据（§0.2），
-         * 拐点与倍率都是情景设定，必须随报告声明（与 §9 对能耗的那条纪律同一口径）。
-         *
-         * @param kneeSoc       拐点：SOC 高于这个值进入慢充段（{@code ≥ 目标 SOC} 即完全等价于线性）
-         * @param taperDivisor  慢充段的速率分母（2 = 慢一倍）。必须 ≥ 1。
+         * 充电曲线形状参数（敏感性分析，非拟合）：线性基线 chargeSeconds×(90−SOC)/70，
+         * kneeSoc 为转入慢充的拐点（≥目标 SOC 即等价线性），taperDivisor 为慢充速率分母（≥1）。
          */
         public record ChargeCurve(double kneeSoc, double taperDivisor) {
 
@@ -372,14 +312,7 @@ public final class ScenarioBench {
             return copy(b -> b.repeats = n);
         }
 
-        /**
-         * 改仿真时长（分钟）。真车能耗下这个旋钮会改变**结论的含义**，所以必须显式用：
-         * 默认 2 小时窗口恰好等于一次补能的时长（{@code chargeSeconds = 7,200 s}），而初始 SOC 铺在
-         * [20,100] ⇒ 短窗里看到的补能行为由"开局谁低电"决定，不由能耗决定（实测同一短窗
-         * `NEVER` 比 `OPPORTUNISTIC` 高 5.82pp，而 8 小时稳态下两者差 0.98pp 且 CI 跨 0）。
-         * 要问"电/桩位/补能时机值多少"，用 {@link Config#ENERGY_BINDING_HORIZON_MINUTES}；
-         * 沿用 2 小时窗口的报告必须在标题里写清窗口（§13.77 的引用限定）。
-         */
+        /** 改仿真时长（分钟）：默认 2h 窗口结论受开局 SOC 主导，评估电/桩位/补能时机应用 ENERGY_BINDING_HORIZON_MINUTES（8h）。 */
         public Config withHorizon(int minutes) {
             return copy(b -> b.horizonMinutes = minutes);
         }
@@ -521,17 +454,10 @@ public final class ScenarioBench {
     }
 
     /**
-     * 单次运行的结果。所有比率都对"到达的全部订单"取分母，不悄悄丢样本。
-     *
-     * @param hindsightDistanceMeters 事后下界里程，**只累计被接下的单**（口径必须与实际里程一致，
-     *                                否则落空的单会把下界顶到实际值之上，regret 变成负数）
-     * @param chargeBlockedCarMinutes 空闲车想补能却没有空桩的"车·分钟"累计（§1.3 的桩位硬上限信号；
-     *                                排队等待是另一个指标，只统计必充那一支）
+     * 单次运行结果：比率均以到达的全部订单为分母；hindsightDistanceMeters 只累计被接下的单以保持口径一致，
+     * chargeBlockedCarMinutes 为想补能却无空桩的车·分钟累计。
      */
-    /** 灰度某一侧（按"这一单实际被哪个策略接走"归属）的订单级指标。
-     * 只含能归属到单的量：接驾与载货段里程；补能/充电是车队级成本，不进侧。
-     * 配对丢失（MATCH_LOST）同样按侧归属——它发生在"这单归谁"已定之后，是策略组合的真实代价。
-     */
+    /** 灰度某一侧的订单级指标：只含接驾/载货段里程与 MATCH_LOST，补能/充电属车队级成本不进侧。 */
     public record SideStat(String policyId,
                            int served,
                            int pairingLost,
@@ -941,12 +867,7 @@ public final class ScenarioBench {
         return out;
     }
 
-    /**
-     * 配对对照：两套配置跑**同一串种子**，逐次相减后再取均值与置信区间。
-     *
-     * <p>为什么不各算各的 CI 再看是否重叠：同种子下两臂共享到达序列，配对差的方差远小于两臂独立，
-     * 不配对会把"确实有效应"误判成"分不出来"。判语规则：差的 95% CI 不跨过 0 才允许说有差异。
-     */
+    /** 配对对照：两套配置跑同一串种子，逐次相减后取均值与 95% CI（共享到达序列可大幅降方差）；CI 不跨 0 才判定有差异。 */
     public record PairedSummary(String metric, double armA, double armB, double diff,
                                 double low, double high, int n) {
 
@@ -1452,12 +1373,7 @@ public final class ScenarioBench {
             busyUntilTick = startTick + chargeTicks;
         }
 
-        /**
-         * 开去充电。单程是纯空驶（里程与电都要付），车最终落在桩位所在点；
-         * 排队与行驶按"先到桩、再在那儿等"取 max，不是相加 —— 否则会把同一段时间算两次。
-         *
-         * <p>无位置布局（teleport）下 travelMeters 恒为 0，本方法退化成 {@link #beginCharging}。
-         */
+        /** 开去充电：单程空驶，排队与行驶取 max（非相加）；无位置布局时 travelMeters=0，退化为 {@link #beginCharging}。 */
         void beginChargingAt(ChargingPool.Choice choice, int chargeTicks, int tick,
                              Config cfg, Config.ChargePoint point, boolean moveToPile) {
             double travelSeconds = choice.travelMeters() / (cfg.avgSpeedKmh() / 3.6D);
@@ -1482,14 +1398,8 @@ public final class ScenarioBench {
     }
 
     /**
-     * 桩位池，带"在哪充"这个空间维度。
-     *
-     * <p>布局为空时退化成历史上那个**无位置**的单点池：车在原地瞬间开始充电、行驶里程 0。
-     * 这样 §13.10 / §13.12 / §13.13 / §13.14 的既有基线仍可逐位复现 —— 补能行驶这一腿是本轮
-     * 才加进模型的，它的代价用一个开关来量化，而不是偷偷改掉所有历史数字。
-     *
-     * <p>给了布局就按各点坐标算单程距离，并由 {@link Config#pileChoice()} 决定去哪个点。
-     * 打分统一用**秒**：行驶秒与排队秒才能相加（把等待折成"等效米"是编出来的量纲）。
+     * 带位置的桩位池：布局为空时退化为无位置单点池（原地瞬间充电，历史基线可复现）；
+     * 给定布局按各点坐标算单程距离，由 Config#pileChoice() 选址，统一用秒打分。
      */
     private static final class ChargingPool {
 
@@ -1539,12 +1449,7 @@ public final class ScenarioBench {
             return best;
         }
 
-        /**
-         * 按策略挑一个点并占位。占位在**决策瞬间**就登记，所以同一 tick 里多台车不会抢同一个空位。
-         *
-         * @param allowQueue false = 只接受"现在就位"，全满则返回 {@code null}（顺势补能用它，
-         *                   避免把桩位预留给不紧急的补能 —— 与历史 `freeAt` 判据同义）
-         */
+        /** 按策略挑点并即时占位（同一 tick 不抢同空位）；allowQueue=false 时全满返回 null（顺势补能避免预留桩位）。 */
         Choice reserve(int tick, int chargeTicks, double fromX, double fromY,
                        Config cfg, boolean allowQueue) {
             int bestIndex = -1;
@@ -1916,13 +1821,7 @@ public final class ScenarioBench {
         return new Summary(name, mean, mean - half, mean + half, sd, v.length);
     }
 
-    /**
-     * 双侧 95% 的 t 分位数小表，**自变量是样本数 n、取 df = n-1**；n>=30 用正态近似 1.96。
-     *
-     * <p>2026-09-22 修：这张表在 n≥6 的整段一直写成了 t(df=n)（如 n=12 给 2.179 而 t(df=11)=2.201），
-     * 于是区间系统性偏窄 1%–5%。方向上是反保守的 —— 只会让"分不出来"的东西被说成"分得出来"。
-     * 已记录结论的分离幅度都远大于这个比例，判定未受影响（见 §13.22）。
-     */
+    /** 双侧 95% t 分位数小表（df=n−1，n≥30 用 1.96）；注意按 df=n−1 而非 df=n，否则区间偏窄 1%–5%。 */
     private static final Map<Integer, Double> T_975 = Map.ofEntries(
             Map.entry(2, 12.706), Map.entry(3, 4.303), Map.entry(4, 3.183), Map.entry(5, 2.776),
             Map.entry(6, 2.571), Map.entry(7, 2.447), Map.entry(8, 2.365), Map.entry(9, 2.306),

@@ -48,13 +48,7 @@ public class DispatchMessagingConfig {
         return new TopicExchange(DISPATCH_DLX, true, false);
     }
 
-    /**
-     * webhook 队列挂死信：投递失败的消息 nack(requeue=false) 后进 {@link #dispatchWebhookDeadLetterQueue()}。
-     *
-     * <p>注意这是**队列参数变更**：RabbitMQ 不允许用不同参数重声明已存在的队列（PRECONDITION_FAILED，
-     * 直接关通道）。已有环境部署时必须先删掉旧的 {@code fsd.dispatch.webhook.queue} 再启动，
-     * 队列里若还有未消费事件要先 purge 或迁移 —— 部署动作由本人执行，见路线图 §7.4。</p>
-     */
+    /** webhook 队列挂死信：nack(requeue=false) 后进 DLQ。部署旧环境须先删旧队列或 purge，否则参数变更触发 PRECONDITION_FAILED。 */
     @Bean
     public Queue dispatchWebhookQueue() {
         return QueueBuilder.durable(DISPATCH_WEBHOOK_QUEUE)

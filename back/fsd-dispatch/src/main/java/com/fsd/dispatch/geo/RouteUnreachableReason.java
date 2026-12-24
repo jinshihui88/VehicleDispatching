@@ -1,12 +1,6 @@
 package com.fsd.dispatch.geo;
 
-/**
- * Granular unreachable reason codes (P1-4).
- *
- * Used by {@link RoadRouteService}, {@link com.fsd.dispatch.service.ParkRoutePlannerService}
- * and the dispatch vehicle-assign flow to return *why* a route is not feasible,
- * rather than a generic "route failed" message.
- */
+/** 细粒度不可达原因码，供 {@link RoadRouteService} 与派选车链路返回具体原因，而非笼统的"路线失败"。 */
 public enum RouteUnreachableReason {
 
     /** Road network is empty — no nodes/segments for this park. */

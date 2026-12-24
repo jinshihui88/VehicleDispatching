@@ -23,12 +23,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- * W2-e：路线规划源换成现役 DB 路网之后的行为契约。
- *
- * <p>重点守两件事：① 沿真实几何的折线要带中间顶点；② **算不出来时必须返回 null**，
- * 绝不能给一条两端直线冒充"沿实路"—— 那正是路线图 §7 明令禁止的静默兜底。
- */
+/** DB 路网规划源契约：折线须带中间顶点；算不出来必须返回 null，禁止用两端直线冒充沿实路。 */
 class DbRoadGraphRouteServiceTest {
 
     private static final GeoPoint ORIGIN = new GeoPoint(bd("121.0800"), bd("31.9600"));

@@ -5,12 +5,7 @@ import java.util.List;
 import lombok.Builder;
 import lombok.Data;
 
-/**
- * P2-1 只读调度助手的运维简报。
- *
- * <p>只读边界：本 VO 与产出它的 {@code DispatchAssistantService} 没有任何写路径——
- * 助手可以汇总、解释、生成日报，但派车/重派/阈值修改是确定性操作，永远不进这里。
- */
+/** 只读调度助手运维简报：仅汇总与解释，不含派车/重派/阈值修改等写路径。 */
 @Data
 @Builder
 public class AdminAssistantBriefingResponse {

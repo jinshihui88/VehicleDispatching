@@ -5,25 +5,9 @@ import java.util.List;
 import lombok.Data;
 
 /**
- * 路线校验请求（V43 增强：路线图 §7.1 请求契约）。
- *
- * <p>新增字段：
- * <ul>
- *   <li>{@code parkId} — 园区ID，用于加载对应路网</li>
- *   <li>{@code mapVersion} — 地图数据版本编码</li>
- *   <li>{@code coordSystem} — 坐标系：GCJ02 / WGS84</li>
- *   <li>{@code originType} — 起点类型：VEHICLE_POSITION / SERVICE_POSITION / ROAD_NODE</li>
- *   <li>{@code destinationType} — 终点类型：PICKUP / DELIVERY / CHARGING / PARKING / SERVICE_POSITION</li>
- *   <li>{@code routeMode} — 路线模式：REAL_ROAD / STRAIGHT_LINE</li>
- *   <li>{@code allowStraightLine} — 是否允许直线回退（false=禁止，P0-3.1）</li>
- *   <li>{@code avoidBuilding} — 是否避让建筑物</li>
- *   <li>{@code avoidRiver} — 是否避让河道</li>
- *   <li>{@code avoidPedestrianZone} — 是否避让步行区</li>
- *   <li>{@code snapDistanceMeters} — 起终点吸附阈值（米）</li>
- *   <li>{@code vehicleId} — 车辆ID，用于加载 VehicleRoutingProfile</li>
- *   <li>{@code originAccessNodeCode} — 起点接入道路节点编码</li>
- *   <li>{@code destinationAccessNodeCode} — 终点接入道路节点编码</li>
- * </ul>
+ * 路线校验请求：园区路网、坐标系（GCJ02/WGS84）、起终点类型与接入节点、
+ * 路线模式（REAL_ROAD/STRAIGHT_LINE）、避让项、吸附阈值及车辆通行档案。
+ * allowStraightLine=false 时禁止直线回退。
  */
 @Data
 public class RoadRouteValidateRequest {

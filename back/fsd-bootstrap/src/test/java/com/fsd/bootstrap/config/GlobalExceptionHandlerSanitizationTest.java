@@ -9,12 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
-/**
- * 路线图 Phase 4：敏感字段不得出现在错误响应中。
- *
- * <p>未捕获异常统一返回固定文案（INTERNAL_ERROR），异常细节只进服务端日志；
- * BusinessException 仅透出业务码与业务消息，不携带堆栈或类名。</p>
- */
+/** 敏感字段不得出现在错误响应中：兜底固定 INTERNAL_ERROR，业务异常仅透出错误码与业务消息。 */
 class GlobalExceptionHandlerSanitizationTest {
 
     private final GlobalExceptionHandler handler = new GlobalExceptionHandler();

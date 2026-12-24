@@ -39,13 +39,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/**
- * `/admin/park/track` 的读模型门（路线图 §16.3 / §16.8）。
- *
- * <p>为什么值得单独立一个门：这是个**匿名可读**的端点（移动页没有 token），而它新引入了一个
- * 调用方可控的入参 {@code orderId}。匿名接口上任何"按 id 取一条"的能力都必须先证明
- * 它跨不了园区 —— 否则整园读法反而成了更安全的那一个。
- */
+/** /admin/park/track 读模型门：匿名端点上按 orderId 取一条不得跨园区。 */
 @ExtendWith(MockitoExtension.class)
 class ParkPilotServiceImplTrackTest {
 

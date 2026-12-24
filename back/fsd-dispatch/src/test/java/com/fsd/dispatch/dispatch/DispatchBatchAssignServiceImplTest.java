@@ -17,12 +17,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-/**
- * 批量撮合（§2.3）的矩阵与降级行为。
- *
- * <p>这里测的是"配对算法有没有比贪心拿到更好的总分配"，不是撮合收益的真实幅度 ——
- * 后者要在 M 档场景集上带置信区间地量，已由仿真实验台交付（《已完成工作记录》§13.13）。
- */
+/** 批量撮合矩阵与降级行为测试：验证分配是否优于贪心，不验证真实收益幅度（后者由仿真实验台带 CI 度量）。 */
 class DispatchBatchAssignServiceImplTest {
 
     private DispatchVehicleAssignService assignService;

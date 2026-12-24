@@ -15,19 +15,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 /**
- * W2-e：把"画线/仿真用的路线"接到**现役 DB 路网**上。
- *
- * <p>为什么需要这一层（§13.89）：{@link LocalPilotRoadGraphService} 是链式服务里高德失败后的那一跳，
- * 但它读的是 {@code data/pilot_osm_geo.json} 那 30 条折线 —— 实测 bbox 只有 3.195 km²，
- * 而服务范围是它的好几倍。结果就是范围外绝大多数位置拿到的是**空折线的 STRAIGHT_LINE**，
- * 地图上看是"没有线"，画出来是"穿楼直线"。而 446 节点那张真图（边折线已由 §13.90 带进
- * {@link com.fsd.dispatch.road.ParkRoadGraph}）从来没有被这条路径用过。
- *
- * <p>刻意只做"翻译"，不复制判据：可达性与寻路全部交给 {@link ParkRoutePlannerService}，
- * 与派单/受理用的是**同一个 A*、同一张图** ⇒ 不会出现"画出来能走、派单说不可达"这种两套尺子对不上。
- *
- * <p>拿不到结果时一律返回 {@code null}（而不是给一条直线）：调用方要能区分
- * "这条路我算不出来" 与 "这条路是直线"。§7 明令不许静默兜底成穿墙直线。
+ * 将画线/仿真路线接到现役 DB 路网：可达性与寻路全委托 {@link ParkRoutePlannerService}，与派单共用同一张图和 A*。
+ * 拿不到结果返回 null（不给直线），避免静默兜底成穿墙直线。
  */
 @Service
 public class DbRoadGraphRouteService {
@@ -100,12 +89,7 @@ public class DbRoadGraphRouteService {
         return new RoadRouteResult(line, pathMeters(line), RoadRouteSource.LOCAL_GRAPH);
     }
 
-    /**
-     * 交回调用方前先点名是哪一道闸拦的。
-     *
-     * <p>这里原来是**五条 null 出口全静音**，于是"live 上拿不到实路折线"这件事在日志里不存在，
-     * 只能靠读代码列四个候选猜（§13.98 就是那么卡的）。INFO 而不是 DEBUG：默认日志级别下要看得见。
-     */
+    /** 返回前点名拦下的那道闸并记 INFO 日志，避免多条 null 出口静默失败。 */
     private RoadRouteResult miss(String reason, GeoPoint origin, GeoPoint destination) {
         log.info("DB road graph declined route: reason={} {} -> {}", reason, origin, destination);
         return null;

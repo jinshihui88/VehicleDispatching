@@ -362,16 +362,8 @@ public class ChargingSessionServiceImpl implements ChargingSessionService {
             session.setEndTime(LocalDateTime.now());
             session.setRemark("ALG-10: timed out after " + timeoutMinutes + " minutes");
             chargingSessionMapper.updateById(session);
-            // Note: the vehicle's dispatch_status is NOT modified here. Charging vehicles
-            // stay in IDLE status (charging is tracked only via ChargingSessionEntity), so
-            // there is no status transition needed — freeing the pile/slot below is enough
-            // to make the vehicle available for re-dispatch. Avoiding the dispatch_status
-            // update also prevents clobbering a manual operator action that may have
-            // transitioned the vehicle to BUSY/UNAVAILABLE in the meantime.
-            // Free the parking slot/pile if it was held.
-            // ⚠ 必须连 `occupied_vehicle_id` 一起清：`reserveSlot` 的准入条件是
-            //   `status=FREE 且 occupied_vehicle_id IS NULL`，只放 status 的话这条位**仍然谁也抢不到**，
-            //   这条回收就等于没做（生产实测那 22 个孤儿桩位里有 6 个是 STANDBY 型桩位，同一条判据）。
+            // 不改 dispatch_status：充电车保持 IDLE，避免覆盖人工改成的 BUSY/UNAVAILABLE。
+            // 释放车位/桩位时须同时清 occupied_vehicle_id，否则 reserveSlot 的 FREE+IS NULL 条件仍挡住后来者。
             if (session.getChargingPileId() != null) {
                 chargingPileMapper.update(null, new com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper<ChargingPileEntity>()
                         .eq("id", session.getChargingPileId())

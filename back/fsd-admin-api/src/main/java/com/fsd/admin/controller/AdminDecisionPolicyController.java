@@ -18,14 +18,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * 决策策略晋级开关（路线图 §2.2「回退开关必须一分钟内可切」）。
- *
- * <p>配置文件改 {@code fsd.dispatch.policy.mode} 需要重启后端，那不是一分钟；这里给的是
- * 运行期覆盖：写进 {@link DecisionPolicyRouter} 的 volatile 字段，下一单立即生效，
- * {@code reset=true} 交还给配置文件值。
- *
- * <p>刻意不记录操作审计表：本接口只改**决策路由**这一个内存状态，且 §7.3 的策略降级指标
- * （{@code vehicledispatching.dispatch.policy.fallback}）与快照里的 policyId 已经把"谁在决策"留了痕。
+ * 决策策略运行期切换：写 {@link DecisionPolicyRouter} 的 volatile 字段，下一单立即生效；
+ * reset=true 恢复配置文件值。不写审计表，策略降级指标与快照 policyId 已留痕。
  */
 @RestController
 @RequestMapping("/api/admin/dispatch/policy")

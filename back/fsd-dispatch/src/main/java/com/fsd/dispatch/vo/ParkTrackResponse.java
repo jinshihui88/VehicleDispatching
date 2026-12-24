@@ -5,16 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 
 /**
- * 移动端追踪用的一次聚合读取（路线图 §16.3 的产物）。
- *
- * <p>为什么要有它：手机页每 1.5 s 轮询的是 {@code /park/orders} + {@code /park/vehicles}，
- * 本机预压实测**一次轮询搬 209 KB**，而且读的是整园数据 —— 订单侧是全表读后在内存里排序截断，
- * 车队侧给回 35 台车、每台三条折线（trajectory / geoTrajectory / plannedRouteGeo）。
- * 用户只需要"我这单 + 我这辆车"，其余都是白搬的字节，且延迟随积压线性变差（冷库存 p95 155 ms，
- * 压着 968 条待派单时 1.07 s）。
- *
- * <p>这个响应把范围收到：一条完整订单快照 + 一辆完整车快照 + 最近若干单的**精简**行
- * （精简行只带切换芯片与"是否还在进行"判断要用的字段，不含站点对象与折线）。
+ * 移动端追踪聚合响应：一条完整订单 + 一辆完整车 + 最近若干单精简行（不含站点对象与折线），
+ * 替代手机页每 1.5s 整园轮询（/park/orders + /park/vehicles）。
  */
 @Data
 @Builder
@@ -29,13 +21,7 @@ public class ParkTrackResponse {
     /** 最近若干单的精简行，只服务页面上的订单切换与"还有单在跑吗"。 */
     private List<RecentOrder> recentOrders;
 
-    /**
-     * 该园区还在进行的订单总数。
-     *
-     * <p>为什么单独给一个数：页头写着"N 单配送中"，而 {@code recentOrders} 是被 limit 截过的列表 ——
-     * 用它的长度当计数会在单多的时候**少报**（最多只显示 8）。这条是一个走 idx_status_created_at
-     * 的 COUNT，不做全表读；口径按 park_id（不像精简行那样再过一遍站点归属），对现在的数据等价。
-     */
+    /** 园区进行中订单总数：recentOrders 被 limit 截断，单独给一个走 idx_status_created_at 的 COUNT 以免少报。 */
     private Long activeCount;
 
     /**

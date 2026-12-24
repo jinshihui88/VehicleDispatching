@@ -6,15 +6,7 @@ import java.util.List;
 import lombok.Builder;
 import lombok.Data;
 
-/**
- * 管理端补能需求预测视图（ALG-FC 只读）。
- *
- * <p>数据来源：离线训练脚本写入的 t_energy_forecast。本接口<b>只读</b>，
- * 不触发训练、不写库、不影响派单语义。
- *
- * <p>本次刻意暴露 {@code pressureThreshold} 与每站 {@code stale}：
- * 派单侧在预测超期时会静默回退纯阈值策略，若前端只看曲线会误以为预测仍在生效。
- */
+/** 补能需求预测只读视图（t_energy_forecast）：不触发训练、不写库；透出压力阈值与 stale 以提示预测是否生效。 */
 @Data
 @Builder
 public class AdminAnalyticsEnergyForecastResponse {

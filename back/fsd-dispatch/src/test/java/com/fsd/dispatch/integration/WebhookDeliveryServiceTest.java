@@ -18,14 +18,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- * 路线图 §7.4：投递结果必须在 {@code deliver()} 返回之前可知。
- *
- * <p>这一条是端到端跑出来的教训（§13.56）：{@code deliver()} 曾把 HTTP 丢进 4 线程池后立刻返回，
- * 监听器于是无条件 ack —— 投递失败的记录只落在 {@code t_webhook_delivery_log}，消息本身从 broker
- * 消失，DLQ 一条也收不到。下面的用例钉的是"失败必须以异常报回来"，不是失败怎么产生。
- * 全部用 {@code 127.0.0.1} 回调触发 SSRF 守卫，不发任何真实外呼。</p>
- */
+/** 投递结果须在 deliver() 返回前可知（失败以异常报回），全部用 127.0.0.1 回调触发 SSRF 守卫，不发真实外呼。 */
 class WebhookDeliveryServiceTest {
 
     private WebhookSubscriptionMapper subscriptionMapper;

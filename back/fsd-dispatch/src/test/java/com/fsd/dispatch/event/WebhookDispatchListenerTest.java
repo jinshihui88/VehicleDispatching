@@ -14,13 +14,7 @@ import java.io.IOException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- * 路线图 §7.4：webhook 消费的 ack 语义。
- *
- * <p>原实现是 AUTO ack + "判重即占位再投递" ⇒ 一次瞬时 DB 抖动就让重投的消息被判成重复、永久失踪。
- * 下面每条断言对应一个失败模式，重点是<b>每条路径都必须有且只有一次 ack/nack</b>（手动模式下漏一条
- * 就是 unacked 堆积）。</p>
- */
+/** webhook 消费 ack 语义测试：每条失败路径都须有且只有一次 ack/nack，避免手动模式下 unacked 堆积。 */
 class WebhookDispatchListenerTest {
 
     private WebhookDeliveryService deliveryService;
@@ -102,14 +96,7 @@ class WebhookDispatchListenerTest {
         verify(channel).basicAck(15L, false);
     }
 
-    /**
-     * Redis 在 markConsumed 阶段挂掉时必须显式 nack。
-     *
-     * <p>原实现让异常冒给容器，注释写着"按 requeueRejected=false 送 DLQ"。§13.56 端到端实测两处都假：
-     * 仓库根本没有配置 {@code default-requeue-rejected}（默认 true），而 {@code ackMode=MANUAL} 下
-     * 容器**不碰投递标签** ⇒ 消息以 unacked 挂在 broker 上，既不进 DLQ 也不再投递，只有消费者掉线才重投。
-     * 现在失败在监听器内部就变成结论。</p>
-     */
+    /** Redis 在 markConsumed 阶段挂掉时须显式 nack：MANUAL 模式下容器不碰投递标签，抛异常会挂成 unacked 既不进 DLQ 也不重投。 */
     @Test
     void markFailureNacksInsteadOfParkingTheMessageUnacked() throws IOException {
         when(idempotency.isConsumed("EV-6")).thenReturn(false);

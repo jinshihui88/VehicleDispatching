@@ -15,12 +15,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/**
- * 性能优化方案 P0-1：每秒广播调度器空转。
- *
- * <p>{@code listVehicleSnapshots} 是 t_vehicle 全表读 + 每台车一次 Redis 运行态读 + 轨迹组装，
- * 而 {@code broadcast} 的空订阅短路发生在这之后。这里守的是"没人看大屏就不许付组装钱"。
- */
+/** 空转优化测试：无订阅时不执行车辆快照组装（全表读 + Redis 运行态 + 轨迹）。 */
 class FleetTelemetrySchedulerTest {
 
     private FleetTelemetryStreamService streamService;

@@ -19,21 +19,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 /**
- * 待派池批量撮合（§2.3）。
- *
- * <p>成本矩阵的行是订单、列是车辆，元素是该单在该车上的<b>在位策略总分</b>（越小越优），
- * 不可行对用有限大数 {@link #INFEASIBLE} 挡掉 —— 用 {@code POSITIVE_INFINITY} 会让"行多列少"时
- * 的可行度判定失真，也拿不到"这单根本没配上"的信号（{@link AssignmentSolver} 的入参约定）。
- *
- * <p>两条设计约束：
- * <ol>
- *   <li><b>只出顺序，不做派车</b>。矩阵回答"谁先占哪台车"，真正的可行性、SOC 链校验、MAPF 预约
- *       仍由逐单链路判定（{@link DispatchVehicleAssignService#rankCandidatesForBatch} 与派单共用同一套
- *       漏斗，所以矩阵不会给出"矩阵可行、派单不可行"的第二真相）。批量相对贪心的实际收益来源是
- *       <b>提交顺序由全局配对决定</b>，而不是另起一套派车逻辑。</li>
- *   <li><b>贪心是常驻 fallback</b>：配置切到 {@code GREEDY}、矩阵为空、或匈牙利抛错时，
- *       都退到同一份矩阵上的贪心基线，而不是整批不派。</li>
- * </ol>
+ * 待派池批量撮合：行=订单、列=车辆，元素=在位策略总分，不可行对用有限大数 {@link #INFEASIBLE} 挡。
+ * 只出顺序不做派车：可行性、SOC 链、MAPF 由逐单链路（与矩阵共用候选漏斗）判定。
+ * 配置 GREEDY、矩阵为空或匈牙利异常时退到同一矩阵上的贪心基线，不整批停派。
  */
 @Service
 public class DispatchBatchAssignServiceImpl implements DispatchBatchAssignService {

@@ -10,15 +10,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.stereotype.Service;
 
 /**
- * 路线碰撞校验器（V43 增强）。
- *
- * <p>P0-3.2 修复：空折线 / 零长度折线 / 顶点数 &lt; 2 的折线必须返回 invalid，而不是 valid。
- * <p>P0-4.2 增强：按 {@link VehicleRoutingProfile} 膨胀建筑物 Polygon，进行两层碰撞校验：
- * <ol>
- *   <li>路线中心线与建筑物膨胀区碰撞检查（原有逻辑保留）</li>
- *   <li>车辆外接矩形（包络）与建筑物膨胀区碰撞检查（V43 新增）</li>
- * </ol>
- * <p>P0-4.2 新增：检查路线是否从建筑内部开始或结束。
+ * 路线碰撞校验：空/零长度/顶点数 &lt; 2 折线判 invalid；按 {@link VehicleRoutingProfile} 膨胀建筑 Polygon，
+ * 检查中心线、车辆包络及起终点是否在建筑内。
  */
 @Service
 @ConditionalOnExpression("${fsd.park.geo.enabled:true}")
@@ -44,17 +37,8 @@ public class RoadRouteCollisionValidator {
     }
 
     /**
-     * 校验路线中心线 + 车辆包络两层碰撞（V43 / P0-4.2）。
-     *
-     * <p>校验规则：
-     * <ol>
-     *   <li>空折线 / 顶点数 &lt; 2 → 直接返回 invalid（P0-3.2 修复）</li>
-     *   <li>顶点数 &lt; 4 → 视为不可执行，返回 invalid + nearestRoadDistance</li>
-     *   <li>起点或终点位于建筑物膨胀区内 → 返回 invalid（P0-4.2 新增）</li>
-     *   <li>路线中心线与建筑物膨胀区相交 → crossesBuilding=true</li>
-     *   <li>路线中心线与河道禁行区相交 → crossesRiver=true</li>
-     *   <li>路线离路距离超过阈值 → invalid</li>
-     * </ol>
+     * 校验路线中心线 + 车辆包络碰撞：空/顶点数 &lt; 2 或 &lt; 4 直接 invalid；
+     * 起终点在膨胀建筑内、中心线穿建筑/河道或离路超阈值均判 invalid/crosses*。
      */
     public RoadRouteValidation validate(List<GeoPoint> polyline, VehicleRoutingProfile profile) {
         // P0-3.2 修复：空折线 / 顶点数 < 2 必须是无效，而不是有效

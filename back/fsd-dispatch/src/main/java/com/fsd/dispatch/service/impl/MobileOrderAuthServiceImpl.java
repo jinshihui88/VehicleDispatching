@@ -28,14 +28,8 @@ public class MobileOrderAuthServiceImpl implements MobileOrderAuthService {
     private boolean requireApiKey;
 
     /**
-     * ⚠ 这里原来写的是 {@code Boolean.getBoolean(UNSAFE_NO_AUTH_PROP)} —— 它读的是 **JVM 系统属性**
-     * （只能 {@code -Dfsd.mobile-order.unsafe-no-auth=true}），而启动脚本 export 的是**环境变量**，
-     * 于是 {@code MOBILE_ORDER_REQUIRE_KEY=false} 永远凑不齐第二个条件 ⇒
-     * 脚本注释里"本地已关掉移动端下单密钥"是一句**谎**：手机页在本地和线上都拿不到站点，
-     * 全部返回 {@code MOBILE_ORDER_KEY_REQUIRED}。改成 Spring 属性后开关才真的能拨。
-     *
-     * <p>默认仍是 {@code false}：要对外开放下单必须**两个都显式关掉**，且放行时会在日志里留一行 WARN，
-     * 让"这个端点现在匿名可写"这件事在运行态可见。
+     * 匿名下单开关须两个条件同时显式关闭（用 Spring 属性读取，勿用 Boolean.getBoolean 读 JVM 属性）；
+     * 放行时打 WARN 使"匿名可写"在运行态可见。
      */
     @Value("${" + UNSAFE_NO_AUTH_PROP + ":false}")
     private boolean unsafeNoAuth;

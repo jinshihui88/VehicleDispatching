@@ -6,12 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 
-/**
- * Phase 5 任务 5.1：验证 WGS-84 → GCJ-02 转换公式正确性。
- * <p>
- * 叠石桥家纺城试点坐标约 (121.074, 31.960)，转换后偏移应在 50-500 米之间
- * （中国境内 GCJ-02 加密偏移量典型范围）。
- */
+/** 验证 WGS-84 → GCJ-02 转换：试点坐标转换后偏移应在 50-500m 区间。 */
 class Wgs84Gcj02ConverterTest {
 
     private static final double ZJF_WGS_LNG = 121.0740;

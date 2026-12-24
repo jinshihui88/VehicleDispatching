@@ -22,12 +22,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * 订单创建幂等实现：数据库唯一键是唯一事实来源，跨实例安全。
- *
- * <p>占用与完成都运行在调用方的订单创建事务内：首次提交失败时整体回滚，
- * 幂等键自动释放，允许同一键重试。</p>
- */
+/** 订单创建幂等实现：数据库唯一键为唯一事实来源，跨实例安全；占用与完成同事务，失败回滚自动释放键。 */
 @Slf4j
 @Service
 public class ParkOrderIdempotencyServiceImpl implements ParkOrderIdempotencyService {

@@ -28,16 +28,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 /**
- * 路线校验管理端服务（V43 增强：路线图 §7 路线请求与结果契约）。
- *
- * <p>V43 新增能力：
- * <ul>
- *   <li>起终点吸附到道路节点（{@link RouteEndpointSnapper}）</li>
- *   <li>加载车辆通行档案（{@link VehicleRoutingProfile}）参与碰撞校验</li>
- *   <li>生成路线 routeId（UUID），保存路线审计记录（{@link RouteAuditService}）</li>
- *   <li>返回路线契约字段：routeId / mapVersion / routeMode / segmentPath / polyline / snapDistanceMeters / vehicleFit / collisionChecked</li>
- *   <li>P0-3.1：当 source = STRAIGHT_LINE 且 allowStraightLine = false 时，强制 invalid</li>
- * </ul>
+ * 路线校验管理端服务：起终点吸附、车辆通行档案与碰撞校验、生成 routeId 并记审计。
+ * 直线回退被禁时（source=STRAIGHT_LINE 且 allowStraightLine=false）强制 invalid。
  */
 @Service
 public class RoadRouteValidateAdminService {
@@ -166,12 +158,8 @@ public class RoadRouteValidateAdminService {
             source = "EXTERNAL";
         }
 
-        // V43: 计算路线指标。
-        // 这里以前传的是 (null, polyline, List.of(), ...)：parkId 为空 => 路段索引与风险点查询直接空转；
-        // nodePath 为空 => 逐段限速那条路一步都不走。结果 ETA 恒等于"总长 ÷ 写死的 15 km/h"、风险点恒为空，
-        // 而这两个入参本方法上面就在用（审计取 request.getParkId()、segmentPath 取 nodePath）—— 是漏传，不是设计。
-        // 注：nodePath 目前只含起终点吸附节点；中间节点要等 RoadRouteResult 把规划器的 nodePath 带出来
-        // （RoadRouteService 接口在 polyline 这一步把节点编码丢了），那才是 §13.17 记的剩余半条。
+        // V43: 计算路线指标，需传入 parkId 与 nodePath，否则 ETA 退化为固定 15 km/h、风险点恒空。
+        // 目前 nodePath 仅含起终点吸附节点，中间节点待 RoadRouteResult 带出规划器 nodePath。
         RouteMetrics metrics = routeMetricsCalculator.compute(
                 request.getParkId(), polyline, nodePath, null, null, null);
 

@@ -31,14 +31,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
-/**
- * 路线图 5.2：路线执行契约 ——
- * <ol>
- *   <li>路线执行绑定 routeId / mapVersion / source / segmentPath；</li>
- *   <li>失败（吸附超限、直线回退被禁）返回明确原因编码与详情；</li>
- *   <li>订单目标点必须吸附到道路接入点（snapDistanceMeters 记录吸附距离）。</li>
- * </ol>
- */
+/** 路线执行契约：绑定 routeId/mapVersion/source/segmentPath；失败返回明确原因；目标点吸附到道路接入点。 */
 class RoadRouteContractTest {
 
     private RoadRouteService roadRouteService;

@@ -38,14 +38,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/**
- * 性能优化方案 P0-3：整园订单快照的读侧收敛。
- *
- * <p>这一项改的不是"上屏几条"（一直是 20 条），而是"为了这 20 条读多少行、回查多少次"。
- * 原来一次调用 = 一遍 t_order 全表 + 一遍 t_dispatch_task 全表 + 每行两次站点回查，
- * 实测稳态 41 次 SELECT，其中 40 次是站点。这里守的就是那 40 次没回来，以及
- * "窗被填满"必须让调用方看见。
- */
+/** 整园订单快照读侧收敛：消除 t_order/t_dispatch_task 全表读与逐行站点回查（41 次 SELECT 中 40 次站点），且窗被填满须可见。 */
 @ExtendWith(MockitoExtension.class)
 class ParkPilotServiceImplOrderWindowTest {
 

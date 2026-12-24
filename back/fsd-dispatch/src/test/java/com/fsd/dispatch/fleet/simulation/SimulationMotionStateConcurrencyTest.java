@@ -13,12 +13,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/**
- * #25 回归：轨迹容器被 tick 线程写（add + 淘汰）的同时被 HTTP 读线程迭代
- * （buildSnapshots 在请求线程上直接调 publishTelemetry）。曾是 ArrayDeque/ArrayList
- * 时这个形状必抛 ConcurrentModificationException（压测第 1 轮 /park/vehicles 5xx 一次），
- * 换 ConcurrentLinkedDeque 后必须全程无异常，且淘汰语义（超限先出最旧）不变。
- */
+/** #25 回归：轨迹容器在 tick 线程写、HTTP 读线程迭代下不抛 ConcurrentModificationException，且淘汰最旧语义不变。 */
 class SimulationMotionStateConcurrencyTest {
 
     private static ParkPointResponse point(int i) {

@@ -30,17 +30,8 @@ public interface ParkRoutePlannerService {
     }
 
     /**
-     * §M5 候选预筛：返回"沿有向路网送得到 (endX,endY) 这个位置"的节点集合。
-     *
-     * <p>算法是从目标点的最近节点出发，沿 {@link ParkRoadGraph#reverseAdjacency()} 做一次 BFS。
-     * 一次 O(V+E) 顶得上"每台候选车各跑一次 A*"——扩范围后候选 20 台、图 430 节点时，
-     * 省掉的是十几次全图搜索。
-     *
-     * <p>刻意只用于**剪枝**：真正的可达性判定仍由 {@link #isReachable} 在循环里做。
-     * 两者口径必须一致，所以这里复用 {@link ParkRoadGraph#nearestNodeCode}（与寻路同一把尺）。
-     *
-     * @return 空集表示"不适用"（图还没建或找不到落点），调用方此时**不应剪枝**，
-     *         以保留 {@code isReachable} 在空图上放行的旧语义。
+     * 候选预筛：从目标最近节点沿 reverseAdjacency 做一次 BFS，返回可送达该位置的节点集，仅用于剪枝。
+     * 空集表示不适用（图未建或找不到落点），此时调用方不应剪枝。
      */
     default java.util.Set<String> nodesThatCanReach(Long parkId, BigDecimal endX, BigDecimal endY) {
         ParkRoadGraph graph = loadGraph(parkId);

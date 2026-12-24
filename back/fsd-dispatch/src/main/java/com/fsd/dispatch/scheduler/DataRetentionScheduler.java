@@ -10,15 +10,8 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 /**
- * 无界表保留期清理（路线图 §7.4）。
- *
- * <p>这四张表只有写入没有生命周期：遥测点、webhook 投递日志、outbox 已发布行、下单幂等键。
- * 本地库实测 outbox 已 2270 行 / 1.52 MB 且在单调增长，线上只会更快。按时间列分批删，
- * 时间列的索引由 V59 补齐（此前四张表的时间列只在"前导列不对"的复合索引里，删一次全表扫一次）。</p>
- *
- * <p>两条刻意的保守设定：① outbox 只删 {@code status='PUBLISHED'} 终态行，PENDING/FAILED/DEAD
- * 留着当重试与排障依据；② 保留期默认给得很宽（30/90 天），因为幂等窗口和 webhook 审计窗口的
- * 业务下限本轮没有依据可定 —— 收短之前必须先确认业务去重窗口，否则清理本身会制造重复下单。</p>
+ * 无界表保留期清理：遥测点、webhook 日志、outbox 已发布行、下单幂等键按时间列分批删（索引由 V59 补）。
+ * outbox 只删 PUBLISHED 终态行；保留期默认 30/90 天，收短前须确认业务去重窗口以免制造重复下单。
  */
 @Component
 public class DataRetentionScheduler {

@@ -6,12 +6,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import java.time.LocalDateTime;
 import lombok.Data;
 
-/**
- * 管理后台用户实体，对应数据库表 {@code t_admin_user}。
- *
- * <p>包含登录账号、密码哈希、TOTP 双因素认证配置、角色与账号状态等字段；
- * 管理端登录认证与权限校验依赖该实体（角色取值见 {@code AdminRole}）。
- */
+/** 管理后台用户实体，对应 {@code t_admin_user}（账号、密码哈希、TOTP、角色与状态）。 */
 @Data
 @TableName("t_admin_user")
 public class AdminUserEntity {

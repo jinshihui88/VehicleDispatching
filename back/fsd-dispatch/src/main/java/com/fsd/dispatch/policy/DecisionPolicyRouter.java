@@ -16,26 +16,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 /**
- * 三阶段晋级路由器（路线图 §2.2）。
- *
- * <p>把"用哪个策略"从 {@code DecisionPolicyConfiguration} 里写死的单个 bean 变成**每单解析一次**的显式决定：
- * <ul>
- *   <li>{@code OFF} / {@code SHADOW} → 结果始终由在位策略产出；</li>
- *   <li>{@code GRAY} → 由订单稳定分桶决定落哪一侧，同一单重放必须落同一侧（禁 {@code ThreadLocalRandom}，§7.2）；</li>
- *   <li>{@code PRIMARY} → 挑战者接管。</li>
- * </ul>
- *
- * <p>两条不可让的边界：
- * <ol>
- *   <li><b>SHADOW 不得改变结果</b>。影子只把同一份 {@link DecisionInput} 再喂给挑战者一次，比对 top-1 与 regret
- *       后写进 trace/指标；影子抛错只记一条计数，绝不影响派单。</li>
- *   <li><b>挑战者抛错必须回退</b>。GRAY/PRIMARY 下挑战者异常即回落在位策略并计数 —— §2.2 要求"回退开关一分钟内可切"，
- *       运行期覆盖（{@link #applyOverride}）就是那个开关，改配置 + 重启不算。</li>
- * </ol>
- *
- * <p>regret 的口径刻意保守：用<b>在位策略的标尺</b>量影子选择的分差
- * （{@code primaryScore(shadowWinner) - primaryScore(primaryWinner)}，≥0）。两个策略各自的总分不可直接比大小
- * （{@code ForecastAwarePolicy} 多了一项惩罚），所以不报"谁的分更低"，只报"按现役打分，这一换亏多少"。
+ * 三阶段晋级路由器：OFF/SHADOW 结果始终由在位策略产出；GRAY 按订单稳定分桶（同一单重放必落同侧）；
+ * PRIMARY 由挑战者接管。
+ * 边界：SHADOW 只比对并记录、不改变结果；GRAY/PRIMARY 下挑战者异常即回退在位策略并计数。
+ * regret 用在位策略标尺量影子选择的分差（primaryScore(shadowWinner) − primaryScore(primaryWinner) ≥ 0）。
  */
 @Component
 public class DecisionPolicyRouter {
@@ -87,14 +71,7 @@ public class DecisionPolicyRouter {
         return effectiveMode() == DispatchPolicyProperties.Mode.SHADOW;
     }
 
-    /**
-     * 影子对照：只在 SHADOW 下调用，只记录、不改变结果。
-     *
-     * <p>用的是<b>未包回退</b>的挑战者本体：包一层回退的话，挑战者抛错时会拿在位策略的结果冒充影子记录，
-     * 快照里就会出现"影子策略 = RULE"这种半真数据 —— 影子要量的是挑战者，不是它的替身。
-     *
-     * @param incumbentOutcome 在位策略刚产出的结果（同一份 input）
-     */
+    /** 影子对照（仅 SHADOW）：用未包回退的挑战者本体比对并记录，避免抛错时拿在位策略结果冒充影子。 */
     public void shadowCompare(DecisionInput input, DecisionOutcome incumbentOutcome, DecisionTrace trace) {
         if (!shadowActive() || incumbentOutcome == null) {
             return;

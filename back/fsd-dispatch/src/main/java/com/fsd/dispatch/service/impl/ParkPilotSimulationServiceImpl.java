@@ -210,14 +210,8 @@ public class ParkPilotSimulationServiceImpl implements ParkPilotSimulationServic
     }
 
     /**
-     * 一个 tick 铺 35 台车，但**不能**把这 35 台装进同一个事务：一辆车的上报被订单状态机拒掉
-     * （§6.3：单停在 DISPATCHED 却收到 TASK_SUCCESS）就会把整个事务标成 rollback-only，
-     * 其余 34 台的位移与派单回收跟着一起回滚；而运动状态在 JVM 里、不回滚 ⇒ 库与状态每秒分叉一次，
-     * 大屏上的车队就地冻住，车也永远不释放（实测新单全部落 MANUAL_PENDING，尽管有 19 台车是 IDLE）。
-     *
-     * <p>去掉外层事务后各段仍然各自有边界：`handleReport` 自己 `@Transactional`（从非事务上下文调用
-     * 会新起一个），事件在无事务时由 `RabbitDispatchEventPublisher` 立即发布；车队初始化是计数驱动的
-     * （`ensurePilotFleet`），失败下一 tick 自愈。
+     * 一 tick 铺 35 台车但不能包在同一事务：单台车状态机拒报会把整事务标 rollback-only，
+     * 而 JVM 运动状态不回滚 ⇒ 库与状态分叉。去掉外层事务后各段仍各自有事务边界。
      */
     @Scheduled(initialDelay = 1000, fixedDelayString = "${fsd.park.simulation.tick-interval-ms:1000}")
     public void tick() {
@@ -424,15 +418,7 @@ public class ParkPilotSimulationServiceImpl implements ParkPilotSimulationServic
     }
 
     /** 示意池删除后只有一条池：任何待派需求都算地理池的需求，顺带省掉每 tick 逐单查站点。 */
-    /**
-     * 需求池里是否存在"已经挂着订单"的任务——调用方只要一个布尔。
-     *
-     * <p>这里原来写的是 `selectList(整个需求池).stream().anyMatch(orderId != null)`：把全池读回 JVM 再判断。
-     * A/B 实测积压 2,169 条时**每 tick 送 2,107 行**（500ms tick 下约 4,200 行/秒的空转读），
-     * 且成本随积压线性涨——这就是 §6.12 里"同口径重测的旧标准档 3.06 核远高于 §0 记的 1.54"的主因之一。
-     * 谓词本身可以下推（`order_id IS NOT NULL`），再配 LIMIT 1 后 MySQL 走 `idx_task_pool_status`
-     * 命中第一条就停，只回一个 id 列。隔壁 `hasDispatchDemand()` 用的是 selectCount，不送行，没动。
-     */
+    /** 需求池中是否存在已挂订单的任务：用 order_id IS NOT NULL + LIMIT 1 下推谓词，避免整池读回 JVM。 */
     private boolean hasGeoDispatchDemand() {
         return !dispatchTaskMapper.selectList(new LambdaQueryWrapper<DispatchTaskEntity>()
                         .select(DispatchTaskEntity::getId)
@@ -736,14 +722,7 @@ public class ParkPilotSimulationServiceImpl implements ParkPilotSimulationServic
         }
     }
 
-    /**
-     * 选一台**还吃得下这台车**的柜，按像素距离取最近。
-     *
-     * <p>原来这里是 `selectPage(1,1)` 取"第一条 ACTIVE 柜"—— 只有一台柜时看不出来，
-     * 补能网络铺开（母港 + 卫星点各带柜）之后，全部车队会被导到同一台柜上排队。
-     * 容量按点位算：一台柜的 {@code slot_count} 就是它同时能服务几台车，
-     * 所以候选要先用"当前 IN_PROGRESS 会话数 &lt; slot_count"筛一遍。
-     */
+    /** 选一台还吃得下这台车的柜（IN_PROGRESS 会话数 &lt; slot_count），按像素距离取最近，避免全队挤到同一台柜。 */
     private BatterySwapCabinetEntity findSwapCabinet(Long parkId, SimulationMotionState state) {
         List<BatterySwapCabinetEntity> cabinets = batterySwapCabinetMapper.selectList(
                 new LambdaQueryWrapper<BatterySwapCabinetEntity>()
@@ -856,13 +835,7 @@ public class ParkPilotSimulationServiceImpl implements ParkPilotSimulationServic
         state.targetY = state.chargingPoint.getY();
     }
 
-    /**
-     * 返充时机判定（ALG-FC 接入点）。
-     *
-     * <p>阈值判定仍由 {@link FleetChargePolicy} 负责（Redis 热更新、5s 生效）；
-     * 在此基础上叠加"补能高峰错峰"：站点/园区预测到站压力达到阈值、且 SOC 距临界值仍有安全余量时，
-     * 暂缓返充、等待压力回落后再充。预测缺失/超期时该方法返回 false，行为与接入前完全一致。
-     */
+    /** 返充时机判定：阈值由 {@link FleetChargePolicy} 热更新，叠加补能高峰错峰（压力达阈值且 SOC 有安全余量时暂缓）；预测缺失不推迟。 */
     private boolean shouldReturnToCharge(VehicleEntity vehicle) {
         if (!fleetChargePolicy.shouldReturnToCharge(vehicle.getBatteryLevel())) {
             return false;
@@ -1258,18 +1231,8 @@ public class ParkPilotSimulationServiceImpl implements ParkPilotSimulationServic
         return parkGeoTransformService.toGcj02(parkX, parkY).orElse(null);
     }
 
-    /**
-     * 空闲车的待命点，三级顺序：
-     * ① {@code t_parking_slot} 里 {@code STANDBY} 类型的真车位（有车可占就原子占位；车行还没插入的
-     *    首次铺车队按序号轮转）—— 这是唯一带"一致像素 + GCJ-02 坐标 + 进/出节点"的来源；
-     * ② 具名站点 {@code ZJF-IDLE-01}（若它仍是 ACTIVE）；
-     * ③ 最后才是 {@code application.yml} 那组 {@code parking-spots}。
-     *
-     * <p>为什么把 ③ 降成兜底而不是直接用：②/③ 在当前数据下都是空的/假的 —— 设施 v2 把
-     * {@code ZJF-IDLE-01} 连同所有 GENERAL 站点置了 INACTIVE，而 yml 那组 x=80..200 / y=700..740
-     * 是**老示意图的像素坐标**，对现役 1600×1854 画布没有意义。实测后果：20 台车被分到 6 个凭空点，
-     * 3 台因此落在服务围栏外并且叠在同一个坐标上（就是本人截图里"车随便停在路边"）。
-     */
+    /** 空闲车待命点三级顺序：① t_parking_slot 的 STANDBY 真车位（带一致像素+GCJ-02+进出节点）；
+     * ② 具名站点 ZJF-IDLE-01（ACTIVE 时）；③ yml parking-spots 兜底。 */
     private ParkPointResponse getGeoStandbySpot(VehicleEntity vehicle, int index) {
         try {
             Long parkId = defaultParkId();
@@ -1308,14 +1271,7 @@ public class ParkPilotSimulationServiceImpl implements ParkPilotSimulationServic
         return getStandbySpot(index);
     }
 
-    /**
-     * 仿真器眼里的"可以去充电的地方"。
-     *
-     * <p>⚠ 判据原来是 `stationCode.startsWith("ZJF-CHG")` —— 设施 v2 之后基地充电桩的编码是
-     * {@code FSD-CHG-*}，那个前缀**一个都匹配不到**，于是本方法恒返回空、
-     * `getChargingSpot` 一路回退到 yml 里那组假像素坐标。现在按 `stationType` 判，
-     * 旧前缀只作为历史数据兜底保留。
-     */
+    /** 可充电站点按 stationType 判（兼容旧 ZJF-CHG 前缀）；设施 v2 后编码为 FSD-CHG-*，按前缀匹配会全落空。 */
     private List<ParkPointResponse> listZjfChargingSpots() {
         if (zjfChargingSpots != null) {
             return zjfChargingSpots;

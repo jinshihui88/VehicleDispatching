@@ -11,13 +11,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
-/**
- * §7.1 的架构守卫：决策内核必须是纯函数层。
- *
- * <p>一旦有人把 {@code @ConfigurationProperties} bean、Mapper 或 Redis 客户端塞进
- * {@code com.fsd.dispatch.core}，影子对照、离线回放与换语言移植就同时失效，而这正是
- * 抽这一层的全部理由。所以把它写成测试而不是注释。
- */
+/** 架构守卫测试：{@code com.fsd.dispatch.core} 必须保持纯函数层，不得引入配置 bean、Mapper 或 Redis 客户端。 */
 class DecisionCorePurityTest {
 
     private static final Path CORE_SOURCE = Path.of("src", "main", "java", "com", "fsd", "dispatch", "core");

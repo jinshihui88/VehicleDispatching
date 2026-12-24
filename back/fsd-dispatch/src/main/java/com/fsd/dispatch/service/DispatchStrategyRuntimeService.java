@@ -5,15 +5,7 @@ import com.fsd.dispatch.config.FleetEnergyProperties;
 
 public interface DispatchStrategyRuntimeService {
 
-    /**
-     * 解析一单派单应使用的策略（能量 + 打分 + 命中档案）。
-     *
-     * <p>灰度判定只在这里发生一次：同一 {@code bucketKey} 永远命中同一侧，因此调用方必须
-     * 每个业务单元（一单 / 一辆车）解析一次并把结果向下传递，而不是分别取 energy 和 scoring
-     * ——分别取会让同一单混用「实验侧阈值 + 生产侧权重」。
-     *
-     * @param bucketKey 稳定分桶键（如 {@code order:123}、{@code vehicle:ZJF-AV-07}）
-     */
+    /** 解析一单的策略（能量 + 打分 + 档案）：灰度判定只在此处一次，调用方须按业务单元解析并向下传递，避免混用实验/生产配置。 */
     AssignStrategy strategyForAssign(Long parkId, String bucketKey);
 
     void refreshCache();

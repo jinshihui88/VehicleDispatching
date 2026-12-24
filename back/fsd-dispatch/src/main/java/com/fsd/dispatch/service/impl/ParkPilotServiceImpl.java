@@ -64,20 +64,8 @@ public class ParkPilotServiceImpl implements ParkPilotService {
     private final ParkingFacilityService parkingFacilityService;
 
     /**
-     * 整园快照的请求合流（性能优化方案 P0-2）。数据源头是 500ms 一次的仿真 tick —— 500ms 内这份
-     * 快照根本不会变，而 {@code /park/vehicles}、{@code /park/orders}、每秒广播调度器、SSE 四条路
-     * 各自独立重跑一次组装（一次 = 41 次 MySQL SELECT + 70 次 Redis 往返，见 loadVehicleSnapshots）。
-     *
-     * <p>键用 {@code Optional}：{@code parkId == null} 是"全园区"语义，不是"园区 0"，
-     * 拿哨兵 Long 去代表它随时会和真实自增 id 撞车。
-     *
-     * <p>选 {@code expireAfterWrite} 而不是 {@code refreshAfterWrite}：500ms 是对调用方承诺的新鲜度
-     * 上界，refreshAfterWrite 允许把跨过一个 tick 的旧值发出去。Caffeine 的 LoadingCache 到期后
-     * 只放一个线程进 loader、其余等同一个结果，这已经是方案要的"单飞合流"。
-     *
-     * <p><b>前提是单副本</b>（README 副本模型）：这是 JVM 内缓存，多副本会各持一份、各自重建，
-     * 且各副本 TTL 相位不同 ⇒ 同一时刻不同实例给出的快照能差一个 TTL。真要横向扩展，前置工作是
-     * 先解决 13 个 {@code @Scheduled} 无分布式锁，而不是把这层缓存挪到 Redis。
+     * 整园快照请求合流：500ms tick 内数据不变，故用 Caffeine expireAfterWrite（非 refreshAfterWrite）缓存 500ms，
+     * 键用 Optional&lt;Long&gt; 区分全园区与园区 0。仅单副本成立；多副本会各持缓存且相位不同。
      */
     private static final Duration SNAPSHOT_TTL = Duration.ofMillis(500);
 
@@ -235,13 +223,7 @@ public class ParkPilotServiceImpl implements ParkPilotService {
         return vehicleSnapshotCache.get(Optional.ofNullable(parkId));
     }
 
-    /**
-     * 整园车队快照的真组装（缓存未命中时才走）。
-     *
-     * <p>一次 = 一遍 t_vehicle 全表读 + 每台车一次 Redis 运行态读与一次回写，实测稳态
-     * 41 次 MySQL SELECT + 70 次 Redis 往返（{@code /api/admin/park/vehicles} 连打 10 次取均值）。
-     * 数据源头是 500ms 一次的仿真 tick，所以 500ms 内这份结果根本不会变 —— 交给上面的缓存合流。
-     */
+    /** 整园车队快照真组装（缓存未命中时走）：一次 t_vehicle 全表读 + 每车一次 Redis 运行态读写。 */
     private List<ParkVehicleSnapshotResponse> loadVehicleSnapshots(Optional<Long> parkKey) {
         Long parkId = parkKey.orElse(null);
         parkPilotSimulationService.initializeVehiclesIfNeeded();
@@ -304,20 +286,8 @@ public class ParkPilotServiceImpl implements ParkPilotService {
     private static final Duration ORDER_SNAPSHOT_RECENT_WINDOW = Duration.ofHours(24);
 
     /**
-     * 整园订单快照的真组装（缓存未命中时才走）。
-     *
-     * <p>三处无界读都在这里收掉（性能优化方案 P0-3）：
-     * <ul>
-     *   <li>订单：原来 {@code selectList(null)} 把整张 t_order 读回内存再排序，积压上来这条读线性变差；
-     *       现在按主键倒序读一个固定候选窗就停，谓词是"非终态 OR 24h 内动过"。</li>
-     *   <li>任务：原来 {@code dispatchTaskMapper.selectList(null)} 全表读整张任务表建索引；
-     *       现在只按上屏的那 ≤20 条单批量回查（复用 {@code loadTasksFor}）。</li>
-     *   <li>站点：原来每行两次 {@code requireStation}（20 行 = 40 次回查，占这条读 41 次 SELECT 里的 40 次）；
-     *       现在复用本方法一开始就读回来的那张园区站点表。取送点标签拿不到就留 null，
-     *       不再让一个孤儿站点引用把整轮轮询打成 500。</li>
-     * </ul>
-     *
-     * <p>内嵌的 {@code listVehicleSnapshots()} 走 P0-2 那条缓存，车队不会再被订单读重铺一遍。
+     * 整园订单快照真组装（缓存未命中时走）：订单按主键倒序读固定候选窗（非终态 OR 24h 内动过），
+     * 任务只批量回查上屏 ≤20 条，站点复用已读园区站点表，消除三处无界读与逐行回查。
      */
     private ParkOrderSnapshotListResponse loadOrderSnapshots(Optional<Long> parkKey) {
         Long parkId = parkKey.orElse(null);
@@ -378,14 +348,8 @@ public class ParkPilotServiceImpl implements ParkPilotService {
         Set<Long> parkStationIds = parkStations.keySet();
         int limit = Math.min(Math.max(recentLimit, 1), 20);
 
-        // 最近列表：按主键倒序取一小撮候选，再按园区归属过滤。
-        // 为什么不像 listOrderSnapshots 那样 selectList(null) 再在内存里排序：那条在读侧是 O(全表)，
-        // 手机页每 1.5 s 打一次 —— 本机预压实测"积压 968 单时 tracking_poll p95 从 155 ms 涨到 1.07 s"
-        // 就是它，体积也只是次要的那一半。
-        // 为什么按 id 不按 updated_at：t_order 实测没有 updated_at 索引（只有 idx_park_id 与
-        // idx_status_created_at），按 updated_at 排会全表 filesort，等于把省下的开销换个地方付；
-        // id 单调递增，"最新的一单"与产品语义一致。
-        // 候选取 limit×3：吸收候选里混着别的园区/站点已删的单被过滤掉的情况。
+        // 最近列表：按主键倒序取 limit×3 候选再按园区过滤，避免 selectList(null) 全表读与内存排序。
+        // t_order 无 updated_at 索引，按 id 排可避免 filesort；候选放大以吸收跨园区/孤儿站点过滤。
         List<OrderEntity> candidates = orderMapper.selectList(Wrappers.<OrderEntity>lambdaQuery()
                         .eq(OrderEntity::getDeleted, 0)
                         .orderByDesc(OrderEntity::getId)
@@ -460,12 +424,8 @@ public class ParkPilotServiceImpl implements ParkPilotService {
     }
 
     /**
-     * 只构建**这一辆**车的快照。
-     *
-     * <p>不复用 listVehicleSnapshots(parkId)：那函数除了把 35 台车连同三条折线一起装配出来，
-     * 还会先调 initializeVehiclesIfNeeded()，并对每台车 publishTelemetry —— 一个被 1.5 s 轮询一次的
-     * 只读接口不该每次重铺车队并写遥测。这里 SIM 行走 buildSnapshots(List.of(vehicle))（与整园读法
-     * 逐字一致，只是只有一台），真行走 fleetSnapshotAssembler。
+     * 只构建单台车快照：SIM 走 buildSnapshots(List.of(vehicle))，真车走 fleetSnapshotAssembler；
+     * 不复用整园列表，避免初始化车队与逐车 publishTelemetry 的写副作用。
      */
     private ParkVehicleSnapshotResponse snapshotOfTrackedVehicle(DispatchTaskEntity task) {
         if (task == null || task.getVehicleId() == null) {

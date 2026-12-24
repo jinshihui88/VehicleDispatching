@@ -20,14 +20,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 /**
- * PostGIS 地理服务 HTTP 客户端（GEO-PG）。
- *
- * <p><b>契约</b>：任何异常、超时、熔断、非 2xx 都返回 {@link Optional#empty()}，
- * 绝不向调度热路径抛异常。调用方（{@link GeoQueryService}）负责降级到 Java 手算。
- *
- * <p><b>坐标系</b>：本客户端只发送 GCJ-02 坐标——与库内存储一致。
- * 若手上是 WGS-84（GPS 原始上报），必须先过 {@code Wgs84Gcj02Converter}；
- * 服务端对非 GCJ-02 输入直接 400，不会静默返回偏移结果。
+ * PostGIS 地理服务 HTTP 客户端：任何异常/超时/非 2xx 均返回 {@link Optional#empty()}，由 {@link GeoQueryService} 降级；
+ * 只发送 GCJ-02 坐标，WGS-84 须先经 {@code Wgs84Gcj02Converter}。
  */
 @Component
 public class GeoServiceClient {

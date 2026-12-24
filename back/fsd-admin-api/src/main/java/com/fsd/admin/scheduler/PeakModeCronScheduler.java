@@ -94,12 +94,7 @@ public class PeakModeCronScheduler {
         }
     }
 
-    /**
-     * 只写"上次触发时间"这一列。<b>不能</b>用 {@code updateById(state)}：state 是本轮开头读出来的快照，
-     * 它的 mode/enabledAt 还是旧值，而 {@code setMode} 刚刚把新值写进库并自己 updateById 过一次 ——
-     * 再拿快照覆盖一遍等于把刚设的档口改回去。实测（本机演示库 park 2）：日志连着两分钟报
-     * "auto-reset 回落 NORMAL"，库里 mode 始终还是 PEAK —— 三条分支都有这个坑，不止兜底那条。
-     */
+    /** 仅更新上次触发时间；勿用 updateById(state)，否则旧快照会覆盖 setMode 刚写入的新档口。 */
     private void stampPeakFired(Long parkId, LocalDateTime now) {
         peakModeStateMapper.update(null, new UpdateWrapper<PeakModeStateEntity>()
                 .eq("park_id", parkId)

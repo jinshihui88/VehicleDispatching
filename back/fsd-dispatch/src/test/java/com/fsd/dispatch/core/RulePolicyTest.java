@@ -6,14 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/**
- * 打分算式的黄金值断言（§7.1「算式断言先行」）。
- *
- * <p>这些期望值是按迁移前 {@code DispatchVehicleAssignServiceImpl#scoreCandidate} 的原始算式
- * 逐个手算的，包含几处**有意保留**的行为：高峰只削弱 SOC 惩罚不削弱距离、插电奖励要求恰好等于
- * 满电、距离超过衰减长度后奖励被夹到 0、空闲分钟数在未来时不给奖励。
- * 改动其中任何一条都必须同时改这里，并说明理由。
- */
+/** 规则策略黄金值断言：按迁移前原始算式手算；改动高峰阻尼、插电奖励、距离夹取或空闲奖励任一行为须同步改此处并说明理由。 */
 class RulePolicyTest {
 
     private static final double EPS = 1e-6;

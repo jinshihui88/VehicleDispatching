@@ -14,13 +14,7 @@ import java.time.LocalDateTime;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- * 预测退化的可观测性（路线图 M4 第 3 条）。
- *
- * <p>要守住的性质只有两条：退化每次都进计数器（这样 {@code rate()} 告警才成立），
- * 以及 WARN 有限速（这样它不会在补能规则循环里淹没其他日志）。
- * 两者都是"能被看见"和"看得下去"之间的取舍，所以两边都得钉住。
- */
+/** 预测退化可观测性：每次退化进计数器（支撑 rate() 告警），WARN 有限速（不淹没其他日志）。 */
 class EnergyForecastMetricsTest {
 
     private static final String METRIC = "vehicledispatching.energy_forecast.availability";

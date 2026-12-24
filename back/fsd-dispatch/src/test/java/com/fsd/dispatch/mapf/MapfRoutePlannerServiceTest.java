@@ -46,13 +46,7 @@ class MapfRoutePlannerServiceTest {
                 new MapfReservationMetrics(new io.micrometer.core.instrument.simple.SimpleMeterRegistry()));
     }
 
-    /**
-     * 单位契约（路线图 §7.2「MAPF 单位不一致」）。
-     *
-     * <p>以前的算法：把示意 px 当米用，再除以动画速度 8 px/s。本 seed 上 px→米是**各向异性**的
-     * （横向 1.2263、纵向 0.7390），所以误差按航向摆 —— 横向边只覆盖真实占位时间的 30/80 = 37.5%，
-     * 纵向边 25/40 = 62.5%。这两个数字就是本条修复的验收点。
-     */
+    /** 单位契约：预约占位时间须按 m 与各向异性 px→米换算（横向 1.2263、纵向 0.7390）计算，不得拿 px 当米、px/s 当 m/s。 */
     @Test
     void reservationWindowShouldBeMetresOverMetresPerSecondAndAnisotropyAware() {
         MapfProperties properties = new MapfProperties();

@@ -156,12 +156,7 @@ class DispatchConcurrencyIntegrationTest {
         }
     }
 
-    /**
-     * 同一性质走**服务入口**再钉一遍：已提交的状态迁移之后，迟到的上报不得把终态改写回去。
-     *
-     * <p>上报路径不持任务锁（§13.41 的结论），所以这条链上挡得住的只有"前置状态进 WHERE"
-     * 或它前面的状态守卫 —— 两者任一生效都行，但绝不允许静默覆盖。
-     */
+    /** 服务入口校验：已提交的状态迁移之后，迟到的车辆上报不得把终态改写回去。 */
     @Test
     void lateReportCannotOverwriteCommittedTransition() {
         insertVehicle("VH-LATE-1", "Late Vehicle", "ONLINE", "IDLE");
@@ -195,17 +190,8 @@ class DispatchConcurrencyIntegrationTest {
     }
 
     /**
-     * §7.2 待办 (b)：把"读到旧状态 → 期间别人提交 → 我这写必须落空"这段真 SQL 钉住。
-     *
-     * <p>裸单测里这条不可观测（MP 到渲染期才填 {@code paramNameValuePairs}，实测为空 Map；lambda
-     * 列名解析还要启动期的 {@code TableInfo} 缓存，实测抛 "can not find lambda cache for this entity"）
-     * ⇒ 走完整 Spring 上下文 + H2：0 行 ⇒ 生产代码 {@code updateIfStatusUnchanged} 抛
-     * {@code DISPATCH_TASK_STATE_CONFLICT}（那半由 {@code VehicleReportServiceImplTest} 钉）。
-     *
-     * <p><b>为什么是确定性交错而不是两个线程真撞</b>：实测 H2 的 {@code UPDATE} 拿到行锁后
-     * <b>不重评</b> WHERE，两条并发写都会返回 1 行（跑出 {@code [OK, OK]}），那是引擎差异不是产品缺陷；
-     * 拿它当断言会得到"H2 永远绿、MySQL 才会红"的反向假绿。MySQL InnoDB 会重评 ⇒ 后到方 0 行，
-     * 该行为留待部署环境验证（路线图 §7.2 已记这条边界）。
+     * 用真 SQL 钉住状态冲突：前置状态进 WHERE 时后写必须落空并抛 DISPATCH_TASK_STATE_CONFLICT。
+     * 采用确定性交错而非双线程真撞：H2 的 UPDATE 不重评 WHERE，无法反映 MySQL InnoDB 行为。
      */
     @Test
     void conditionalUpdateMustMissRowThatChangedAfterItWasRead() {

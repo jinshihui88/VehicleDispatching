@@ -18,12 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * 决策解释读接口（路线图 §7.3「任务详情页展示 top-3 候选对比」的后端那一半）。
- *
- * <p>此前快照表只有写侧：{@code DispatchDecisionSnapshotService} 只有一个 {@code record(...)}，
- * 全仓没有任何查询方法与管理端端点 ⇒ "任一历史任务可回答为什么选这台车"只能人肉进库查 JSON。
- */
+/** 决策解释读接口：按任务查询决策快照，回答"为什么选这台车"。 */
 @RestController
 @RequestMapping("/api/admin/dispatch/decisions")
 @Tag(name = "调度决策快照", description = "历史选车决策的读侧解释")

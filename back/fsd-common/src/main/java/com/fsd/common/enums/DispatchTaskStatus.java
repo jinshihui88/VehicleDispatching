@@ -5,20 +5,12 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * 调度任务状态迁移表（唯一事实来源，路线图 2.2）。
- *
- * <p>所有状态流转必须经由本表校验；操作与允许前置状态的对应关系：</p>
- * <ul>
- *   <li>自动派车 AUTO_ASSIGN：PENDING / MANUAL_PENDING / ASSIGNING（卡死重入）→ ASSIGNING</li>
- *   <li>手动派车 MANUAL_ASSIGN：PENDING / MANUAL_PENDING → ASSIGNED</li>
- *   <li>批量派车 BATCH_ASSIGN：逐条复用自动/手动派车前置状态</li>
- *   <li>取消 CANCEL：PENDING / MANUAL_PENDING / ASSIGNING / ASSIGNED / EXECUTING → CANCELLED</li>
- *   <li>失败重试 RETRY：自动派单失败落 MANUAL_PENDING 后重走自动/手动派车；
- *       FAILED 仅能由 EXECUTING 进入且为终态，执行失败的重新调度必须另建任务</li>
- *   <li>车辆回报 VEHICLE_REPORT：START_EXECUTE ASSIGNED→EXECUTING；
- *       FINISH ASSIGNED/EXECUTING→SUCCESS；REPORT_FAIL EXECUTING→FAILED</li>
- *   <li>人工接管 UNASSIGN：ASSIGNED → PENDING（释放车辆后重新排队）；REASSIGN：ASSIGNED → ASSIGNED（换车自环）</li>
- * </ul>
+ * 调度任务状态迁移表（唯一事实来源，所有流转须经本表校验）：
+ * AUTO_ASSIGN: PENDING/MANUAL_PENDING/ASSIGNING→ASSIGNING；
+ * MANUAL_ASSIGN: PENDING/MANUAL_PENDING→ASSIGNED；
+ * CANCEL: 非终态→CANCELLED；RETRY: 失败后重派，FAILED 仅由 EXECUTING 进入且为终态；
+ * VEHICLE_REPORT: START_EXECUTE ASSIGNED→EXECUTING，FINISH→SUCCESS，REPORT_FAIL→FAILED；
+ * UNASSIGN: ASSIGNED→PENDING；REASSIGN: ASSIGNED→ASSIGNED。
  */
 public enum DispatchTaskStatus {
     PENDING,

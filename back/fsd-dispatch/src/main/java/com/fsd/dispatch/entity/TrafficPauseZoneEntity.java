@@ -6,12 +6,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import java.time.LocalDateTime;
 import lombok.Data;
 
-/**
- * 交通管制暂停区（§7.4）：MySQL 真相表，Redis 只做带 TTL 的缓存。
- *
- * <p>矩形以「左下角 + 右上角」存储，与 {@code TrafficZoneControlService.PauseZone} 一致；
- * 坐标语义沿用调用方传入的园区坐标系（{@code pickup.getX/getY}），本表不做坐标换算。
- */
+/** 交通管制暂停区：MySQL 为真相表，Redis 仅作带 TTL 缓存；矩形按左下角+右上角存园区坐标系，不做换算。 */
 @Data
 @TableName("t_traffic_pause_zone")
 public class TrafficPauseZoneEntity {

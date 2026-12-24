@@ -17,12 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 
-/**
- * 路线图 3.1：导出权限测试 —— Viewer / Operator / Admin 三种角色的导出边界。
- *
- * <p>导出接口要求已认证（requireAuth），三种管理端角色均允许导出；
- * 未认证请求一律拒绝（ADMIN_AUTH_REQUIRED），导出不接受匿名访问。</p>
- */
+/** 导出权限测试：三种管理端角色均允许导出，未认证请求拒绝（ADMIN_AUTH_REQUIRED）。 */
 class AdminAnalyticsControllerExportRoleTest {
 
     private AnalyticsAdminService analyticsAdminService;

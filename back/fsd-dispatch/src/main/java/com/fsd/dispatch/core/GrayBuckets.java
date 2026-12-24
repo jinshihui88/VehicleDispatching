@@ -1,12 +1,6 @@
 package com.fsd.dispatch.core;
 
-/**
- * 灰度稳定分桶（§7.2）：同一键恒定落在同一侧，不用随机数——当初灰度重掷缺陷的根因就是引了随机。
- *
- * <p>生产路由（{@code policy.DecisionPolicyRouter}）与离线实验台（{@code sim.ScenarioBench}）
- * 必须走**同一份实现**，"同一单重放必落同一侧"才有跨生产/实验的同一含义，所以它落在纯函数内核，
- * 由 {@code DecisionCorePurityTest} 守住无外部依赖。
- */
+/** 灰度稳定分桶：按 key 恒定落同一侧（不用随机数）；生产路由与离线实验台共用本实现。 */
 public final class GrayBuckets {
 
     private GrayBuckets() {

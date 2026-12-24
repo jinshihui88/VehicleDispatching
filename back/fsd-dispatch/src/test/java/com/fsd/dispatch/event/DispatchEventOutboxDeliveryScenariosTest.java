@@ -32,16 +32,7 @@ import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
-/**
- * 路线图 4.2：Outbox 投递四类场景测试。
- *
- * <ol>
- *   <li>数据库事务提交后才发送（事务内只落 PENDING 行，afterCommit 触发领取与投递）；</li>
- *   <li>发送失败按 eventId+claimToken fencing 标记 FAILED 进入重试；</li>
- *   <li>进程重启恢复：租约过期的 PROCESSING 事件被重新领取，未过期租约不重复投递；</li>
- *   <li>重复消息：同一事件第二次领取返回 null，不会重复发送。</li>
- * </ol>
- */
+/** Outbox 投递四类场景：事务提交后发送、失败按 eventId+claimToken fencing 重试、重启恢复过期租约、重复领取不重发。 */
 class DispatchEventOutboxDeliveryScenariosTest {
 
     private RabbitTemplate rabbitTemplate;

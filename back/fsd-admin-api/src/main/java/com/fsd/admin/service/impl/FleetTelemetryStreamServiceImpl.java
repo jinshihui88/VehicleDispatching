@@ -21,15 +21,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 /**
- * 车辆监控实时流（路线图 4.1：与调度工作台流统一认证、心跳、超时与上限策略）。
- *
- * <ul>
- *   <li>认证：一次性 ticket（Controller 层消费，Redis 跨实例）；</li>
- *   <li>超时：与调度流共用 fsd.admin.sse.timeout-ms；</li>
- *   <li>连接上限：共用 fsd.admin.sse.max-connections；</li>
- *   <li>心跳：每 30s 下发 ping 注释帧，防止代理断开空闲连接并支持客户端判活；</li>
- *   <li>指标：独立 telemetry 前缀，避免与调度流混淆。</li>
- * </ul>
+ * 车辆监控 SSE 流：一次性 ticket 认证，与调度流共用超时与连接上限配置，
+ * 每 30s 发 ping 心跳，指标使用独立 telemetry 前缀。
  */
 @Service
 public class FleetTelemetryStreamServiceImpl implements FleetTelemetryStreamService {

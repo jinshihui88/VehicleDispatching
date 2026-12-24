@@ -11,16 +11,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.stereotype.Service;
 
 /**
- * 起终点吸附服务（V43 / P0-3.2）。
- *
- * <p>将起点/终点吸附到最近的道路节点或服务位接入边，避免使用原始坐标导致路线从建筑内部开始。
- *
- * <p>吸附规则：
- * <ol>
- *   <li>若请求已指定 originAccessNodeCode / destinationAccessNodeCode，直接使用该节点</li>
- *   <li>否则在园区内 ACTIVE 道路节点中查找最近的节点（haversine 距离）</li>
- *   <li>若最近距离超过 snapDistanceMeters 阈值，返回 null 表示无法吸附</li>
- * </ol>
+ * 起终点吸附：优先用请求指定的接入节点，否则在园区 ACTIVE 节点中取最近（haversine）；
+ * 超过 snapDistanceMeters 返回 null。
  */
 @Service
 @ConditionalOnExpression("${fsd.park.geo.enabled:true}")
@@ -34,15 +26,7 @@ public class RouteEndpointSnapper {
         this.roadNodeMapper = roadNodeMapper;
     }
 
-    /**
-     * 将坐标点吸附到最近的道路节点。
-     *
-     * @param point 原始坐标点（GCJ-02）
-     * @param parkId 园区ID
-     * @param accessNodeCode 已知接入节点编码（可选，若非 null 则直接返回该节点）
-     * @param snapDistanceMeters 吸附阈值（米），null 则使用默认值 50m
-     * @return 吸附结果；若无法吸附返回 null
-     */
+    /** 将 GCJ-02 坐标吸附到最近道路节点；accessNodeCode 非空时直接返回；snapDistanceMeters 默认 50m；无法吸附返回 null。 */
     public SnapResult snapToRoadNode(GeoPoint point, Long parkId, String accessNodeCode,
                                       Double snapDistanceMeters) {
         if (point == null) {
@@ -101,14 +85,7 @@ public class RouteEndpointSnapper {
         return roadNodeMapper.selectOne(wrapper);
     }
 
-    /**
-     * 吸附结果。
-     *
-     * @param nodeCode 道路节点编码
-     * @param snappedPoint 吸附后的坐标点
-     * @param distanceMeters 吸附距离（米）
-     * @param withinThreshold 是否在阈值内
-     */
+    /** 吸附结果：nodeCode 道路节点、snappedPoint 吸附坐标、distanceMeters 距离、withinThreshold 是否在阈值内。 */
     public record SnapResult(String nodeCode, GeoPoint snappedPoint, double distanceMeters, boolean withinThreshold) {
     }
 }

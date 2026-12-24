@@ -119,13 +119,7 @@ class GeofenceBreachServiceImplTest {
         verify(vehicleService).markUnavailable(eq(9001L));
     }
 
-    /**
-     * 回归闸门：展示包络 {@code DEFAULT-BOUNDARY} 不参与越界告警。
-     *
-     * <p>生产 2026-09-25 仍在产生 GEOFENCE_EXIT 异常，内容就是"车辆驶出围栏「展示包络」" ——
-     * 包络只有 4.74 km² 而受理范围 47.18 km²，车在合法服务区内跑也会被记异常，
-     * 且与受理判据（{@code OrderEndpointResolver} 明确不吃这层）自相矛盾。
-     */
+    /** 回归闸门：展示包络 DEFAULT-BOUNDARY（4.74 km²）不参与越界告警，受理范围 47.18 km² 内正常跑车不得报 GEOFENCE_EXIT。 */
     @Test
     void displayEnvelopeFenceMustNotProduceBreachExceptions() {
         ParkGeofenceEntity envelope = buildFence("WARN", null);
@@ -196,13 +190,7 @@ class GeofenceBreachServiceImplTest {
         verify(vehicleService, never()).markUnavailable(anyLong());
     }
 
-    /**
-     * 9.2：车辆位于东边界外侧 1mm 量级处（121.070001, 31.91），SHOULD 触发 GEOFENCE_EXIT。
-     *
-     * <p>注意：{@code resolveBufferMeters} 对 {@code BigDecimal.ZERO} 会回退到 15m 默认缓冲
-     * （因 {@code 0 > 0} 为 false）。若用 ZERO/默认缓冲，0.000001° ≈ 0.094m 的偏差会被抑制。
-     * 故此处使用 1mm 缓冲（{@code new BigDecimal("0.001")}），确保偏差 0.094m > 0.001m 触发告警。
-     */
+    /** 东边界外侧 1mm 量级（121.070001, 31.91）应触发 GEOFENCE_EXIT；须用 1mm 缓冲（ZERO 会回退 15m 默认缓冲，抑制 0.094m 偏差）。 */
     @Test
     void boundaryPointJustOutsideShouldTriggerBreach() {
         // 1mm 缓冲：v > 0 为 true，返回 0.001m；0.094m 偏差 > 0.001m → 不在缓冲内 → 触发告警

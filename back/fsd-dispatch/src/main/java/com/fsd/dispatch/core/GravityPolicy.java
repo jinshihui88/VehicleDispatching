@@ -6,34 +6,11 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 需求引力 / 运力压力策略（面试路线图 P0-3，最小可解释版）。
- *
- * <p>在 {@link RulePolicy} 之上加两个可解释项（委托而非复制，性质与 {@link ForecastAwarePolicy} 同构）：
- * <pre>
- * stationPressure(d, w, s) = d × w / max(s, 1)          —— 运力压力：需求越大、供给越少越紧
- * attraction(d, r)         = d / (r_km + ε_km)²         —— 需求引力：目的地越热、距离越近越有引力
- * total = ruleTotal + W_pull × stationPressure(homeDemand, 1, homeSupply)
- *                    − W_attr × attraction(destinationDemand, roadDistanceMetres / 1000)
- * </pre>
- *
- * <p>语义（三分钟讲法的骨架）：
- * <ul>
- *   <li><b>拉离惩罚（运力压力）</b>：把一台车从"在窗需求高、空闲供给少"的站区拉走，是这笔派单的绝对成本
- *       —— 与这单多急无关，所以不乘优先级系数（同 {@link ForecastAwarePolicy} 的取舍）。</li>
- *   <li><b>目的地引力</b>：车送完这单会落在卸货站区；那里在窗需求越大，车落位越有价值，按引力公式给抵扣。
- *       距离按 <b>km</b> 进平方项——用米会把该项平方压死（1100 m ⇒ 1/1.2e6），这是单位口径不是近似误差，
- *       ε 默认 0.05 km（50 m，远小于最近站距，不改变单调性）。</li>
- *   <li><b>硬约束优先</b>：本策略只重排调用方给定的候选清单；SOC 全链路可达与路网可达在候选构建时已被
- *       过滤（生产 canCompleteTaskWithSoc 语义），引力分数永远碰不到不可达车——这是构造保证，不是约定。</li>
- *   <li><b>失败回退</b>：候选不带引力事实（{@link DecisionInput.GravityView#NONE}）时引力项恒 0，
- *       逐位等于 {@link RulePolicy}；预测缺失在调用方就退化为 NONE。</li>
- * </ul>
- *
- * <p>批量撮合：HUNGARIAN 的代价矩阵用的就是各候选 totalScore，本策略接管时引力项自动进入成本矩阵——
- * 同一台车配高需求目的地 vs 低需求目的地的差别，逐单贪心看不见，全局撮合看得见。
- *
- * <p>{@code RankedCandidate.forecastPenalty} 槽位在本策略承载净引力调整（pull − attr，可负）：
- * 快照里"这一策略的调整项改了多少分"沿用同一个回答口子。
+ * 需求引力 / 运力压力策略：委托 {@link RulePolicy}，
+ * total = ruleTotal + W_pull × d×w/max(s,1) − W_attr × d/(r_km+ε_km)²。
+ * 距离用 km（用米会把引力项平方压死），ε 默认 0.05km；两项均不乘优先级系数。
+ * 只重排调用方候选（硬约束在候选构建时已过滤）；无引力事实时逐位等于 {@link RulePolicy}。
+ * 快照 forecastPenalty 槽位承载净引力调整（pull − attr，可负）。
  */
 public final class GravityPolicy implements DecisionPolicy {
 

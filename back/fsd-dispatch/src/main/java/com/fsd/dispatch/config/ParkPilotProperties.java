@@ -48,39 +48,18 @@ public class ParkPilotProperties {
     @Data
     public static class RoutePlanConfig {
 
-        /**
-         * A* 开关，默认开启。关闭后回退 Dijkstra 全量扩展（回滚开关）。
-         *
-         * <p>当图内节点 GPS 覆盖不一致（部分节点带 coordLng/coordLat、部分仅有 schematic
-         * 像素坐标）时，边权会在"米"与"像素"之间混用，启发函数不再可采纳，此时无论该开关
-         * 取值如何都会自动回退 Dijkstra，以保证最优性。
-         */
+        /** A* 开关（默认开）；关闭回退 Dijkstra。节点 GPS 覆盖不一致时强制回退 Dijkstra 以保证最优性。 */
         private boolean aStarEnabled = true;
 
         /**
-         * 加权 A* 的启发权重 w（T-05）：f(n) = g(n) + w · h(n)。
-         *
-         * <p>取值语义：
-         * <ul>
-         *   <li>{@code 1.0}（默认）= 标准 A*，h 可采纳且一致，保证最优解</li>
-         *   <li>{@code >1.0} = 加权 A*，牺牲最优性换取搜索规模：解代价上界为 {@code w × 最优代价}，
-         *       展开节点数随 w 增大而下降，适用于"路径质量可让步、规划时延敏感"的场景</li>
-         * </ul>
-         * 取值小于 1.0 会被夹取为 1.0（w&lt;1 只会削弱启发强度，不产生收益）。
+         * 加权 A* 启发权重 w：f(n)=g(n)+w·h(n)。1.0 为标准 A*（保证最优）；>1.0 牺牲最优性换搜索规模，
+         * 解代价上界 w×最优代价；<1.0 夹取为 1.0。
          */
         private double aStarWeight = 1.0D;
 
         /**
-         * 路网图 JVM 内缓存存活时间（毫秒）；<=0 表示每次全量重查（修复前行为，仅用于回滚）。
-         *
-         * <p>选车路径原先每台候选车触发 6 次全量节点+路段查询，是热路径时延的主要成因；
-         * 该"P95 277 ms"是 **H2 合成基准**口径（100 车 500 单 1000 节点），本机真 MySQL 实测是
-         * P50 179.7 ms / P95 696.5 ms（带 95% CI，见路线图 §13.81）。引这个数必须同时报仪表。
-         * 放大到 M2E 的 400-600 节点规模后会退化成秒级。缓存放在进程内而不是 Redis：
-         * 邻接表是 MB 量级，走 Redis 反而把时延抬回网络往返。
-         *
-         * <p>代价是路段临时封路时间窗（access_state / blocked_from）最多滞后一个 TTL，
-         * 且围栏/路网变更需等到过期或调用 invalidateGraphCache 才生效。
+         * 路网图 JVM 缓存存活时间（毫秒）；≤0 每次全量重查（仅回滚用）。
+         * 缓存避免选车热路径重复查询；代价是封路时间窗与围栏变更最多滞后一个 TTL，需过期或 invalidateGraphCache 生效。
          */
         private long graphCacheTtlMs = 60_000L;
     }
@@ -95,12 +74,7 @@ public class ParkPilotProperties {
 
         private BigDecimal anchorLat = new BigDecimal("31.961977");
 
-        /**
-         * 画布米制宽/高。**类型必须是 BigDecimal**：§13.30 画布重定标后真值是 2215.50 × 1891.50 m
-         * （与 {@code back/sql/seed/zjf_geo.sql} 的 {@code t_park} 行同源），而 {@code application.yml}
-         * 的默认值就写着 {@code 1891.5} —— 曾是 Integer，宿主机不起 env 直接
-         * {@code NumberFormatException} 起不来（实测于 §13.54）。
-         */
+        /** 画布米制宽/高，类型必须 BigDecimal（真值 2215.50 × 1891.50m，Integer 会因小数配置启动失败）。 */
         private BigDecimal parkWidthMeters = new BigDecimal("2215.50");
 
         private BigDecimal parkHeightMeters = new BigDecimal("1891.50");
@@ -118,30 +92,14 @@ public class ParkPilotProperties {
         private List<GeoReferencePoint> referencePoints = new ArrayList<>();
 
         /**
-         * 任意点下单的吸附半径（米，按 GPS 大圆距离量，不按示意 px —— px 两轴比例不同，
-         * 横向 1.226 m/px、纵向 0.741 m/px，拿 px 当米会按航向摆 ±23%）。
-         *
-         * <p>250 m 不是拍的：2026-09-23 对现役 417 个可派单节点按 250 m 栅格量"到最近节点"距离，
-         * 66.27 km² 提取框里当时只有 <b>32.2 km²（49%）</b>落在这个半径内（150 m 只剩 18.0 km²）。
-         * 服务范围按"吸得到"定档、不按图框大小定；W2-c 拆边 + W3-c 重画围栏后的<b>现值是 47.18 km²
-         * （1 片 ACTIVE 围栏 `ZJF-ZONE-SVC-01`）</b>，32.2 是那次标定的历史量。
-         * 超出半径一律拒单并给原因，
-         * 不允许静默兜底成穿墙直线（§0.2 那条死守卫就是这么把不可达伪装成可达的）。
+         * 任意点下单吸附半径（米，按 GPS 大圆距离量，不按示意 px）。
+         * 超半径一律拒单并给原因，不静默兜底为穿墙直线。
          */
         private double orderSnapMeters = 250D;
 
         /**
-         * W2-e：画线/仿真的路线规划源。
-         *
-         * <p>{@code true}（默认）= 先问**现役 DB 路网**（{@code t_road_segment}，446 节点那张图，
-         * 边折线已由 §13.90 带进 {@link com.fsd.dispatch.road.ParkRoadGraph}）；
-         * 图上跑不通再退回下面两条老路。
-         * <p>{@code false} = 退回改之前的行为：只走 {@code pilot_osm_geo.json} 那 30 条折线
-         * （bbox 仅 3.195 km²）+ 手工走廊。
-         *
-         * <p>为什么默认要开：这一路只覆盖 3.195 km²，服务范围里绝大部分位置拿不到真几何，
-         * 只能得到空折线的 {@code STRAIGHT_LINE} —— 那正是"路线不沿实路"的成因（§13.89）。
-         * 留这个开关是为了**回滚不用改代码**。
+         * 画线/仿真路线规划源：true（默认）优先查现役 DB 路网，不通再退回老折线与手工走廊；
+         * false 仅用旧 pilot_osm_geo.json（3.195 km²），留作回滚开关。
          */
         private boolean routeSourceFromGraph = true;
 

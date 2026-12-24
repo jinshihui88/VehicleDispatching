@@ -6,14 +6,7 @@ import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerIntercept
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * MyBatis-Plus 拦截器配置。
- *
- * <p>SEC-17 修复：启用 {@link PaginationInnerInterceptor}，让 {@code selectPage}
- * 查询通过参数绑定生成标准的 {@code LIMIT ?} 子句，而不是由调用方拼接
- * {@code .last("LIMIT " + n)} 字符串。这样即使 limit 值在服务端做了上限约束，
- * 也能消除 SQL 注入面。
- */
+/** MyBatis-Plus 配置：启用 {@link PaginationInnerInterceptor} 以参数绑定生成 LIMIT ?，消除拼接 SQL 注入面。 */
 @Configuration
 public class MybatisPlusConfig {
 

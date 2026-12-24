@@ -27,12 +27,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
-/**
- * 真车上报的坐标契约（路线图 §7.2 定约，实测缺陷见《已完成工作记录》§13.49）。
- *
- * <p>钉三件事：车端 GPS 的 GCJ-02 必须**原样**入库（旧的 vehicle 侧再转一次 WGS→GCJ 会把位置挪走
- * 上百米）；缺 GPS 时才允许由园区像素反算；两条都不可得时**拒收**，而不是把 {@code x/y} 当经纬度落库。
- */
+/** 真车上报坐标契约：GCJ-02 原样入库（不得二次转换）、缺 GPS 才由园区像素反算、两者皆无则拒收。 */
 class VehicleGatewayServiceImplTest {
 
     private static final BigDecimal GCJ_LNG = new BigDecimal("121.080681");

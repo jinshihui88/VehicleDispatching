@@ -31,13 +31,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/**
- * 性能优化方案 P0-2：整园快照的 500ms 请求合流。
- *
- * <p>要守的行为有两条，且互相拉扯：TTL 内**只组装一次**（这是省掉的那 41 次 SELECT / 70 次 Redis 往返），
- * 以及 TTL 一过**必须换新的**（500ms 是对大屏承诺的新鲜度上界，缓存不能变成第二份真相）。
- * 这里用真实时钟测过期，所以每个过期用例多等 600ms。
- */
+/** 整园快照 500ms 请求合流：TTL 内只组装一次，TTL 过后必须换新（用真实时钟测过期，每个过期用例多等 600ms）。 */
 @ExtendWith(MockitoExtension.class)
 class ParkPilotServiceImplSnapshotCacheTest {
 

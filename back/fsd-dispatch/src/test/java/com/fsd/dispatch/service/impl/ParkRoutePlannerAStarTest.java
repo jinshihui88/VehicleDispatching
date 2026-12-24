@@ -27,18 +27,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/**
- * ALG-A* 回归：A* 与 Dijkstra 的最优性一致性与搜索规模对比。
- *
- * <p>覆盖点：
- * <ul>
- *   <li>A* 在带障碍网格上返回与 Dijkstra 等价的最优总代价</li>
- *   <li>A* 展开节点数少于 Dijkstra（启发函数剪枝收益）</li>
- *   <li>MAPF 边惩罚下两种算法仍给出相同最优代价（惩罚只增大边权，不破坏可采纳性）</li>
- *   <li>节点 GPS 覆盖混用时自动回退 Dijkstra（避免米/像素混算导致次优路径）</li>
- *   <li>不可达时 planAStar 返回空路径，shortestNodePathWithPenalties 抛 PARK_ROUTE_NOT_FOUND</li>
- * </ul>
- */
+/** ALG-A* 回归：与 Dijkstra 最优代价一致、展开更少；MAPF 边惩罚下仍一致；
+ * GPS 混用自动回退 Dijkstra；不可达返回空路径/抛 PARK_ROUTE_NOT_FOUND。 */
 @ExtendWith(MockitoExtension.class)
 class ParkRoutePlannerAStarTest {
 

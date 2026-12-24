@@ -11,14 +11,8 @@ import java.util.List;
 import java.util.concurrent.ConcurrentLinkedDeque;
 
 /**
- * 仿真运动状态：单台车的可变运行态。
- *
- * <p><b>线程契约（#25）</b>：state 由仿真 tick 线程写，但 HTTP 读线程会在
- * {@code buildSnapshots} 里对同一份 state 调 {@code publishTelemetry}——所以
- * <b>轨迹容器必须是并发容器</b>：{@code trail} 与 {@code geoTrail} 曾是
- * ArrayDeque/ArrayList，压测第 1 轮在读线程迭代时被 tick 线程的
- * add/淘汰打断，抛 {@code ConcurrentModificationException}（/park/vehicles 5xx 一次）。
- * {@code route} / {@code plannedGeoPolyline} 走整体引用替换，本就安全，保持 List。
+ * 仿真运动状态：tick 线程写、HTTP 读线程读，故 trail/geoTrail 必须用并发容器（防 ConcurrentModificationException）；
+ * route/plannedGeoPolyline 走整体引用替换，保持 List。
  */
 public class SimulationMotionState {
 

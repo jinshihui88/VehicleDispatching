@@ -13,24 +13,11 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
 /**
- * 阶段八 8.4：充电触发阈值 Redis 热更新解析器。
- *
- * <p>优先级：Redis key &gt; {@link FleetEnergyProperties}（YAML/默认值）。
- * 修改 Redis 中对应 key 后，下个调度周期（最长 {@link #CACHE_TTL_SECONDS} 秒）生效，无需重启服务。
- *
- * <p>支持的 Redis Key（值必须为 0-100 的整数百分比字符串）：
- * <ul>
- *   <li>{@code fsd:config:energy:return-to-charge-threshold}</li>
- *   <li>{@code fsd:config:energy:min-assignable-soc}</li>
- *   <li>{@code fsd:config:energy:charge-complete-soc}</li>
- *   <li>{@code fsd:config:energy:critical-soc-threshold}</li>
- *   <li>{@code fsd:config:energy:low-soc-threshold}（P1-2 起并档）</li>
- * </ul>
- *
- * <p>设计：本地缓存 5 秒，避免高频调度场景下对 Redis 的轮询压力。
- * 缓存按 key 维度独立过期，未命中的 key 回退到 YAML 配置。
- * P1-2 起每次解析记录<b>来源（REDIS/YAML）与生效时间</b>并在值变化时打日志——
- * "现在到底是哪个值在生效"不再靠猜（{@link #describe()}）。
+ * 充电触发阈值 Redis 热更新解析器：Redis key &gt; {@link FleetEnergyProperties}，
+ * 本地缓存 {@link #CACHE_TTL_SECONDS} 秒，
+ * 缓存按 key 独立过期，未命中回退 YAML；值须为 0-100 整数百分比字符串。
+ * 支持的 key：fsd:config:energy:{return-to-charge-threshold, min-assignable-soc, charge-complete-soc,
+ * critical-soc-threshold, low-soc-threshold}；{@link #describe()} 输出来源与生效时间。
  */
 @Component
 public class FleetEnergyThresholdResolver {

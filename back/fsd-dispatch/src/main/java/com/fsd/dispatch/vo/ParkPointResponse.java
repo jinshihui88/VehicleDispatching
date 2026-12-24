@@ -27,11 +27,6 @@ public class ParkPointResponse {
     /** 车位状态（FREE / RESERVED / OCCUPIED / …），同上：非车位点为 null。 */
     private String status;
 
-    /**
-     * 占着这个位的车 id（给"点车位看谁占着"用），空位为 null。
-     *
-     * <p>刻意只带 id 不带车号：车位层是页面载入时一次读的，而要看车号的那两个视图
-     * （大屏、工作台）本来就轮询着整车队快照，在那边按 id 查表比在这里多打一次 join 便宜。
-     */
+    /** 占位车辆 id（空位为 null）；仅带 id 不带车号，避免车位层每次加载多打一次 join。 */
     private Long occupiedVehicleId;
 }

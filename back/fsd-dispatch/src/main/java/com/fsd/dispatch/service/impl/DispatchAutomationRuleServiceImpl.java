@@ -130,13 +130,8 @@ public class DispatchAutomationRuleServiceImpl implements DispatchAutomationRule
         return false;
     }
 
-    /**
-     * 错峰返充（§13.14③ 的数字支持）：园区预测压力高于阈值时，先不把这辆低电车送去充电，
-     * 把运力留在派单上。安全兜底在 {@link EnergyForecastService#shouldDeferReturnToCharge} 内部 ——
-     * SOC 已接近临界时永不推迟；没有预测数据时该方法返回 false，等价于接线前的纯阈值行为。
-     *
-     * <p>换电不走这条路：换电站不等排队，推迟没有收益。
-     */
+    /** 错峰返充：预测压力超阈值时暂缓送低电车去充电，换电不走此路；
+     * SOC 临界或预测缺失时不推迟（见 {@link EnergyForecastService#shouldDeferReturnToCharge}）。 */
     private boolean deferChargeReturn(Long parkId, VehicleEntity vehicle, int soc, DispatchAutomationRuleEntity rule) {
         if (!energyForecastService.shouldDeferReturnToCharge(LocalDate.now(), parkId, soc)) {
             return false;

@@ -28,16 +28,8 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
 /**
- * 路线图 §7.4「暂停开关要能审计」：谁、什么时候、因为什么按下了紧急停止。
- *
- * <p>走完整 HTTP 栈而不是单测，是因为这三列（{@code pause_reason} / {@code paused_by} /
- * {@code paused_at}）在本项目历史上**从来没有被写过一次** —— V43 建了表，写路径却硬编码
- * {@code paused_by='dispatch-api'}、原因列无人赋值。单测只会跟着实现一起错，只有真 SQL 落库
- * 再读回来才证明"列存在且被填"。</p>
- *
- * <p>身份用 {@code requestAttr} 直接注入：测试 {@code yml} 里 {@code fsd.security.admin.enabled=false}
- * 只关掉拦截器，控制器里显式的 {@code requireAdmin} 仍然生效（与 {@code AdminDispatchPauseController}
- * 的既有行为一致）。真实的登录口令不在仓库里，也不该出现在测试里。</p>
+ * 紧急暂停审计集成测试：走完整 HTTP 栈验证 pause_reason / paused_by / paused_at 真实落库。
+ * 身份用 requestAttr 注入（关闭拦截器后控制器 requireAdmin 仍生效）。
  */
 @SpringBootTest(classes = FsdCoreApplication.class)
 @AutoConfigureMockMvc

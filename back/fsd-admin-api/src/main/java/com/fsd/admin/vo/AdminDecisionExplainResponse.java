@@ -6,13 +6,7 @@ import java.util.List;
 import lombok.Builder;
 import lombok.Data;
 
-/**
- * 一次派单决策的可证明解释（路线图 §7.3）。
- *
- * <p>回答的是三件事：<b>为什么是这台车</b>（候选分项）、<b>比次优好多少</b>（分差与并列数）、
- * <b>漏斗在哪一层把候选清掉</b>（失败时）。数字全部来自 {@code t_dispatch_decision_snapshot}，
- * 不做二次计算，避免解释与实际判定漂移。
- */
+/** 派单决策解释：候选分项、与次优的分差、候选漏斗淘汰原因；数据直接取自决策快照，不做二次计算。 */
 @Data
 @Builder
 public class AdminDecisionExplainResponse {

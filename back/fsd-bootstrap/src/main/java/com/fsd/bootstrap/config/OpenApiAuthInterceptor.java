@@ -13,14 +13,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
-/**
- * 开放接口鉴权拦截器。
- *
- * <p>拦截 {@code /api/open/**} 路径：校验请求头 {@code X-Api-Key} 对应的
- * {@code t_external_api_key} 记录（未删除且状态为 ACTIVE），按 Key 的
- * {@code rate_limit_per_minute} 做按分钟限流，并节流更新 totalCalls/lastUsedAt。
- * 校验通过后把 Key 的 ID 与名称写入请求属性，供后续接口使用。
- */
+/** 开放接口鉴权：校验 X-Api-Key（ACTIVE 且未删除）、按 Key 分钟限流并更新调用统计，通过后写入请求属性。 */
 @Component
 public class OpenApiAuthInterceptor implements HandlerInterceptor {
 
@@ -39,16 +32,8 @@ public class OpenApiAuthInterceptor implements HandlerInterceptor {
         this.apiKeyMapper = apiKeyMapper;
     }
 
-    /**
-     * 请求预处理：校验 X-Api-Key、执行限流并记录调用统计。
-     *
-     * @param request  当前 HTTP 请求
-     * @param response 当前 HTTP 响应
-     * @param handler  被调用的处理器
-     * @return 恒为 true（校验失败时抛出 BusinessException）
-     * @throws BusinessException 缺少 API Key（OPEN_API_KEY_REQUIRED）、Key 无效
-     *                           （OPEN_API_KEY_INVALID）或超过限流（OPEN_API_RATE_LIMIT）
-     */
+    /** 校验 X-Api-Key、限流并记录调用统计；失败抛
+     * OPEN_API_KEY_REQUIRED / OPEN_API_KEY_INVALID / OPEN_API_RATE_LIMIT。 */
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
         // SEC-04 修复：API Key 只能通过 X-Api-Key 请求头传递。
@@ -81,15 +66,7 @@ public class OpenApiAuthInterceptor implements HandlerInterceptor {
         return true;
     }
 
-    /**
-     * 对指定 API Key 做按分钟固定窗口限流。
-     *
-     * <p>以 {@code keyId:分钟数} 为窗口键，在当前 JVM 的 ConcurrentHashMap 中原子计数；
-     * 超过 {@code rateLimitPerMinute}（为空时默认 120）则累加 rateLimitHits 并抛异常。
-     *
-     * @param entity 已通过校验的 API Key 记录
-     * @throws BusinessException 当前分钟调用次数超过限流阈值（OPEN_API_RATE_LIMIT）
-     */
+    /** 按分钟固定窗口限流（keyId + epoch 分钟，默认 120 次/分），超限累加 rateLimitHits 并抛异常。 */
     private void checkRateLimit(ExternalApiKeyEntity entity) {
         int limit = entity.getRateLimitPerMinute() == null ? 120 : entity.getRateLimitPerMinute();
         long minute = System.currentTimeMillis() / 60_000L;
@@ -107,13 +84,7 @@ public class OpenApiAuthInterceptor implements HandlerInterceptor {
         cleanupExpiredWindows(minute);
     }
 
-    /**
-     * 清理已过期（分钟已翻篇）的限流窗口，防止 Map 无限增长。
-     *
-     * <p>仅当窗口数量达到 128 时才执行清理，避免每次请求都遍历 Map。
-     *
-     * @param currentMinute 当前分钟数（epoch 分钟）
-     */
+    /** 清理已翻篇的限流窗口，窗口数达 128 时触发，避免 Map 无限增长。 */
     private void cleanupExpiredWindows(long currentMinute) {
         // 控制内存占用：丢弃已经翻过分钟的窗口。仅当 Map 中
         // 积累了足够多的过期条目时才触发清理。

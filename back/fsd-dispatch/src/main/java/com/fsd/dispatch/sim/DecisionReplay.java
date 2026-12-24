@@ -17,30 +17,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * P0-1 读库 replay（决策级审计，面试路线图）：JDBC 只读直连，对 {@code t_dispatch_decision_snapshot}
- * 的每条历史决策做三件事：
- * <ol>
- *   <li><b>漏斗统计</b>：candidateTotal → freshTelemetry → socEligible → socChain → reachable →
- *       evaluated，逐级均值与保留率——"没有车可派"发生在哪一级，从这里读；</li>
- *   <li><b>一致性审计</b>：winner 是否真是候选里总分最低（argmin）、scoreGap 是否等于 runnerUp−winner、
- *       tieCount 是否与 ε 内并列数一致——快照是"为什么选这台车"的证据，证据自洽才谈得上回放；</li>
- *   <li><b>影子面</b>：shadowAgreed 率与 shadowRegret 均值/最大（有影子记录的行）。</li>
- * </ol>
- *
- * <p>上下文统计（表存在才统计，缺表降级 N/A）：{@code t_order} 状态分布、{@code t_vehicle} 状态分布、
- * {@code t_fleet_telemetry_point} 行数——满足"读取订单、车辆状态、决策快照和遥测"的口径。
- *
- * <p><b>边界（2026-09-27 裁定）</b>：{@code candidatesJson} 只存 top-5 分量（distance/socMargin/
- * bonus/total），没有原始入参（soc/路网距离/压力/引力视图），所以本审计做<b>分量级一致性</b>，
- * 不做反事实重派——反事实 replay 需要 Flyway 给快照补原始入参字段，那是口径变更，未裁不动。
- *
- * <p>用法（对真实库；纯只读，不写任何表）：
- * <pre>
- *   java -cp back/fsd-dispatch/target/classes com.fsd.dispatch.sim.DecisionReplay \
- *     --url jdbc:mysql://127.0.0.1:3306/fsd_core --user root --password xxx \
- *     [--limit 2000] [--out reports/experiments/decision-replay.md]
- * </pre>
- * 退出码恒 0；不一致条目在报告里逐条列出。
+ * 读库 replay（JDBC 只读）：统计决策漏斗、校验快照一致性（winner/scoreGap/tieCount）、汇总影子一致率与 regret。
+ * 上下文另统计订单/车辆状态分布与遥测行数；candidatesJson 仅存 top-5 分量，故只做分量级一致性，不做反事实重派。
+ * 用法：java -cp back/fsd-dispatch/target/classes com.fsd.dispatch.sim.DecisionReplay
+ *   --url ... --user ... --password ... [--limit 2000] [--out ...]
  */
 public final class DecisionReplay {
 

@@ -17,12 +17,8 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
 /**
- * 交通管制暂停区（§7.4）：<b>MySQL = 真相</b>，Redis 只做<b>带 TTL 的运行态缓存</b>。
- *
- * <p>修复前三条隐患一并解决：① 裸 {@code set} 无 TTL；② 无落库来源，Redis 不可从真相重建；
- * ③ JVM 内存兜底 {@code ConcurrentHashMap} 跨重启/多副本不一致（且是唯一"消失即失效"的假兜底）。
- * 现读走 cache-aside（miss 回真相表并回填缓存），写走「先落库、再刷新缓存」。
- * Redis 不可用时直接读库，功能不因缺缓存而退化，只是少了缓存加速。
+ * 交通管制暂停区：MySQL 为真相，Redis 为带 TTL 运行态缓存；读走 cache-aside，写先落库再刷新缓存。
+ * Redis 不可用时直接读库，功能不退化。
  */
 @Slf4j
 @Service

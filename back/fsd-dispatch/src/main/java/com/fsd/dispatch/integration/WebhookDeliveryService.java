@@ -54,7 +54,8 @@ public class WebhookDeliveryService {
     @Value("${fsd.webhook.allowed-domains:}")
     private String allowedDomainsRaw;
 
-    /** 熔断打开后的冷却窗口（秒）；窗口过后放行一次探测，见 {@link #isCircuitOpen(WebhookSubscriptionEntity, java.time.LocalDateTime)}。 */
+    /** 熔断打开后的冷却窗口（秒）；窗口过后放行一次探测，
+     * 见 {@link #isCircuitOpen(WebhookSubscriptionEntity, java.time.LocalDateTime)}。 */
     @Value("${fsd.webhook.circuit-cooldown-seconds:300}")
     private long circuitCooldownSeconds = 300L;
 
@@ -178,17 +179,7 @@ public class WebhookDeliveryService {
         return false;
     }
 
-    /**
-     * SEC-15 / 阶段七 7.2: 校验回调 URL 安全性。
-     *
-     * <p>检查顺序：
-     * <ol>
-     *   <li>基本格式校验（scheme、host）</li>
-     *   <li>阶段七 7.2：域名白名单检查（当 fsd.webhook.allowed-domains 非空时启用）</li>
-     *   <li>SEC-15：IP 地址 SSRF 防御（拒绝私有/环回/链路本地/云元数据地址）</li>
-     * </ol>
-     * 域名白名单与 IP 检查叠加使用，提供纵深防御。
-     */
+    /** 校验回调 URL：格式 → 域名白名单（fsd.webhook.allowed-domains 非空时）→ SSRF 防御（拒绝私有/环回/链路本地/云元数据 IP）。 */
     private void assertCallbackUrlSafe(String rawUrl) {
         if (rawUrl == null || rawUrl.isBlank()) {
             throw new IllegalArgumentException("callback URL is empty");
@@ -301,13 +292,7 @@ public class WebhookDeliveryService {
         return isCircuitOpen(sub, LocalDateTime.now());
     }
 
-    /**
-     * 熔断带冷却半开（§7.2）。修复前 OPEN 是终态：{@code failure_count} 只增不减，唯一的归零点
-     * 在投递成功分支，而该分支在熔断打开后永不可达 —— 连续失败 5 次后订阅永久静默，
-     * 只有管理端编辑订阅才会恢复。冷却窗口过后放行探测请求，成功即由成功分支自然归零。
-     *
-     * <p>没有失败时间戳的历史行仍按打开处理：它拿不到窗口起点，等下一次失败写入后即可计时。
-     */
+    /** 熔断冷却半开：OPEN 后过冷却窗口放行一次探测，成功即归零；无失败时间戳的历史行仍按打开处理。 */
     boolean isCircuitOpen(WebhookSubscriptionEntity sub, LocalDateTime now) {
         Integer failures = sub.getFailureCount();
         if (failures == null || failures < CIRCUIT_BREAKER_FAILURES) {

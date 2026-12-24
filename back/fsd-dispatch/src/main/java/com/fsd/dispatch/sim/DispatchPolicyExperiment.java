@@ -7,17 +7,10 @@ import java.nio.file.Path;
 import java.util.List;
 
 /**
- * P0-1 离线实验入口（面试路线图）：同一份订单流（同种子同重复次数）下比较在位 RULE、
- * 批量撮合（匈牙利）与 FORECAST（预测感知），并做 grayPercent 分侧扫描；
- * 每张表同时有收益与代价指标，判语只在配对差 95% CI 不跨 0 时给方向。
- *
- * <p>纯 JVM（无 DB/Redis/RabbitMQ/Spring），产物是算法相对比较证据，<b>不是线上承载证据</b>。
- * 用法（仓库根目录）：
- * <pre>
- *   mvn -pl fsd-dispatch -am compile -DskipTests -q
- *   java -cp back/fsd-dispatch/target/classes com.fsd.dispatch.sim.DispatchPolicyExperiment [输出路径.md]
- * </pre>
- * 系统属性：{@code bench.seed}（默认 20260921）、{@code bench.repeats}（默认 40）。
+ * 离线实验入口：同种子同重复次数下比较 RULE、匈牙利批量撮合与 FORECAST，并做 grayPercent 分侧扫描；
+ * 判语仅在配对差 95% CI 不跨 0 时给方向。系统属性 bench.seed / bench.repeats。
+ * 用法：java -cp back/fsd-dispatch/target/classes
+ *   com.fsd.dispatch.sim.DispatchPolicyExperiment [输出路径.md]
  */
 public final class DispatchPolicyExperiment {
 

@@ -6,12 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/**
- * §2.1 实现 B 的算式断言。权重与 {@link RulePolicyTest} 完全一致，好让"委托基线"可直接对照。
- *
- * <p>三类必须钉住的行为：压力全 0 时逐位等于规则策略（回退基线）；压力项按 {@code pressure*weight} 加进总分
- * 且<b>不</b>乘优先级系数；以及压力足以翻转"就近选车"从而体现错峰。
- */
+/** 预测感知策略算式断言（权重同 {@link RulePolicyTest}）：压力全 0 逐位等于规则策略；压力项不乘优先级系数；足以翻转就近选车。 */
 class ForecastAwarePolicyTest {
 
     private static final double EPS = 1e-6;

@@ -2,15 +2,7 @@ package com.fsd.dispatch.core;
 
 import java.util.List;
 
-/**
- * 一次选车决策的过程记录，用于在决策返回后写出可证明的快照（§7.3）。
- *
- * <p>每一层过滤留下通过数，是因为「派单失败原因分布」必须能区分：无车可派 / 遥测过期 /
- * SOC 不足 / 全链路 SOC 不足 / 路网不可达 / MAPF 冲突，这些在单一 failReason 里会被压平。
- *
- * <p>策略档案只留标量（profileId / 类型 / 分桶 / 臂），不把带 Spring 注解的配置 bean 带进
- * {@code core} 包 —— 否则 §7.1 的"内核可离线回放或换语言移植"就不成立。
- */
+/** 一次选车决策的过程记录：逐层过滤通过数用于区分无车/遥测过期/SOC 不足/路网不可达/MAPF 冲突等失败原因；策略档案只留标量。 */
 public final class DecisionTrace {
 
     private Long parkId;

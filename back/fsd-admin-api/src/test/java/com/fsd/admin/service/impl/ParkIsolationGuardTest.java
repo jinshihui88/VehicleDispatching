@@ -16,12 +16,7 @@ import com.fsd.vehicle.vo.VehicleAdminListItemResponse;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- * 路线图 2.1 / 8.1：跨园区隔离自动化契约。
- *
- * <p>园区 A 的订单/任务/车辆快照不得命中园区 B 的作用域判定；
- * parkId 为空表示全局视图，放行所有记录。</p>
- */
+/** 跨园区隔离契约：园区 A 的数据不得命中园区 B 的作用域；parkId 为空表示全局视图。 */
 class ParkIsolationGuardTest {
 
     private static final long PARK_A = 1L;

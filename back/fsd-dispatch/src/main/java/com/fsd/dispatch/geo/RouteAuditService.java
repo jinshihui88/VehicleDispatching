@@ -25,28 +25,7 @@ public class RouteAuditService {
         this.routeAuditMapper = routeAuditMapper;
     }
 
-    /**
-     * 保存路线规划审计记录。
-     *
-     * @param routeId 路线ID
-     * @param parkId 园区ID
-     * @param mapVersionId 地图版本ID
-     * @param mapVersionCode 地图版本编码
-     * @param routeMode 路线模式
-     * @param source 路线来源
-     * @param origin 起点
-     * @param destination 终点
-     * @param plannedPolyline 规划 polyline JSON
-     * @param plannedLengthMeters 规划长度
-     * @param collisionChecked 是否经过碰撞校验
-     * @param crossesBuilding 是否穿越建筑
-     * @param crossesRiver 是否穿越河道
-     * @param unreachableReason 不可达原因
-     * @param status 状态
-     * @param taskId 任务ID
-     * @param vehicleId 车辆ID
-     * @return 保存后的审计记录ID
-     */
+    /** 保存路线规划审计记录，返回审计记录 ID。 */
     public Long saveRouteAudit(String routeId, Long parkId, Long mapVersionId, String mapVersionCode,
                                 String routeMode, String source,
                                 GeoPoint origin, GeoPoint destination,

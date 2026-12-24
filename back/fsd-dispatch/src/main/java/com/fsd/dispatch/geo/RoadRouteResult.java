@@ -3,22 +3,8 @@ package com.fsd.dispatch.geo;
 import com.fsd.dispatch.geo.ParkGeoTransformService.GeoPoint;
 import java.util.List;
 
-/**
- * 路线规划结果（V43 增强：携带路线契约元数据）。
- *
- * <p>新增字段是 V43 落的"路线契约元数据"（原引用的路线图文档已随 2026-09-22 文档收敛删除）：
- * <ul>
- *   <li>{@code routeId} — 路线唯一标识，用于审计与重规划追溯</li>
- *   <li>{@code mapVersion} — 规划时使用的地图数据版本编码</li>
- *   <li>{@code segmentPath} — 路段编码序列（from&gt;to 节点对），用于绑定执行版本</li>
- *   <li>{@code routeMode} — REAL_ROAD / STRAIGHT_LINE</li>
- *   <li>{@code vehicleFit} — 车辆 profile 是否通过宽度/等级/车型过滤</li>
- *   <li>{@code collisionChecked} — 是否经过两层碰撞校验</li>
- *   <li>{@code reservationStatus} — 服务位/充电桩预约状态</li>
- *   <li>{@code snapDistanceMeters} — 起终点吸附距离</li>
- *   <li>{@code maxOffRoadMeters} — 最大离路距离</li>
- * </ul>
- */
+/** 路线规划结果：携带路线契约元数据（routeId、mapVersion、segmentPath、routeMode、vehicleFit、
+ * collisionChecked、reservationStatus、吸附与离路距离）。 */
 public record RoadRouteResult(
         List<GeoPoint> polyline,
         double distanceMeters,

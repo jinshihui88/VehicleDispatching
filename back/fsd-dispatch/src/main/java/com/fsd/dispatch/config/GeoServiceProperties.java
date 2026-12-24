@@ -4,16 +4,7 @@ import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
-/**
- * PostGIS 地理服务接入配置（GEO-PG）。
- *
- * <p>默认<b>关闭</b>：关闭时所有空间判断走原有 {@code GeoPolygonUtils} Java 手算路径，
- * 生产行为与接入前完全一致。开启后走 PostGIS，失败自动降级回手算，不抛出到调用方。
- *
- * <p>之所以能安全开启：{@code geo-py/tests/test_java_parity.py} 已在每张真实围栏的
- * 外接矩形上跑 60x60 网格，逐点比对 {@code ST_Contains} 与 {@code GeoPolygonUtils.contains}，
- * 要求 100% 一致。
- */
+/** PostGIS 地理服务配置：默认关闭走 {@code GeoPolygonUtils} 手算；开启后失败自动降级回手算（已验证 100% 一致）。 */
 @Data
 @Component
 @ConfigurationProperties(prefix = "fsd.geo-service")

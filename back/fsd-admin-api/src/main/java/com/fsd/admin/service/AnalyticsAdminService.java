@@ -37,12 +37,7 @@ public interface AnalyticsAdminService {
 
     AdminPeakCompareResponse getPeakCompare(String period, Long parkId);
 
-    /**
-     * 补能需求预测 24 小时剖面（ALG-FC，只读）。
-     *
-     * @param date   预测日期，为空取当天
-     * @param parkId 园区，为空取默认园区
-     */
+    /** 补能需求预测 24 小时剖面（只读）；date 默认当天，parkId 默认园区。 */
     AdminAnalyticsEnergyForecastResponse getEnergyForecast(LocalDate date, Long parkId);
 
     byte[] exportPdf(LocalDate date, Long parkId);

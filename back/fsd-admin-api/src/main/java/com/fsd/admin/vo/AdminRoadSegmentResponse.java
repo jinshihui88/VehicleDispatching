@@ -31,7 +31,8 @@ public class AdminRoadSegmentResponse {
     /** P1-1: 道路等级（ARTERIAL/SECONDARY/SERVICE_ROAD） */
     private String roadClass;
 
-    /** P1-2: 通行语义（DRIVABLE/BLOCKED/PEDESTRIAN_ONLY/SERVICE_ONLY/RESTRICTED/NO_STOP/LOADING_ONLY/CHARGING_ACCESS） */
+    /** P1-2: 通行语义（DRIVABLE/BLOCKED/PEDESTRIAN_ONLY/SERVICE_ONLY/
+     * RESTRICTED/NO_STOP/LOADING_ONLY/CHARGING_ACCESS） */
     private String accessState;
 
     /** P1-1: 道路几何 GeoJSON LineString */

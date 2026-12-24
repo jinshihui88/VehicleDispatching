@@ -7,13 +7,7 @@ import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 import org.springframework.stereotype.Component;
 
-/**
- * 派单任务锁指标（路线图 §7.3）。
- *
- * <p>计数与耗时都以 Micrometer 仪表为唯一存储：此前是 4 个裸 {@code AtomicLong}，只被
- * {@code SystemHealthAdminServiceImpl} 的面板读，Prometheus 侧看不到 ⇒ 锁冲突率与持锁时长在真实
- * 监控里等于不存在。健康面板要的三个数直接由 Timer 派生（count / max / total÷count），不再另存一份。</p>
- */
+/** 派单任务锁指标：以 Micrometer 仪表为唯一存储，面板三个数（count/max/avg）由 Timer 派生。 */
 @Component
 public class DispatchLockMetrics {
 

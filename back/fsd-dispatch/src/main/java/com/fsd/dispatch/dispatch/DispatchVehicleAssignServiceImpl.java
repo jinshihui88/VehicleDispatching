@@ -159,12 +159,7 @@ public class DispatchVehicleAssignServiceImpl implements DispatchVehicleAssignSe
                 best.distanceScore(), best.socScore(), best.pluggedBonus());
     }
 
-    /**
-     * 候选漏斗 + 打分，<b>不带任何写入副作用</b>（MAPF 预约、快照、状态都不在这里）。
-     *
-     * <p>抽出来是为了让"批量撮合算成本矩阵"与"逐单派车"共用同一套可行性判据（§2.3）：
-     * 矩阵判定可行的单，真正派车时必须走同样的过滤，否则撮合收益只是纸面排序。
-     */
+    /** 候选漏斗 + 打分（无写入副作用），供批量撮合算成本矩阵与逐单派车共用同一套可行性判据。 */
     private Pool buildPool(OrderEntity order, DecisionTrace trace) {
         Long parkId = resolveParkId(order);
         trace.setParkId(parkId);

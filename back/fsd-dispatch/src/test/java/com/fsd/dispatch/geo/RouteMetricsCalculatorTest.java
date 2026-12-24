@@ -22,13 +22,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/**
- * 路线指标的 ETA 口径（M4「ETA 落后端」）。
- *
- * <p>要守住的不是"算得出数"，而是**别再拿一个写死的常数冒充路段限速**：
- * 现役 124 条边的长度加权调和平均是实测 13.19 km/h，而按条数取算术平均是 15.76、
- * 原代码写死 15 —— 三者差约 18%，全落在 ETA 上。
- */
+/** ETA 口径测试：按现役 124 条边长度加权调和平均 13.19 km/h 计算，不用写死常数冒充限速。 */
 @ExtendWith(MockitoExtension.class)
 class RouteMetricsCalculatorTest {
 

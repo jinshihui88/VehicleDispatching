@@ -3,14 +3,7 @@ package com.fsd.common.geo;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/**
- * Phase 5 任务 5.1：WGS-84 ↔ GCJ-02 坐标转换工具。
- * <p>
- * 真实车辆 GPS 模块上报的原始坐标为 WGS-84，需在入库前转换为 GCJ-02，
- * 否则在高德地图上会存在约 50-500 米的偏移。
- * <p>
- * 算法基于国家标准 GCJ-02 加密偏移公式。outOfChina 判断为境外点直接返回原值。
- */
+/** WGS-84 ↔ GCJ-02 转换：车辆 GPS 原始坐标入库前转 GCJ-02，避免高德地图 50-500m 偏移；境外点原值返回。 */
 public final class Wgs84Gcj02Converter {
 
     private static final double A = 6378245.0D;

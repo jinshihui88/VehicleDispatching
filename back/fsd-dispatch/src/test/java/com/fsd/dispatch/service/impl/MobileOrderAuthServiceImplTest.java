@@ -16,14 +16,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
-/**
- * 匿名下单这把开关的守门测试。
- *
- * <p>{@code MobileOrderAuthServiceImpl} 曾把第二道条件读成 JVM 系统属性，于是启动脚本里
- * {@code MOBILE_ORDER_REQUIRE_KEY=false} 拨不动它 —— 注释承诺"已关掉"，运行态却在返回
- * {@code MOBILE_ORDER_KEY_REQUIRED}。这类"开关只有一半有效"的缺陷不会报错，只会静默地
- * 与运维认知相反，所以把两把钥匙的组合逐个钉住。
- */
+/** 匿名下单双开关守门测试：两把钥匙的组合逐个钉住，防"开关只有一半有效"导致运行态与运维认知相反。 */
 @ExtendWith(MockitoExtension.class)
 class MobileOrderAuthServiceImplTest {
 

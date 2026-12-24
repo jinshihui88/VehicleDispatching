@@ -7,22 +7,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 /**
- * W2-b：路线门禁。把"这条线能不能画出来"变成一个**有原因码的判定**，而不是继续让
- * {@link RoadRouteResult#isForbiddenFallback()} 当一个全仓零调用的死守卫（§13.88 量到的就是这件事）。
- *
- * <p><b>刻意不判的那一项</b>：{@code RoadRouteCollisionValidator.validate()} 一次算四件事
- * （{@code crossesBuilding / crossesRiver / offRoad / startOrEndInsideBuilding}），
- * 而 off-road 那项（&gt;45 m）参照的几何是 {@code pilot_osm_geo.json} 里那 <b>30 条折线、bbox 仅 3.195 km²</b>。
- * 服务范围是它的好几倍 ⇒ 把 {@code invalid} 直接当禁行，等于把绝大部分真路线判死、把派单整片关掉（§13.88）。
- * 所以这里<b>只判</b>：空折线 / 直线来源 / 明确压到建筑。
- * "建筑数据没覆盖到"会让 {@code crossesBuilding=false}，那是<b>弱通过</b>（没数据≠没穿楼），
- * 对外口径的上限见 §2 的口径红线。
- *
- * <p><b>两个开关分开</b>：
- * {@code fsd.park.geo.route-gate-enabled} 只做<b>度量与告警</b>（不改行为）；
- * {@code fsd.park.geo.route-gate-rejects} 才真的把线撤掉（返回空折线 ⇒ 下游 {@code routeInvalid} ⇒ 不画）。
- * 这么切是为了让"要不要拒、在哪一层拒"这个产品决定<b>可以凭计数器拍</b>：
- * 先只开 enabled，读 {@code vehicledispatching_route_gate{outcome=...}} 看会撞上多少条，再决定要不要开 rejects。
+ * 路线门禁：只判空折线 / 直线来源 / 明确压建筑，不判 off-road（旧几何 bbox 仅 3.195 km²，直接判死会误伤真路线）。
+ * 建筑未覆盖时 crossesBuilding=false 属弱通过。
+ * 两开关分开：route-gate-enabled 仅度量告警，route-gate-rejects 才撤线。
  */
 @Component
 public class RoadRouteGate {

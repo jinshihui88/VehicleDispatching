@@ -3,12 +3,7 @@ package com.fsd.dispatch.fleet;
 import com.fsd.dispatch.vo.ParkStationResponse;
 import com.fsd.vehicle.entity.VehicleEntity;
 
-/**
- * 叠石桥地理仿真车队（{@code ZJF-AV-*}）判定。
- *
- * <p>园区示意池（{@code PARK-*}）已随 §7.6 一并删除：没有真车时地理池是地图上唯一的动力源，
- * 双池并存只会让派单出现"GEO / 示意"两条路径，而示意那条早已没有数据。
- */
+/** 叠石桥地理仿真车队（ZJF-AV-*）判定；示意池 PARK-* 已删除。 */
 public final class PilotFleetSupport {
 
     public static final String GEO_VEHICLE_PREFIX = "ZJF-AV-";

@@ -10,10 +10,8 @@ import java.util.Set;
 import org.springframework.stereotype.Component;
 
 /**
- * 统一权限资源表（路线图 Phase 4）：后端授权以「资源 + 动作」判定，页面路由只用于隐藏入口。
- * 园区范围由各接口的 ensureXxxPark 逻辑继续约束。
- *
- * <p>未在矩阵中登记的资源/动作组合一律默认拒绝。</p>
+ * 统一权限资源表：按「资源 + 动作」授权，未登记组合默认拒绝。
+ * 园区范围由各接口的 ensureXxxPark 约束，页面路由仅用于隐藏入口。
  */
 @Component
 public class AdminPermissionService {

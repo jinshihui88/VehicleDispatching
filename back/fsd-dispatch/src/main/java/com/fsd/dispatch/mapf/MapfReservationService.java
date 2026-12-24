@@ -7,13 +7,7 @@ import java.util.List;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
-/**
- * Redis 时空预约表：segment×timeBucket → vehicleId（M5.1）。
- *
- * <p>ALG-01 fix: in addition to reserving directed edges, the service now also reserves
- * the arrival node for each bucket window. This prevents two vehicles from different
- * directions from arriving at the same intersection node simultaneously.
- */
+/** Redis 时空预约表：segment×timeBucket → vehicleId；除有向边外同时预约到达节点，防对向车同时进同一路口。 */
 @Service
 public class MapfReservationService {
 

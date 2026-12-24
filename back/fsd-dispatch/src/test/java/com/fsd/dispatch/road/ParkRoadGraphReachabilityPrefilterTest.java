@@ -14,14 +14,7 @@ import java.util.Set;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/**
- * §M5 候选预筛的等价性门。
- *
- * <p>预筛用一次反向 BFS 代替"每台候选车跑一次 A*"。它唯一的正确性要求是：
- * <b>被它剪掉的车，必须恰好是 {@code isReachable} 也会判不可达的那些</b>。
- * 剪多了 = 有車能送却不送（静默丢单，比慢得多严重）；剪少了 = 白剪。
- * 所以这里不测"快不快"，只拿一个独立实现的正向 DFS 逐节点对账。
- */
+/** 候选预筛等价性门：被反向 BFS 剪掉的车必须恰好是 isReachable 判不可达的那些；用独立正向 DFS 逐节点对账，不测性能。 */
 class ParkRoadGraphReachabilityPrefilterTest {
 
     private static RoadNodeEntity node(String code, int x, int y) {

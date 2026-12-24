@@ -14,12 +14,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-/**
- * 任务超时调度器：定期扫描长期阻塞在 PENDING / MANUAL_PENDING 状态的任务，
- * 标记为 FAILED(TIMEOUT) 并记录异常，避免任务永久阻塞队列。
- *
- * <p>验收标准：不再有任务永久阻塞。</p>
- */
+/** 任务超时调度器：定期将长期阻塞在 PENDING / MANUAL_PENDING 的任务标记 FAILED(TIMEOUT) 并记异常。 */
 @Component
 public class TaskTimeoutScheduler {
 

@@ -160,12 +160,7 @@ public class ParkStationServiceImpl implements ParkStationService {
         }
     }
 
-    /**
-     * 站点必须落在 ACTIVE 的 {@code ZJF-ZONE-*} 围栏并集内。
-     *
-     * <p>原名 {@code assertStationWithinDeliveryZone} 是误导：它从来没读过 {@code delivery_zone}
-     * 那一列（该列已随 V65 删除），判的是几何围栏包含。
-     */
+    /** 站点须落在 ACTIVE 的 ZJF-ZONE-* 围栏并集内（几何包含，与已删除的 delivery_zone 列无关）。 */
     @Override
     public void assertStationWithinServiceArea(Long stationId, Long parkId) {
         StationEntity stationEntity = requireStationEntity(stationId);

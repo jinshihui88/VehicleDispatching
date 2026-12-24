@@ -103,12 +103,7 @@ public class DispatchGeoDistanceService {
         return result;
     }
 
-    /**
-     * 计算跨园区配送距离
-     * @param fromParkId 起始园区ID
-     * @param toParkId 目标园区ID
-     * @return 距离（米），如果不可达返回 Double.MAX_VALUE
-     */
+    /** 计算跨园区配送距离（米）；不可达返回 Double.MAX_VALUE。 */
     public double calculateCrossParkDistance(Long fromParkId, Long toParkId) {
         if (fromParkId == null || toParkId == null) {
             return Double.MAX_VALUE;

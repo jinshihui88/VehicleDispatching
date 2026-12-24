@@ -14,12 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/**
- * W2-e：边几何必须进图、并体现在派单路线上。
- *
- * <p>守的是这条：现役 633 条 ACTIVE 边里 275 条是 700–2,740 m 的长边，而 A* 只给节点序列 ⇒
- * 不铺中间形状点就是在这些边上拉直线，即"路线不沿实路"的成因。
- */
+/** 边几何进图测试：长边（700–2740m）须铺中间形状点，避免 A* 只给节点导致路线拉直线。 */
 class ParkRoadGraphEdgeGeometryTest {
 
     private static RoadNodeEntity node(String code, double x, double y, double lng, double lat) {

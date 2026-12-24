@@ -13,18 +13,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * 站点服务位预约/锁定服务（P1-10）。
- *
- * 防止多个车辆同时占用同一个服务位：
- *   - lockServicePosition(positionId, vehicleId, taskId)：瞬时锁，强制独占。
- *   - reserveServicePosition(positionId, vehicleId, taskId, expiresAt)：预约，超时自动释放。
- *   - releaseServicePosition(positionId, vehicleId, reason)：释放或取消预约。
- *   - sweepExpiredReservations()：清理过期预约（由调度器周期调用）。
- *
- * 不变性约束：
- *   - 同一服务位最多一个 ACTIVE 预约/锁定。
- *   - 同一车辆最多持有一个 ACTIVE 服务位预约。
- *   - 释放时必须写明原因（COMPLETED/TIMEOUT/CANCELLED/REASSIGN）。
+ * 站点服务位预约/锁定：lockServicePosition 瞬时独占、reserveServicePosition 限时预约、
+ * releaseServicePosition 释放、sweepExpiredReservations 清理过期预约。
+ * 不变性：同一服务位最多一个 ACTIVE 预约/锁定；同一车辆最多持有一个 ACTIVE 预约；释放须写明原因。
  */
 @Service
 public class StationServicePositionLockService {

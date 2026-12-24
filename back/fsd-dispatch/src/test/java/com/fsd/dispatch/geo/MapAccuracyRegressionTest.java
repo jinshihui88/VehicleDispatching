@@ -11,18 +11,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/**
- * 阶段九 9.1 地图精度回归测试。
- *
- * <p>验证 13 个叠石桥 ZJF 试点站点 GCJ-02 经纬度经
- * {@link CoordinateTransformService#parkToGcj02(BigDecimal, BigDecimal)}
- * 与 {@link CoordinateTransformService#gcj02ToPark(BigDecimal, BigDecimal)}
- * 往返后，haversine 偏差小于 20 米。
- *
- * <p>参考数据来源：{@code front/src/maps/zjfStationAnchors.ts}。
- * 园区配置与 {@code ZJF_PILOT_GEO} 一致（§范围补齐后由 fit_canvas 反解）：
- * anchor(121.0836782, 31.9612033)、parkWidthMeters=2215.5、parkHeightMeters=1891.5、width=1600、height=1366。
- */
+/** 地图精度回归：13 个试点站点 GCJ-02 经 parkToGcj02 / gcj02ToPark 往返后 haversine 偏差 &lt; 20m；
+ * 参考 front/src/maps/zjfStationAnchors.ts。 */
 class MapAccuracyRegressionTest {
 
     /** 验收阈值（米）。 */

@@ -31,16 +31,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- * ALG-FC：管理端补能需求预测只读视图。
- *
- * <p>关键契约（与派单侧口径一致）：
- * <ol>
- *   <li>剖面来自 {@link EnergyForecastService#parkHourlyProfiles}，本层不加"当前小时"过滤</li>
- *   <li>{@code stale} 必须如实透出，不允许被吞掉</li>
- *   <li>{@code parkId} 为空时回落默认园区，而非返回空结果</li>
- * </ol>
- */
+/** 补能预测只读视图契约：不加当前小时过滤、如实透出 stale、parkId 为空回落默认园区。 */
 class AnalyticsEnergyForecastTest {
 
     private EnergyForecastService energyForecastService;

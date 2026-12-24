@@ -18,12 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * P2-1：只读调度助手端点。
- *
- * <p>只有 GET——派车/重派/阈值修改是确定性操作，助手层永远不提供（面试路线图 P2-1 第 4 条）。
- * 数据口径与运营分析同源（见 {@link DispatchAssistantService}）。
- */
+/** 只读调度助手端点：仅提供 GET，不提供派车/重派/阈值修改等写操作；口径见 {@link DispatchAssistantService}。 */
 @RestController
 @RequestMapping("/admin/assistant")
 @Tag(name = "调度助手", description = "只读调度助手（运营简报 / 决策解释 / 运营摘要）")

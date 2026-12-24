@@ -745,14 +745,7 @@ public class AdminDispatchController {
         return listParkOrders(null, request);
     }
 
-    /**
-     * 移动端追踪用的聚合读（路线图 §16.3）。
-     *
-     * <p>取代手机页原来每 1.5 s 打一次的 {@code /park/orders} + {@code /park/vehicles}：那两个是整园读
-     * ——实测一次轮询搬 209 KB（35 台车各带三条折线占大头），并且订单侧是全表读后内存排序，
-     * 积压上来 p95 就从 155 ms 走到 1.07 s。这里只回"这一单 + 这辆车 + 最近几单的精简行"。
-     * 整园那两个接口原样留给大屏/工作台。
-     */
+    /** 移动端追踪聚合读：只返回当前订单、车辆与最近几单精简行，替代整园轮询。 */
     @GetMapping("/park/track")
     @Operation(summary = "移动下单页追踪聚合",
             description = "管理端 token 或 X-Mobile-Api-Key；返回一个订单及其车辆和精简的近期记录")

@@ -176,14 +176,7 @@ public class VehicleReportServiceImpl implements VehicleReportService {
                 .build();
     }
 
-    /**
-     * 状态迁移只在"库里仍是本次读到的前置状态"时才生效。
-     *
-     * <p>派单/取消/超时那 6 处入口都先持 {@code acquireTaskLock}，<b>上报路径没有</b>这把锁，此前是无条件
-     * {@code updateById}：超时置 FAILED 与车端回报置 SUCCESS 同时到达时后写覆盖前写，还会拿调用方手上的
-     * 旧快照把别人刚改的列整行盖回去。把前置状态写进 WHERE ⇒ 真竞态时影响 0 行并抛冲突，
-     * 由 {@link #handleReport} 释放幂等标记后交给车端重试，而不是静默写坏。</p>
-     */
+    /** 状态迁移仅在库中仍为本次读到的前置状态时生效（前置状态进 WHERE），避免上报路径无锁覆盖他人已提交的终态；冲突抛异常交车端重试。 */
     private void updateIfStatusUnchanged(DispatchTaskEntity taskEntity, String expectedStatus) {
         int rows = dispatchTaskMapper.update(taskEntity, new LambdaUpdateWrapper<DispatchTaskEntity>()
                 .eq(DispatchTaskEntity::getId, taskEntity.getId())

@@ -21,14 +21,7 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.stereotype.Service;
 
-/**
- * 只读调度助手实现（P2-1）。
- *
- * <p>数据源与口径全部复用既有服务：效率/异常/每日摘要来自 {@link AnalyticsAdminService}，
- * 决策解释来自 {@code t_dispatch_decision_snapshot}——助手是这些只读数据的"讲人话"层。
- * 确定性摘要不需要大模型也在场；将来的 Spring AI 对话层（需 Boot 3.4 升级，见路线图 P2-1）
- * 只消费本服务的结果，不新增任何写路径。
- */
+/** 只读调度助手实现：复用分析服务与决策快照，只做汇总和解释，不新增写路径。 */
 @Service
 public class DispatchAssistantServiceImpl implements DispatchAssistantService {
 

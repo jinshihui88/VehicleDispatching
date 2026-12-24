@@ -6,12 +6,7 @@ import java.util.List;
 import lombok.Builder;
 import lombok.Data;
 
-/**
- * P2-1 只读调度助手：单笔订单的决策解释。
- *
- * <p>数据全部来自 {@code t_dispatch_decision_snapshot}（决策快照），解释文本由快照字段
- * 确定性生成——"为什么选这台车"的答案在快照里本来就有，助手只负责把它讲成人话。
- */
+/** 只读调度助手：单笔订单决策解释，由 {@code t_dispatch_decision_snapshot} 确定性生成。 */
 @Data
 @Builder
 public class AdminAssistantDecisionExplanationResponse {

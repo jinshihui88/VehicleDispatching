@@ -6,12 +6,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import java.time.LocalDateTime;
 import lombok.Data;
 
-/**
- * 订单创建请求幂等记录（V50）。
- *
- * <p>同一 {@code idempotencyKey} 在数据库层由唯一键约束保证只成功创建一次订单；
- * 重复提交时返回首次成功的响应快照。</p>
- */
+/** 订单创建幂等记录：唯一键约束保证同一 idempotencyKey 只成功创建一次，重复提交返回首次响应快照。 */
 @Data
 @TableName("t_order_idempotency")
 public class OrderIdempotencyEntity {

@@ -1,11 +1,6 @@
 package com.fsd.dispatch.geo;
 
-/**
- * Vehicle routing profile (P1-3) — captures vehicle-specific constraints
- * used to filter the road graph and validate road segments at planning time.
- *
- * Instances are immutable value objects; build one per trip from {@code VehicleEntity}.
- */
+/** 车辆通行档案（不可变值对象）：按车约束过滤路网与校验路段，每次行程由 {@code VehicleEntity} 构建。 */
 public record VehicleRoutingProfile(
         Long vehicleId,
         String vehicleType,

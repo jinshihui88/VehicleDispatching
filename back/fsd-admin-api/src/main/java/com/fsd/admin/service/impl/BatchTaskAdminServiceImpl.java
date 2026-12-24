@@ -55,12 +55,7 @@ public class BatchTaskAdminServiceImpl implements BatchTaskAdminService {
                 (taskId) -> dispatchTaskService.autoAssignTask(taskId));
     }
 
-    /**
-     * 矩阵给出的提交顺序：撮合配上的单按分数升序排在前面，未配上的保持原序跟在后面。
-     *
-     * <p>撮合本身失败（订单已被派走、矩阵为空、求解异常）绝不允许把"批量自动派车"这个按钮打死，
-     * 所以这里任何异常都退成原顺序并留一条 WARN。
-     */
+    /** 提交顺序：撮合成功者按分数升序在前，未撮合者保持原序；撮合异常一律退化为原序并记 WARN。 */
     private List<Long> orderForMatching(List<Long> taskIds) {
         if (!policyProperties.isBatchEnabled() || taskIds == null || taskIds.size() < 2) {
             return taskIds;

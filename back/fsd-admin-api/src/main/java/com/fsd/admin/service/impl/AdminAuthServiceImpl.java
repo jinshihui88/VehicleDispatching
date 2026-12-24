@@ -59,12 +59,7 @@ public class AdminAuthServiceImpl implements AdminAuthService {
     private final SecretGenerator secretGenerator = new DefaultSecretGenerator();
     private final TimeProvider timeProvider = new SystemTimeProvider();
     private final CodeVerifier codeVerifier = new DefaultCodeVerifier(new DefaultCodeGenerator(HashingAlgorithm.SHA1), timeProvider);
-    /**
-     * SEC-03 fix: HMAC key used to sign session tokens. When unset, the service derives
-     * a deterministic key from the DB-backed encryption key so tokens are still signed
-     * rather than plain UUIDs. Operators should set fsd.security.admin.token-hmac-key
-     * to a stable random value in production.
-     */
+    /** 会话令牌 HMAC 密钥；未配置时由数据库加密密钥派生，生产环境应设 fsd.security.admin.token-hmac-key。 */
     private final byte[] tokenHmacKey;
     // TODO(B008): single-instance login rate limiter — counters live in this JVM only.
     // Multi-instance deployments must migrate to Redis so brute-force protection is shared.
@@ -241,12 +236,7 @@ public class AdminAuthServiceImpl implements AdminAuthService {
                 .build();
     }
 
-    /**
-     * SEC-03: split the presented token into sessionSecret + signature and verify
-     * the HMAC. Returns the sessionSecret on success, null on failure. Tokens that
-     * do not contain the separator are treated as legacy plain UUIDs and accepted
-     * only when the HMAC key is the per-instance random fallback (dev mode).
-     */
+    /** 校验 sessionSecret + HMAC 签名，成功返回 sessionSecret，失败返回 null；无分隔符的旧 UUID 仅在开发模式接受。 */
     private String extractSessionSecret(String token) {
         int sep = token.lastIndexOf(TOKEN_SEPARATOR);
         if (sep < 0) {

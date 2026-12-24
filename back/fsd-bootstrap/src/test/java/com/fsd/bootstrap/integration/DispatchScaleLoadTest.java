@@ -63,30 +63,10 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.TestPropertySource;
 
 /**
- * 规模承载压测：100 台车 / 500 笔订单 / 1000 节点路网（可缩放）。
- *
- * <p>与 {@link VehicleDispatchingIntegrationTest} 使用同一套真 Spring 上下文 + H2 内存库，
- * 走真实链路：下单 → 建任务 → 多目标选车（含全链路 SOC 校验 + A* 路网可达性 + MAPF 预约）→
- * 执行上报 → 任务完成 → 车辆释放。因此压测数字可直接引用。
- *
- * <p><b>Redis 模式自动切换（T-04）</b>：MAPF 时空预约表在生产由 Redis 承载。
- * {@link RedisUnavailableCondition} 在上下文启动时探测 {@code spring.data.redis.host/port}
- * （默认 {@code localhost:6379}），据此二选一：
- * <ul>
- *   <li><b>REAL</b>——真实 Redis 可达：使用真实现，压测延迟包含 Redis 网络往返，
- *       并额外输出 Redis 单次往返回合探针（SET+GET，微秒级）</li>
- *   <li><b>FAKE</b>——不可达：回退 {@link FakeRedisConfig} 的"带时间桶过期的内存 Redis"，
- *       MAPF 冲突检测与重规划逻辑完全保留，仅去掉网络 I/O，便于无 Redis 环境回归</li>
- * </ul>
- * 报告首段会标注本次实际生效的模式与端点，两套数字口径不同、不可混用。
- *
- * <p>规模可用系统属性缩放，便于日常回归：
- * <pre>
- *   -Ddispatch.scale.vehicles=20 -Ddispatch.scale.orders=50 -Ddispatch.scale.nodes=400
- * </pre>
- *
- * <p>压测报告写入 {@code target/scale-report/dispatch-scale-report-{real|fake}.md}
- * （含 Redis 模式、逐单延迟分位与失败原因分布）。
+ * 规模承载压测（100 车 / 500 单 / 1000 节点，可缩放）：真 Spring + H2，走完整派单链路。
+ * Redis 可达走 REAL（真实现 + 网络往返探针），不可达走 FAKE（{@link FakeRedisConfig} 内存实现），
+ * 报告首段标注生效模式，两套数字口径不可混用。
+ * 缩放参数：-Ddispatch.scale.vehicles / orders / nodes；报告写 target/scale-report/。
  */
 @SpringBootTest(classes = FsdCoreApplication.class)
 @TestPropertySource(properties = {
@@ -292,12 +272,8 @@ class DispatchScaleLoadTest {
         return "G" + column + "_" + row;
     }
 
-    /**
-     * 车辆沿路网分散停放：位置写入 current_longitude/current_latitude（schematic x/y）。
-     *
-     * <p>车号必须用 {@link com.fsd.dispatch.fleet.PilotFleetSupport#GEO_VEHICLE_PREFIX}（ZJF-AV-）前缀：
-     * 示意池已随 §7.6 删除，其他前缀会被 {@code matchesOrderFleet} 整体过滤掉。
-     */
+    /** 车辆沿路网分散停放；车号须用 {@link com.fsd.dispatch.fleet.PilotFleetSupport#GEO_VEHICLE_PREFIX}
+     * 前缀，否则被 fleet 过滤。 */
     private void seedVehicles() {
         List<Object[]> vehicles = new ArrayList<>();
         for (int index = 0; index < VEHICLES; index++) {
@@ -367,12 +343,7 @@ class DispatchScaleLoadTest {
                 content, StandardCharsets.UTF_8);
     }
 
-    /**
-     * Redis 往返回合探针（T-04）：REAL 模式下执行 {@code rounds} 次 SET+GET，
-     * 用于把"网络往返回合"这一项从派单 P95 里单独量化出来。
-     *
-     * @return FAKE 模式下 {@code p50Micros = -1}，表示未测量
-     */
+    /** Redis 往返探针：REAL 模式执行 rounds 次 SET+GET 量化网络开销；FAKE 模式返回 p50Micros=-1。 */
     private RedisProbe probeRedisRoundTrip(int rounds) {
         String mode = redisMode();
         String endpoint = redisEndpoint();
@@ -433,14 +404,7 @@ class DispatchScaleLoadTest {
                               long p50Micros, long p95Micros) {
     }
 
-    /**
-     * 测试用假 Redis（仅在真实 Redis 不可达时生效，见 {@link RedisUnavailableCondition}）：
-     * 只实现 MAPF 预约表用到的 {@code opsForValue().get / setIfAbsent / delete}，
-     * 并按 key 末尾的时间桶做惰性过期，避免长链压测下内存无限增长。
-     *
-     * <p>生产侧 MapfReservationService 的语义（先查对向 key、再 setIfAbsent 正向 key）在假实现里
-     * 完整保留，因此冲突检测与重规划行为与 Redis 版本一致，仅去掉网络 I/O。
-     */
+    /** 假 Redis（仅真实 Redis 不可达时生效）：实现 get/setIfAbsent/delete 并按时间桶惰性过期，保留 MAPF 预约语义。 */
     @TestConfiguration
     static class FakeRedisConfig {
 
@@ -495,12 +459,7 @@ class DispatchScaleLoadTest {
         }
     }
 
-    /**
-     * 真实 Redis 不可达时成立（T-04）：仅在此时注册 {@link FakeRedisConfig} 的内存假实现。
-     *
-     * <p>可达时条件为 false、假 bean 不注册，注入到测试的即为应用真实的
-     * {@code StringRedisTemplate}，MAPF 时空预约因此真正走 Redis 网络往返。
-     */
+    /** 真实 Redis 不可达时成立，此时才注册 {@link FakeRedisConfig} 内存假实现。 */
     static class RedisUnavailableCondition implements Condition {
 
         @Override

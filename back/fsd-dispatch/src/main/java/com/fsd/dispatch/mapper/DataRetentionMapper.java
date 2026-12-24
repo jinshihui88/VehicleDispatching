@@ -5,13 +5,7 @@ import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
-/**
- * 无界表的保留期清理（路线图 §7.4）。
- *
- * <p>每条都按时间列做区间删除，配套索引在 V59 里补（此前四张表的时间列只出现在
- * 前导列不对的复合索引里，删起来是全表扫）。{@code LIMIT} 分批是为了别让一夜清理把
- * 一个大事务压到 undo log 上；调用方循环直到返回行数小于批次。</p>
- */
+/** 无界表保留期清理：按时间列做区间删除，{@code LIMIT} 分批避免大事务压垮 undo log，调用方循环至返回行数小于批次。 */
 @Mapper
 public interface DataRetentionMapper {
 

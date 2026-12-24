@@ -5,12 +5,7 @@ import java.time.LocalDateTime;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-/**
- * 遥测新鲜度统一判定规则（路线图 5.1）。
- *
- * <p>快照组装、可派判定和前端数据年龄展示共用同一阈值；Redis 运行态 TTL 只是保留时间，
- * 不作为在线或可派依据。</p>
- */
+/** 遥测新鲜度统一判定：快照组装、可派判定与前端数据年龄共用同一阈值；Redis 运行态 TTL 不作在线/可派依据。 */
 @Component
 public class TelemetryFreshnessPolicy {
 

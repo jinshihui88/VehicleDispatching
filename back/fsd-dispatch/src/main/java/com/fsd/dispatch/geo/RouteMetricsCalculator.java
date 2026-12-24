@@ -14,13 +14,7 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.stereotype.Component;
 
-/**
- * Calculates route metrics (P1-5): length, ETA, waiting time, charging time, risk points.
- *
- * Used by the dispatch flow and admin API to surface trip-level information
- * beyond just the polyline. All values are best-effort estimates based on
- * road segment speed limits and station service times.
- */
+/** 计算路线指标（长度、ETA、等待/充电时间、风险点）：基于路段限速与站点服务时长的最佳估计。 */
 @Component
 public class RouteMetricsCalculator {
 
@@ -32,17 +26,7 @@ public class RouteMetricsCalculator {
         this.roadNodeMapper = roadNodeMapper;
     }
 
-    /**
-     * Compute metrics for a planned route.
-     *
-     * @param parkId park ID for loading segment metadata
-     * @param polyline route polyline (GCJ-02)
-     * @param nodePath optional road node codes for risk-point detection
-     * @param pickup pickup station (nullable = no service time at pickup)
-     * @param dropoff dropoff station (nullable = no service time at dropoff)
-     * @param chargingStop charging station if route includes charging (nullable = no charging)
-     * @return RouteMetrics with travel/waiting/charging times and risk points
-     */
+    /** 按 parkId 加载路段元数据，结合 polyline、nodePath 及站点计算路线指标；站点为 null 表示无该段服务时间。 */
     public RouteMetrics compute(Long parkId,
                                  List<ParkGeoTransformService.GeoPoint> polyline,
                                  List<String> nodePath,
@@ -109,14 +93,7 @@ public class RouteMetricsCalculator {
         return index;
     }
 
-    /**
-     * 没有路段可参照时的回退速度：**13.19 km/h 是实测值**，不是拍的数。
-     *
-     * <p>现役 124 条边（全部有速度限值，只有 10/15/20 三档，分布 16/79/29）按节点坐标算出长度后
-     * 取**长度加权调和平均** = {@code Σlen / Σ(len/v) = 13.19}；而"按条数取算术平均"是 15.76，
-     * 原代码写死的 15 也差不多。差在哪：慢边（10 km/h）虽然条数少但每条更长，算术平均把它们稀释掉了，
-     * 于是 ETA 系统性偏快约 18%。本方法因此改成按长度加权（见下），回退值也改成同一个口径。
-     */
+    /** 无路段可参照时的回退速度 13.19 km/h：现役 124 条边按长度加权调和平均（Σlen / Σ(len/v)），避免算术平均使 ETA 偏快约 18%。 */
     private static final double FALLBACK_SPEED_KMH = 13.19D;
 
     private long estimateTravelSeconds(List<ParkGeoTransformService.GeoPoint> polyline,

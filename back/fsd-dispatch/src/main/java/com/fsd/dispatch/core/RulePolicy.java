@@ -6,15 +6,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * 规则策略（§2.1 实现 A）：现有打分算式的等价迁移，逐位保持修复前行为。
- *
- * <p>语义要点（都是有意为之，不是遗留疏忽）：
- * <ul>
- *   <li><b>总分越小越优</b>，所以停车位奖励与空闲奖励是从总分里减掉的</li>
- *   <li>优先级用乘法系数而不是加分：HIGH 缩小总分（更容易被选中），LOW 放大总分</li>
- *   <li>高峰时段只削弱 SOC 惩罚（距离更重要），不削弱距离项</li>
- *   <li>插电奖励要求"插电 + STANDBY + 满电"三者同时成立，且随距离线性衰减</li>
- * </ul>
+ * 规则策略：现有打分算式等价迁移，总分越小越优。
+ * 优先级用乘法系数；高峰只削弱 SOC 惩罚；插电奖励需插电+STANDBY+满电同时成立且随距离线性衰减。
  */
 public final class RulePolicy implements DecisionPolicy {
 
@@ -43,17 +36,7 @@ public final class RulePolicy implements DecisionPolicy {
         return new DecisionOutcome(ranked, POLICY_ID, POLICY_VERSION);
     }
 
-    /**
-     * 排序：总分升序，<b>并列时按 `vehicleCode` 字典序</b>（§7.2「并列裁决没有显式规则」）。
-     *
-     * <p>这是相对修复前的<b>有意偏离</b>：以前只比总分，{@code List.sort} 的稳定排序让并列由
-     * "候选数组的来路顺序"（即 DB 返回顺序）决定 —— M 档实测出现过 {@code score_gap=0.0000 / tie_count=2}
-     * （同泊位、同 SOC 的两台车），那种"可复现"其实只是碰巧。现在并列有明确、可解释、与查询顺序无关的次级键。
-     *
-     * <p>次级键选 {@code vehicleCode} 而不是"派单次数最少优先"：后者要在热路径多查一张表，
-     * 而 §13.21 实测候选集就是全量在线空闲车（每台候选还要跑两次路径规划），不值得为它加一次查询。
-     * {@code vehicleId} 兜底用于代码为空的脏数据（不让 NPE 变成派单失败）。
-     */
+    /** 排序：总分升序，并列按 vehicleCode 字典序（vehicleId 兜底防脏数据 NPE），与查询顺序无关。 */
     static Comparator<RankedCandidate> rankOrder() {
         return Comparator.comparingDouble(RankedCandidate::totalScore)
                 .thenComparing(RankedCandidate::vehicleCode, Comparator.nullsLast(Comparator.naturalOrder()))

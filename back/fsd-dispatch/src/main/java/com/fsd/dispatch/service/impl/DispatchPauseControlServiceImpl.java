@@ -12,15 +12,8 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
 /**
- * 暂停派单开关（路线图 §7.4 状态与消息边界）。
- *
- * <p><b>MySQL = 真相，Redis = 可重建缓存。</b>此前这里只写 Redis 且不带 TTL：Redis 被 flush 或换实例后
- * 暂停状态静默消失（紧急停止自己失效），而 V43 建的真相表 {@code t_dispatch_pause_state} 零读者。
- * 现在读走缓存穿透到表，写先落表再逐出缓存键 ⇒ 缓存丢了能从表重建，表不会从缓存丢失。</p>
- *
- * <p>全局档用 {@code park_id = 0} 这一行表示（V58）：既保住 {@code park_id NOT NULL} 与
- * {@code uk_park} 唯一键，又让"全园暂停"和"单园暂停"落在同一张表、同一条读路径上。
- * 缓存键沿用原有名字（{@code fsd:dispatch:pause:global} / {@code :park:{id}}），运维手感不变。</p>
+ * 暂停派单开关：MySQL（t_dispatch_pause_state）为真相，Redis 为可重建缓存；写先落表再逐出缓存。
+ * 全局档用 park_id=0 表示；缓存键沿用 fsd:dispatch:pause:global / :park:{id}。
  */
 @Service
 public class DispatchPauseControlServiceImpl implements DispatchPauseControlService {

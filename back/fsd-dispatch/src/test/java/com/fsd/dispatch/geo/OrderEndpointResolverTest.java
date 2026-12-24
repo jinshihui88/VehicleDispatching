@@ -28,12 +28,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/**
- * 任意点下单的受理判据。
- *
- * <p>重点盯的是"看起来吸附成功、其实派不出去"那一类：现役 446 个 ACTIVE 节点里有 29 个
- * 不在最大强连通分量上，落在孤立点旁边的坐标必须被拒，而不是静默吸附过去。
- */
+/** 任意点下单受理判据：落在孤立节点旁的坐标必须被拒，不能静默吸附成派不出去的死单。 */
 class OrderEndpointResolverTest {
 
     private static final long PARK_ID = 7L;

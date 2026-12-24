@@ -9,14 +9,8 @@ import java.util.concurrent.TimeUnit;
 import org.springframework.stereotype.Component;
 
 /**
- * 派单算法侧指标（路线图 §7.3「算法侧指标补齐」）。
- *
- * <p>此前这些量只能靠日志与决策快照事后数，Prometheus 侧一个都没有：派单成功率、选车时延、
- * 失败原因分布、策略降级次数、影子一致率与 regret、批量撮合收益。本类是它们**唯一**的仪表面，
- * 所有计数与耗时都存在 Micrometer 里（不再另存 AtomicLong，否则又会出现"面板有数、抓取无值"）。
- *
- * <p>标签基数受控：outcome 二值、failReason 取自 {@link DispatchAssignFailReason} 枚举、
- * policy/stage 是有限集合，不引入车辆号/订单号这类高基数标签。
+ * 派单算法指标（唯一 Micrometer 仪表面）：成功率、选车时延、失败原因、策略降级、影子一致率与 regret、批量撮合收益；
+ * 标签基数受控（不引入订单号/车辆号）。
  */
 @Component
 public class DispatchDecisionMetrics {

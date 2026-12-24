@@ -6,12 +6,7 @@ import java.util.List;
 import lombok.Builder;
 import lombok.Data;
 
-/**
- * 单个站点的 24 小时补能需求剖面（管理端只读视图）。
- *
- * <p>{@code stale} 为 true 表示该站最新一行已超出 {@code max-data-age-hours}：
- * 此时派单侧<b>不会</b>使用该预测（已回退纯阈值补能策略），前端应如实标注而非隐藏。
- */
+/** 站点 24 小时补能需求剖面；stale=true 表示数据超期，派单侧已回退纯阈值策略，前端应标注。 */
 @Data
 @Builder
 public class AdminAnalyticsEnergyForecastStationItem {
@@ -44,12 +39,7 @@ public class AdminAnalyticsEnergyForecastStationItem {
     /** 全日 demandP90 峰值。 */
     private BigDecimal peakDemandP90;
 
-    /**
-     * 峰值压力是否达到配置阈值。
-     *
-     * <p>事实陈述，仅供观察；当前配置阈值与实际压力量纲不一致（见实施记录 B4），
-     * 故前端应以中性文案呈现，不作为通过/失败判定。
-     */
+    /** 峰值压力是否达阈值；仅供观察（当前阈值与压力量纲不一致），不作通过/失败判定。 */
     private boolean pressureThresholdExceeded;
 
     private List<AdminAnalyticsEnergyForecastHourPoint> hours;

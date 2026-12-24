@@ -86,15 +86,7 @@ public class FieldEncryptionService {
         return value != null && value.startsWith(PREFIX);
     }
 
-    /**
-     * SEC-03 support: expose a stable descriptor of the configured key material so other
-     * services (e.g. AdminAuthServiceImpl) can derive an HMAC key without introducing a
-     * new deployment secret. Returns null when encryption is not configured.
-     *
-     * The descriptor is a SHA-256 of the raw key bytes — it is NOT the key itself and
-     * cannot be used to decrypt fields, but it is deterministic across restarts and
-     * instances that share the same configuration.
-     */
+    /** 返回加密密钥的 SHA-256 描述符（非密钥本身，不可解密），供其他服务派生稳定 HMAC 密钥；未配置时返回 null。 */
     public String describeKeyMaterial() {
         String rawKey = properties.getKey();
         if (rawKey == null || rawKey.isBlank()) {

@@ -99,18 +99,7 @@ public class ParkRoutePlannerServiceImpl implements ParkRoutePlannerService {
         return route;
     }
 
-    /**
-     * 追加 {@code from→to} 这条边的中间形状点。
-     *
-     * <p>两端本身已由节点行给出，所以跳过首点；末点只在"它确实等于 to 节点"时跳过 ——
-     * seed 里的折线是 OSM way 原样，端点与节点坐标可能差几个厘米级的小数，直接丢末点会让折线
-     * 与节点序列错位。
-     *
-     * <p><b>每个形状点同时带 GPS 与示意 x/y</b>：{@code pathLength} 在拿不到双侧 GPS 时会退回
-     * {@code Math.hypot(x,y)}（像素），留空就是让这条边按像素记账、和同一次派单里其他按米记的数混起来。
-     * 示意映射是<b>无旋转的逐轴仿射</b>（见 {@code fit_canvas}：{@code lng=a*x+c, lat=e*y+f}），
-     * 所以拿两端节点的 (x,y)↔(lng,lat) 对应做线性内插就是<b>精确解</b>，不需要再注入变换服务。
-     */
+    /** 追加 from→to 边中间形状点：跳过首点，末点仅在确等于 to 节点时跳过；每点按两端节点仿射内插同时填 GPS 与示意 x/y，保证度量一致。 */
     private void appendEdgeShapePoints(List<ParkPointResponse> route, ParkRoadGraph graph,
                                        String from, String to) {
         List<double[]> geometry = graph.edgeGeometry(from, to);
@@ -293,15 +282,7 @@ public class ParkRoutePlannerServiceImpl implements ParkRoutePlannerService {
         return plan.nodePath();
     }
 
-    /**
-     * 执行一次路径规划，并记录所用算法、总代价与展开节点数（ALG-A*）。
-     *
-     * <p>算法选择：{@code fsd.park.route-plan.a-star-enabled} 为 true 且图内节点度量一致时用 A*，
-     * 否则用 Dijkstra。度量一致指"全部节点带 GPS"或"全部节点仅有 schematic 坐标"——混用会让
-     * 边权在米与像素之间跳变，启发函数不再可采纳，此时即使开关为 true 也自动回退。
-     *
-     * @return 未找到路径时 {@code nodePath} 为空列表、{@code cost} 为 +∞
-     */
+    /** 执行一次规划并记录算法/代价/展开节点数：节点度量一致且开关开启用 A*，否则 Dijkstra；无路径时 nodePath 空、cost=+∞。 */
     RoutePlan planRoute(ParkRoadGraph graph, String startNode, String endNode,
                         Map<String, Double> edgePenalties) {
         Map<String, Double> penalties = edgePenalties == null ? Map.of() : edgePenalties;
@@ -341,18 +322,9 @@ public class ParkRoutePlannerServiceImpl implements ParkRoutePlannerService {
     }
 
     /**
-     * A* / 加权 A* 搜索：f(n) = g(n) + w · h(n)，h(n) 为当前节点到终点的直线距离。
-     *
-     * <p><b>可采纳性（w = 1）</b>：边权 = 节点间距离 × 系数，系数恒 ≥ 1（trafficMultiplier ≥ 1、
-     * MAPF 冲突惩罚 (1 + penalty) ≥ 1），且直线距离满足三角不等式，故 h(n) 不会高估剩余代价。
-     * h 同时满足一致性（h(n) ≤ c(n,n') + h(n')），因此每个节点只需展开一次即可取得最优路径。
-     *
-     * <p><b>加权 A*（w &gt; 1，T-05）</b>：h 被放大 w 倍后不再可采纳，解质量以 {@code w × 最优代价}
-     * 为上界，换取更少的展开节点。此时 h 也随之不再一致，故对已展开节点开放"重开"
-     * （发现更短 g 时重新入队并移出 expanded 集合）——否则闭集会挡住更优路径，
-     * 实际代价将超出 w 倍上界。
-     *
-     * @param weight 启发权重；非法值（NaN/Infinity/&lt;1）按 1.0 处理
+     * A* / 加权 A*：f(n)=g(n)+w·h(n)，h 为到终点直线距离。w=1 时边权系数≥1 且 h 一致，保证最优；
+     * w&gt;1 时不保证最优（解代价上界 w×最优代价），需允许已展开节点重开。
+     * @param weight 启发权重，NaN/Infinity/&lt;1 按 1.0 处理
      */
     RoutePlan planAStar(ParkRoadGraph graph, String startNode, String endNode,
                         Map<String, Double> edgePenalties, double weight) {
@@ -521,16 +493,7 @@ public class ParkRoutePlannerServiceImpl implements ParkRoutePlannerService {
     private record AStarNode(String code, double gScore, double fScore) {
     }
 
-    /**
-     * 一次路径规划的结果（ALG-A*）。
-     *
-     * @param nodePath      节点序列；未找到路径时为空列表
-     * @param cost          最优总代价（米或像素，取决于图内度量）；未找到路径时为 +∞
-     * @param expandedNodes 展开（出队并松弛）的节点数，用于对比 A* 与 Dijkstra 的搜索规模
-     * @param algorithm     {@link #ALGORITHM_ASTAR} / {@link #ALGORITHM_WEIGHTED_ASTAR} /
-     *                      {@link #ALGORITHM_DIJKSTRA} / {@link #ALGORITHM_TRIVIAL}
-     * @param weight        生效的启发权重 w（T-05）；Dijkstra 与 TRIVIAL 恒为 1.0
-     */
+    /** 规划结果：nodePath（空表示无路径）、cost（米或像素，无路径为 +∞）、expandedNodes、algorithm、weight。 */
     record RoutePlan(List<String> nodePath, double cost, int expandedNodes, String algorithm, double weight) {
 
         /** 标准 A* / Dijkstra / TRIVIAL 结果（w = 1.0，保证最优）。 */

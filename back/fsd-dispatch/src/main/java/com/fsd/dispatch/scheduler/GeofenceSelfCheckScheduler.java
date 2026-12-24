@@ -13,15 +13,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-/**
- * 围栏多边形自检工具（阶段六 6.3）。
- *
- * <p>定期校验所有 ACTIVE 围栏是否包含至少 1 个站点（基于 GCJ-02 坐标），
- * 报告"空围栏"列表。空围栏通常是多边形绘制错误或站点坐标漂移导致，
- * 可能造成围栏告警误报或漏报。
- *
- * <p>验收标准：每月自动巡检报告。</p>
- */
+/** 围栏多边形自检：定期校验 ACTIVE 围栏是否至少包含 1 个站点（GCJ-02），报告空围栏以防告警误报/漏报。 */
 @Component
 public class GeofenceSelfCheckScheduler {
 
