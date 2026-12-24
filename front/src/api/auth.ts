@@ -10,12 +10,26 @@ import type {
   CopyRolePermissionsPayload,
 } from '@/types/auth'
 
-export function login(username: string, password: string, totpCode?: string) {
-  return request.post<unknown, ApiResponse<AdminLoginResult>>('/admin/auth/login', {
-    username,
-    password,
-    totpCode,
-  })
+interface LoginRequestOptions {
+  /** 移动端登录页自行展示错误横幅，避免与全局 toast 重复提示 */
+  skipErrorToast?: boolean
+}
+
+export function login(
+  username: string,
+  password: string,
+  totpCode?: string,
+  options?: LoginRequestOptions,
+) {
+  return request.post<unknown, ApiResponse<AdminLoginResult>>(
+    '/admin/auth/login',
+    {
+      username,
+      password,
+      totpCode,
+    },
+    options,
+  )
 }
 
 export function enrollTotp() {

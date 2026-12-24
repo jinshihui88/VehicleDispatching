@@ -9,8 +9,8 @@
           </svg>
         </div>
         <div class="user-info">
-          <h2 class="user-name">找家纺商家</h2>
-          <p class="user-tag">叠石桥 · L1 试点</p>
+          <h2 class="user-name">{{ authStore.isAuthenticated ? authStore.displayName : '找家纺商家' }}</h2>
+          <p class="user-tag">{{ authStore.isAuthenticated ? '已登录管理账号' : '叠石桥 · L1 试点' }}</p>
         </div>
       </div>
       <div class="quick-stats">
@@ -107,6 +107,27 @@
             <span class="menu-label">访问管理后台</span>
             <span class="menu-arrow">›</span>
           </a>
+          <button type="button" class="menu-item menu-item--button" @click="handleAuthAction">
+            <span class="menu-icon">
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="8" r="4" />
+                <path
+                  v-if="authStore.isAuthenticated"
+                  d="M6 6l12 12M18 6L6 18"
+                />
+                <path v-else d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+              </svg>
+            </span>
+            <span class="menu-label">{{ authStore.isAuthenticated ? '退出登录' : '账号登录' }}</span>
+            <span class="menu-arrow">›</span>
+          </button>
         </div>
       </section>
 
@@ -156,7 +177,10 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { message } from 'ant-design-vue'
 import MobileTabBar from '@/components/mobile/MobileTabBar.vue'
+import { useAuthStore } from '@/stores/auth'
 import { getParkGeofences, getParkOrders, getParkStations, listParks } from '@/api/park'
 import {
   filterGeoDeliveryOrders,
@@ -166,6 +190,8 @@ import {
 import { buildGeoTrackingLink } from '@/constants/parkDelivery'
 import type { ParkOrderSnapshot, ParkStation } from '@/types/park'
 
+const router = useRouter()
+const authStore = useAuthStore()
 const orders = ref<ParkOrderSnapshot[]>([])
 const stations = ref<ParkStation[]>([])
 const mobileApiKey = ref('')
@@ -215,6 +241,16 @@ function persistMobileApiKey() {
   const trimmed = mobileApiKey.value.trim()
   if (trimmed) sessionStorage.setItem('fsd_mobile_api_key', trimmed)
   else sessionStorage.removeItem('fsd_mobile_api_key')
+}
+
+async function handleAuthAction() {
+  if (authStore.isAuthenticated) {
+    await authStore.logout()
+    message.success('已退出登录')
+    router.replace('/mobile/login')
+    return
+  }
+  router.push('/mobile/login')
 }
 
 onMounted(async () => {
@@ -420,6 +456,15 @@ onMounted(async () => {
   &:active {
     background: var(--fsd-bg-active);
   }
+}
+
+.menu-item--button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .menu-icon {

@@ -12,6 +12,12 @@ const routes: RouteRecordRaw[] = [
     meta: { title: '登录', public: true },
   },
   {
+    path: '/mobile/login',
+    name: 'MobileLogin',
+    component: () => import('@/views/mobile/MobileLogin.vue'),
+    meta: { title: '登录', public: true },
+  },
+  {
     path: '/mobile/order',
     name: 'MobileParkOrder',
     component: () => import('@/views/mobile/ParkOrder.vue'),
@@ -283,6 +289,22 @@ const router = createRouter({
   routes,
 })
 
+function isMobileViewport(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+}
+
+function isSafeRedirect(redirect: unknown): redirect is string {
+  return typeof redirect === 'string' && !!redirect && redirect.startsWith('/') && !redirect.startsWith('//')
+}
+
+function loginPath(): string {
+  return isMobileViewport() ? '/mobile/login' : '/login'
+}
+
+function defaultLoginSuccessPath(): string {
+  return isMobileViewport() ? '/mobile/order' : '/workbench'
+}
+
 router.beforeEach(async (to) => {
   // 域名自动跳转：app.aplicity.online（手机端域名）访问根路径或工作台时跳转到移动下单页
   if (typeof window !== 'undefined' && window.location.hostname === 'app.aplicity.online') {
@@ -291,13 +313,19 @@ router.beforeEach(async (to) => {
     }
   }
 
+  // 移动端进入 PC 登录页时统一切到移动端登录页，保留原 redirect 参数
+  if (to.path === '/login' && isMobileViewport()) {
+    return { path: '/mobile/login', query: to.query }
+  }
+
   const authStore = useAuthStore()
 
   if (to.meta.public) {
-    if (to.path === '/login' && authStore.token) {
+    if ((to.path === '/login' || to.path === '/mobile/login') && authStore.token) {
       const ok = await authStore.ensureAuth()
       if (ok) {
-        return { path: '/workbench' }
+        const redirect = to.query.redirect
+        return { path: isSafeRedirect(redirect) ? redirect : defaultLoginSuccessPath() }
       }
     }
     return true
@@ -305,11 +333,11 @@ router.beforeEach(async (to) => {
 
   if (ADMIN_AUTH_ENABLED) {
     if (!authStore.token) {
-      return { path: '/login', query: { redirect: to.fullPath } }
+      return { path: loginPath(), query: { redirect: to.fullPath } }
     }
     const ok = await authStore.ensureAuth()
     if (!ok) {
-      return { path: '/login', query: { redirect: to.fullPath } }
+      return { path: loginPath(), query: { redirect: to.fullPath } }
     }
   }
 

@@ -42,6 +42,11 @@ function isCustomerRoute(): boolean {
   return router.currentRoute.value.path.startsWith('/mobile/')
 }
 
+/** /mobile/login 是登录页，鉴权失败需要正常提示，不能按匿名顾客页静默吞掉错误。 */
+function isCustomerSilentRoute(): boolean {
+  return isCustomerRoute() && router.currentRoute.value.path !== '/mobile/login'
+}
+
 const AUTH_FAILURE_CODES = new Set(['ADMIN_AUTH_REQUIRED', 'ADMIN_AUTH_FAILED'])
 
 instance.interceptors.request.use(
@@ -106,7 +111,7 @@ instance.interceptors.response.use(
         router.replace('/login')
       }
     }
-    const silentOnCustomerPage = isCustomerRoute() && AUTH_FAILURE_CODES.has(data.code || '')
+    const silentOnCustomerPage = isCustomerSilentRoute() && AUTH_FAILURE_CODES.has(data.code || '')
     if (!response.config.skipErrorToast && !silentOnCustomerPage) {
       message.error(errMsg)
     }
@@ -123,7 +128,7 @@ instance.interceptors.response.use(
       const { status, data } = error.response
       const httpFriendlyMsg = friendlyHttpErrorMessage(status, data)
       // 401/403 在顾客端同样是"你没有登录这回事"，不该弹红条；管理端保持原样。
-      const authHttpOnCustomerPage = isCustomerRoute() && (status === 401 || status === 403)
+      const authHttpOnCustomerPage = isCustomerSilentRoute() && (status === 401 || status === 403)
       if (!skipToast && !authHttpOnCustomerPage) {
         message.error(httpFriendlyMsg)
       }

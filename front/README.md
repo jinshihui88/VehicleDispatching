@@ -12,6 +12,7 @@ Vue 3 + TypeScript admin console and monitoring UI for the VehicleDispatching di
 | `/vehicles` | Vehicle list and detail |
 | `/vehicle-tracking` | Full-screen map monitor |
 | `/exceptions` | Exception management |
+| `/mobile/login` | Mobile login page (username/password + optional TOTP) |
 | `/mobile/order` | Mobile-friendly park order form |
 
 ## Development

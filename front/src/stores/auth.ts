@@ -61,10 +61,15 @@ export const useAuthStore = defineStore('auth', () => {
     sessionStorage.removeItem(USER_KEY)
   }
 
-  async function login(username: string, password: string, totpCode?: string) {
+  async function login(
+    username: string,
+    password: string,
+    totpCode?: string,
+    options?: { skipErrorToast?: boolean },
+  ) {
     loading.value = true
     try {
-      const result = await authApi.login(username, password, totpCode)
+      const result = await authApi.login(username, password, totpCode, options)
       if (result.data.requiresTotp && !result.data.token) {
         return result
       }
